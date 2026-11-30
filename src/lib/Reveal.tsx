@@ -34,10 +34,17 @@ export function Reveal({
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || prefersReducedMotion()) return
+    /* Progressive enhancement: content is visible until this runs, and only
+       what is still below the viewport is hidden, to be revealed on scroll. */
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+    el.dataset.reveal = 'pending'
     const io = getObserver()
     io.observe(el)
-    return () => io.unobserve(el)
+    return () => {
+      io.unobserve(el)
+      if (!el.classList.contains('is-inview')) el.dataset.reveal = ''
+    }
   }, [])
   return (
     <Tag

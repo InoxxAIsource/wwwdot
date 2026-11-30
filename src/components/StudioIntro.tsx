@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { rise, stagger, inView, maskLine } from '@/lib/motion'
+import { rise, stagger, maskLine } from '@/lib/motion'
+import { useEnhancedReveal } from '@/lib/useEnhancedReveal'
 
 const STATEMENT = [
   'Most software is used.',
@@ -10,14 +11,16 @@ const STATEMENT = [
 ]
 
 export function StudioIntro() {
+  const { ref, state } = useEnhancedReveal<HTMLDivElement>()
+
   return (
     /* keeps the #about anchor alive — this section replaced the About block */
     <section id="about" className="relative mx-auto max-w-[1600px] px-6 py-[18vh] md:px-12">
       <motion.div
+        ref={ref}
         variants={stagger(0.07)}
-        initial="hidden"
-        whileInView="show"
-        viewport={inView}
+        initial={false}
+        animate={state}
         className="grid gap-16 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-24"
       >
         <div>

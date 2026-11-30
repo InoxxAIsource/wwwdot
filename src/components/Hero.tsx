@@ -1,8 +1,7 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { EASE, DUR, maskLine, stagger } from '@/lib/motion'
 
 const LINES = ['Engineering AI Products', 'That Scale.']
 
@@ -35,7 +34,7 @@ export function Hero() {
   return (
     <section
       ref={root}
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden"
+      className="relative flex min-h-[100svh] flex-col justify-start overflow-hidden md:justify-end"
     >
       {/* Ambient layer */}
       <motion.div
@@ -63,61 +62,48 @@ export function Hero() {
         style={{ y: contentY, opacity: contentFade }}
         /* pt clears the fixed nav: the longer studio copy made the content tall
            enough to slide under it. pb trimmed to keep the hero at one viewport. */
-        className="relative mx-auto w-full max-w-[1600px] px-6 pb-[9vh] pt-28 md:px-12"
+        className="relative mx-auto w-full max-w-[1600px] px-6 pb-6 pt-24 md:px-12 md:pb-[9vh] md:pt-28"
       >
-        <motion.div variants={stagger(0.08, 0.15)} initial="hidden" animate="show">
-          <motion.p
-            variants={{
-              hidden: { opacity: 0 },
-              show: { opacity: 1, transition: { duration: DUR.slow, ease: EASE } },
-            }}
-            className="mb-8 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.32em] text-accent"
+        {/* On phones the buttons sit above the paragraph, so the consent banner
+            at the bottom of the screen never covers them. */}
+        <div className="flex flex-col">
+          <p
+            className="hero-rise mb-4 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.32em] text-accent md:mb-8"
+            style={{ '--rise-delay': '0ms' } as CSSProperties}
           >
             <span aria-hidden="true" className="h-px w-9 bg-accent" />
             WE WRITE WORKFLOWS™
-          </motion.p>
+          </p>
 
           <h1 className="max-w-[16ch] text-[clamp(2.9rem,8.2vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
             {LINES.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.06em]">
-                <motion.span variants={maskLine} className="block will-change-transform">
-                  {i === LINES.length - 1 ? <span className="text-accent">{line}</span> : line}
-                </motion.span>
+              <span
+                key={line}
+                className="hero-rise block pb-[0.06em]"
+                style={{ '--rise-delay': `${i * 80}ms` } as CSSProperties}
+              >
+                {i === LINES.length - 1 ? <span className="text-accent">{line}</span> : line}
               </span>
             ))}
           </h1>
 
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: DUR.slow, ease: EASE, delay: 0.05 },
-              },
-            }}
-            className="mt-7 max-w-[62ch] text-lg leading-relaxed text-muted md:text-xl"
+          <p
+            className="hero-rise order-2 mt-5 max-w-[62ch] text-base leading-relaxed text-muted md:order-none md:mt-7 md:text-xl"
+            style={{ '--rise-delay': '120ms' } as CSSProperties}
           >
             We partner with startups and enterprises to design, engineer and launch AI products,
             SaaS platforms, automation systems and interactive digital experiences that are built
             for performance, scalability and long-term growth.
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: DUR.slow, ease: EASE, delay: 0.1 },
-              },
-            }}
-            className="mt-9 flex flex-wrap items-center gap-3"
+          <div
+            className="hero-rise order-1 mt-5 flex flex-wrap items-center gap-2 md:order-none md:mt-9 md:gap-3"
+            style={{ '--rise-delay': '160ms' } as CSSProperties}
           >
             <a
               href="#contact"
               data-cursor="hover"
-              className="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-[15px] font-semibold text-bg transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_hsl(28_100%_55%/0.5)] active:translate-y-0"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm md:gap-3 md:px-7 md:py-4 md:text-[15px] font-semibold text-bg transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_hsl(28_100%_55%/0.5)] active:translate-y-0"
             >
               Work With Us
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -133,7 +119,7 @@ export function Hero() {
             <a
               href="#work"
               data-cursor="hover"
-              className="inline-flex items-center gap-3 rounded-full border border-line bg-raised/70 px-7 py-4 text-[15px] font-semibold text-ink backdrop-blur-sm transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-accent/50 active:translate-y-0"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-raised/70 px-5 py-3.5 text-sm md:gap-3 md:px-7 md:py-4 md:text-[15px] font-semibold text-ink backdrop-blur-sm transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-accent/50 active:translate-y-0"
             >
               Explore Our Work
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -146,19 +132,12 @@ export function Hero() {
                 />
               </svg>
             </a>
-          </motion.div>
+          </div>
 
           {/* Trust line — same mono treatment as the eyebrow, no new patterns */}
-          <motion.ul
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              show: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: DUR.slow, ease: EASE, delay: 0.16 },
-              },
-            }}
-            className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.22em] text-muted"
+          <ul
+            className="hero-rise order-3 mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.22em] text-muted md:order-none md:mt-9"
+            style={{ '--rise-delay': '220ms' } as CSSProperties}
           >
             {TRUST.map((t, i) => (
               <li key={t} className="flex items-center gap-4">
@@ -170,22 +149,17 @@ export function Hero() {
                 {t}
               </li>
             ))}
-          </motion.ul>
-        </motion.div>
+          </ul>
+        </div>
       </motion.div>
 
       {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: DUR.slow, delay: 1.1, ease: EASE }}
-        className="relative mx-auto w-full max-w-[1600px] px-6 pb-8 md:px-12"
-      >
+      <div className="relative mx-auto mt-auto w-full max-w-[1600px] px-6 pb-8 md:mt-0 md:px-12">
         <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
           <span className="h-px w-10 bg-line" />
           Scroll
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

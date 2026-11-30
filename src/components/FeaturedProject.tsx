@@ -10,7 +10,8 @@ import {
   useReducedMotion,
 } from 'framer-motion'
 import type { Featured } from '@/data/featured'
-import { EASE, DUR, rise, stagger, inView, maskLine } from '@/lib/motion'
+import { EASE, DUR, rise, stagger, maskLine } from '@/lib/motion'
+import { useEnhancedReveal } from '@/lib/useEnhancedReveal'
 
 /* Palette is published as CSS custom properties so every child — type, rules,
    buttons — retunes to the project without prop-drilling colours. */
@@ -95,6 +96,10 @@ export function FeaturedProject({
     return () => io.disconnect()
   }, [])
 
+  /* Entrance for the two columns: visible by default, enhanced once running. */
+  const mediaReveal = useEnhancedReveal<HTMLDivElement>()
+  const textReveal = useEnhancedReveal<HTMLDivElement>()
+
   /*
     Claim the backdrop while this section owns the middle of the viewport.
     rootMargin collapses the root to a band around the centre line, so exactly
@@ -129,9 +134,9 @@ export function FeaturedProject({
             hidden: { opacity: 0, y: 32 },
             show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
           }}
-          initial="hidden"
-          whileInView="show"
-          viewport={inView}
+          ref={mediaReveal.ref}
+          initial={false}
+          animate={mediaReveal.state}
           onPointerMove={onMove}
           onPointerLeave={onLeave}
           style={{ y: mediaY }}
@@ -157,10 +162,10 @@ export function FeaturedProject({
 
         {/* Editorial column */}
         <motion.div
+          ref={textReveal.ref}
           variants={stagger(0.06)}
-          initial="hidden"
-          whileInView="show"
-          viewport={inView}
+          initial={false}
+          animate={textReveal.state}
           className={`lg:col-span-5 ${flip ? 'lg:order-1 lg:col-start-1 lg:pr-4' : 'lg:order-2 lg:pl-4'}`}
         >
           <motion.div variants={rise} className="mb-8 flex items-center gap-4">

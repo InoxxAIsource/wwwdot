@@ -44,19 +44,35 @@ body {
   background: hsl(28 100% 55% / 0.3);
 }
 
-/* Scroll reveal (IntersectionObserver toggles .is-inview) */
+/* Space for the consent banner while it is open (set by ConsentBanner), so the
+   footer and form button can always be scrolled clear of it. */
+html {
+  scroll-padding-bottom: var(--consent-space, 0px);
+}
+body {
+  padding-bottom: var(--consent-space, 0px);
+}
+
+/* Scroll reveal. Content is visible by default; Reveal marks off-screen blocks
+   "pending" once JavaScript runs, then adds .is-inview on scroll. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  [data-reveal='pending'] {
     opacity: 0;
     transform: translateY(28px);
+  }
+  [data-reveal='pending'].is-inview {
+    opacity: 1;
+    transform: none;
     transition:
       opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
-  [data-reveal].is-inview {
-    opacity: 1;
-    transform: none;
+
+  /* Hero entrance: a short CSS rise with no hidden state, so the headline and
+     buttons are readable from the first paint, with or without JavaScript. */
+  .hero-rise {
+    animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0ms) backwards;
   }
 
   /* Masked hero lines */
@@ -72,6 +88,15 @@ body {
 
   .marquee-track {
     animation: marquee 36s linear infinite;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: none;
   }
 }
 
