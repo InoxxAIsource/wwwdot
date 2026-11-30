@@ -19,7 +19,10 @@ const links = [
 
 const TAGLINE = 'AI Engineering Studio • WE WRITE WORKFLOWS™'
 
-export function Nav() {
+/* `base` prefixes the in-page anchors, so another page can pass "/" and have
+   them lead back to the homepage. The default leaves them unchanged. */
+export function Nav({ base = '' }: { base?: string }) {
+  const to = (href: string) => (href.startsWith('#') ? `${base}${href}` : href)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [onLight, setOnLight] = useState(false)
@@ -107,7 +110,7 @@ export function Nav() {
       >
         <div className="mx-auto flex max-w-[1600px] items-center gap-6 px-6 py-5 md:px-12">
         {/* Brand */}
-        <a href="#" aria-label="wwwdot.dev, home" className={`shrink-0 ${ink}`}>
+        <a href={base || '#'} aria-label="wwwdot.dev, home" className={`shrink-0 ${ink}`}>
           <Wordmark className="text-[22px]" />
         </a>
 
@@ -124,7 +127,7 @@ export function Nav() {
           {links.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={to(l.href)}
               className={`text-sm transition-colors duration-300 hover:text-accent ${
                 onLight ? 'text-black/70' : 'text-muted'
               }`}
@@ -136,7 +139,7 @@ export function Nav() {
 
         <div className="ml-auto flex items-center gap-3 md:ml-0">
           <a
-            href="#contact"
+            href={to('#contact')}
             data-cursor="hover"
             className="group hidden items-center gap-2 rounded-full border border-accent px-5 py-2.5 text-sm font-semibold text-accent transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-accent hover:text-bg active:translate-y-0 sm:inline-flex"
           >
@@ -205,7 +208,7 @@ export function Nav() {
           {links.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={to(l.href)}
               onClick={() => setOpen(false)}
               className="block rounded-xl px-4 py-3 text-base text-muted transition-colors hover:bg-accent-soft hover:text-ink active:bg-accent-soft"
             >
@@ -213,7 +216,7 @@ export function Nav() {
             </a>
           ))}
           <a
-            href="#contact"
+            href={to('#contact')}
             onClick={() => setOpen(false)}
             className="mt-1 block rounded-xl bg-accent px-4 py-3 text-center text-base font-semibold text-bg"
           >

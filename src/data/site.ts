@@ -59,6 +59,19 @@ export const org = {
 }
 
 /*
+  Contact details for the privacy page and paid-traffic work. `org.email` above
+  is still the address displayed elsewhere on the site.
+*/
+export const businessContact = {
+  email: 'contact@wwwdot.dev',
+  /* With country code, e.g. "+<code><number>". Left empty until the final
+     number is confirmed; every WhatsApp button stays hidden. */
+  whatsappNumber: '' as string,
+  whatsappMessage:
+    'Hi, I found wwwdot.dev and I’d like to discuss an AI automation/software project.',
+}
+
+/*
   sameAs feeds entity resolution — it is how a search or answer engine links
   this site to a known profile. Only `verified: true` entries are emitted,
   because a wrong sameAs actively damages entity association.

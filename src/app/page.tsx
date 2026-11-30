@@ -3,7 +3,6 @@ import { Hero } from '@/components/Hero'
 import { StudioIntro } from '@/components/StudioIntro'
 import { FeaturedWork } from '@/components/FeaturedWork'
 import { Process } from '@/components/Process'
-import { Testimonials } from '@/components/Testimonials'
 import { Services } from '@/components/Services'
 import { Faq } from '@/components/Faq'
 import { Contact } from '@/components/Contact'
@@ -12,7 +11,7 @@ import { Cursor } from '@/components/Cursor'
 
 /*
   Scroll story:
-    Hero -> Studio intro -> 14 project worlds -> Process -> Testimonials
+    Hero -> Studio intro -> 14 project worlds -> Process
     -> Services -> FAQ -> Contact
 
   Services and FAQ sit after the narrative rather than inside it: they carry
@@ -31,7 +30,6 @@ export default function Home() {
         <StudioIntro />
         <FeaturedWork />
         <Process />
-        <Testimonials />
         <Services />
         <Faq />
         <Contact />

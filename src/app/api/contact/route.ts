@@ -1,5 +1,8 @@
+import { createHash, randomUUID } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { createRateLimiter } from '@/lib/rateLimit'
+import { ATTRIBUTION_KEYS } from '@/lib/attribution'
 
 /*
   Server-side delivery for the contact form.
@@ -14,6 +17,11 @@ import { Resend } from 'resend'
   (shown in the footer, in mailto: links, in the Organization schema) and can
   differ from where form submissions should land. Two separate concerns kept
   separate; set CONTACT_TO explicitly if they should diverge further.
+
+  Response contract:
+  - { ok: true, leadId }  a real enquiry was accepted by Resend
+  - { ok: true }          spam trap hit: dropped, and without a leadId the
+                          client records no conversion
 */
 /*
   Constructed lazily, inside the handler. Resend's constructor throws
@@ -33,6 +41,13 @@ const TO = process.env.CONTACT_TO || 'contact@wwwdot.dev'
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/
 
+/* See docs/rate-limiting.md: in-memory unless Redis is configured. */
+const limiter = createRateLimiter({ limit: 5, windowSeconds: 600 })
+
+/* Hidden field name. Deliberately meaningless, so browser autofill does not
+   fill it and `company` stays free for a real field. */
+const HONEYPOT_FIELD = 'hp_ref'
+
 /* Cheap spam trap: a real visitor never fills this in, since it is hidden
    from sighted users by CSS and never announced to a screen reader. A bot
    filling every field on the form fills it too. No external dependency, no
@@ -41,30 +56,44 @@ function isHoneypot(value: unknown) {
   return typeof value === 'string' && value.trim().length > 0
 }
 
-export async function POST(req: Request) {
-  if (!process.env.RESEND_API_KEY) {
-    console.error('[contact] RESEND_API_KEY is not set — message not sent')
-    return NextResponse.json(
-      { error: 'Email delivery is not configured yet.' },
-      { status: 500 },
-    )
-  }
+/* Single-line values go into the subject and header-like lines of the email, so
+   line breaks and other control characters are flattened. */
+function line(value: unknown, max: number) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+    .trim()
+    .slice(0, max)
+}
 
+/* Vercel sets these headers itself. Hashed so the raw address is never used as
+   a storage key. */
+function rateLimitKey(req: Request) {
+  const ip =
+    req.headers.get('x-real-ip') ||
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown'
+  return `contact:${createHash('sha256').update(ip).digest('hex')}`
+}
+
+export async function POST(req: Request) {
   let body: Record<string, unknown>
   try {
-    body = await req.json()
+    const parsed: unknown = await req.json()
+    if (!parsed || typeof parsed !== 'object') throw new Error('not an object')
+    body = parsed as Record<string, unknown>
   } catch {
     return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
   }
 
-  const name = String(body.name ?? '').trim().slice(0, 200)
-  const email = String(body.email ?? '').trim().slice(0, 200)
-  const type = String(body.type ?? '').trim().slice(0, 100)
-  const message = String(body.message ?? '').trim().slice(0, 5000)
-
-  if (isHoneypot(body.company)) {
+  if (isHoneypot(body[HONEYPOT_FIELD])) {
     return NextResponse.json({ ok: true })
   }
+
+  const name = line(body.name, 200)
+  const email = line(body.email, 200)
+  const company = line(body.company, 200)
+  const type = line(body.type, 100)
+  const message = String(body.message ?? '').trim().slice(0, 5000)
 
   const errors: Record<string, string> = {}
   if (!name) errors.name = 'Please add your name.'
@@ -74,6 +103,43 @@ export async function POST(req: Request) {
     return NextResponse.json({ errors }, { status: 400 })
   }
 
+  /* Checked after validation so the form's behaviour can be tested on
+     deployments that have no email key (Vercel Preview). */
+  if (!process.env.RESEND_API_KEY) {
+    console.error('[contact] RESEND_API_KEY is not set — message not sent')
+    return NextResponse.json(
+      { error: 'Email delivery is not configured yet.' },
+      { status: 500 },
+    )
+  }
+
+  const limit = await limiter.check(rateLimitKey(req))
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many messages. Please wait a few minutes or email us directly.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } },
+    )
+  }
+
+  const leadId = randomUUID()
+
+  /* Campaign parameters from the page address. Only known keys are accepted. */
+  const attribution =
+    body.attribution && typeof body.attribution === 'object'
+      ? (body.attribution as Record<string, unknown>)
+      : {}
+  const campaign = ATTRIBUTION_KEYS.map((key) => [key, line(attribution[key], 200)])
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}: ${value}`)
+
+  const details = [
+    `From: ${name} <${email}>`,
+    company && `Company: ${company}`,
+    `Project type: ${type || 'Not specified'}`,
+    `Lead ID: ${leadId}`,
+    ...campaign,
+  ].filter(Boolean)
+
   try {
     const { error } = await client().emails.send({
       from: FROM,
@@ -82,7 +148,7 @@ export async function POST(req: Request) {
          through the studio's own sending address. */
       replyTo: email,
       subject: `Project inquiry: ${type || 'General'} — ${name}`,
-      text: `${message}\n\n—\nFrom: ${name} <${email}>\nProject type: ${type || 'Not specified'}`,
+      text: `${message}\n\n—\n${details.join('\n')}`,
     })
 
     if (error) {
@@ -90,7 +156,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Could not send your message. Please try again.' }, { status: 502 })
     }
 
-    return NextResponse.json({ ok: true })
+    return NextResponse.json({ ok: true, leadId })
   } catch (err) {
     console.error('[contact] Send failed:', err)
     return NextResponse.json({ error: 'Could not send your message. Please try again.' }, { status: 500 })

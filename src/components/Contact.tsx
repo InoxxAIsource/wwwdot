@@ -5,6 +5,8 @@ import { Mail } from 'lucide-react'
 import { Reveal } from '../lib/Reveal'
 import { BrandIcon, socials } from './socials'
 import { org } from '../data/site'
+import { readAttribution } from '../lib/attribution'
+import { trackLead } from '../lib/tracking'
 
 /* Same address the Organization schema publishes as mailto:. This is the
    *displayed* address (footer link, "email us directly") — the form below
@@ -31,7 +33,7 @@ export function Contact() {
     const type = String(data.get('type') || '')
     const message = String(data.get('message') || '').trim()
     /* Honeypot: real visitors never see or fill this field (see input below). */
-    const company = String(data.get('company') || '')
+    const hp_ref = String(data.get('hp_ref') || '')
 
     const errs: Record<string, string> = {}
     if (!name) errs.name = 'Please add your name.'
@@ -47,7 +49,14 @@ export function Contact() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, type, message, company }),
+        body: JSON.stringify({
+          name,
+          email,
+          type,
+          message,
+          hp_ref,
+          attribution: readAttribution(window.location.search),
+        }),
       })
       const json = await res.json().catch(() => ({}))
 
@@ -61,6 +70,9 @@ export function Contact() {
         }
         return
       }
+
+      /* Only a real, accepted enquiry carries a lead ID. */
+      if (typeof json.leadId === 'string') trackLead({ leadId: json.leadId, form: 'home' })
 
       setStatus('sent')
       form.reset()
@@ -112,8 +124,8 @@ export function Contact() {
                   screen reader. A human never fills it; a bot filling every
                   field on the form fills it too. */}
               <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
-                <label htmlFor="company">Company</label>
-                <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+                <label htmlFor="hp_ref">Leave this field empty</label>
+                <input id="hp_ref" name="hp_ref" type="text" tabIndex={-1} autoComplete="off" />
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
@@ -174,6 +186,14 @@ export function Contact() {
               >
                 {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
+
+              <p className="mt-4 text-center text-xs leading-relaxed text-muted">
+                We use these details to reply to your enquiry. See our{' '}
+                <a href="/privacy" className="text-ink underline underline-offset-2 hover:text-accent">
+                  privacy policy
+                </a>
+                .
+              </p>
 
               {status === 'sent' && (
                 <p className="mt-4 text-center text-sm text-accent" role="status">

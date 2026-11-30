@@ -5,6 +5,8 @@ import './globals.css'
 import { SITE_URL, org } from '@/data/site'
 import { jsonLdGraph } from '@/lib/schema'
 import { SmoothScroll } from '@/components/SmoothScroll'
+import { ConsentBanner } from '@/components/ConsentBanner'
+import { analyticsBootstrap } from '@/lib/consent'
 
 const title = `${org.name} | ${org.kind}`
 
@@ -84,21 +86,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             streams the document, so a bare <script> in the markup has no
             ordering guarantee against hydration. afterInteractive loads the
             tag once the page is usable, so measurement never competes with
-            first paint on pages carrying video. */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
+            first paint on pages carrying video.
+
+            One script, so the order is guaranteed: consent defaults, any saved
+            choice, GA4 config, then the Google tag itself (production hosts
+            only). See src/lib/consent.ts. */}
         <Script id="ga4-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
+          {analyticsBootstrap(GA_MEASUREMENT_ID)}
         </Script>
         <SmoothScroll />
         {children}
+        <ConsentBanner />
       </body>
     </html>
   )

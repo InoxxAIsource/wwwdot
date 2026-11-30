@@ -1,0 +1,44 @@
+/*
+  The only analytics events this site sends. Every parameter is either a random
+  lead ID or a value from a fixed list, so names, email addresses, phone numbers
+  and message text cannot be passed in.
+*/
+import { gtag } from './gtag'
+
+export type LeadForm = 'home' | 'ai-automation'
+export type BudgetBand = 'under_3k' | '3k_7k' | '7k_15k' | '15k_plus' | 'not_sure'
+export type WhatsAppPlacement = 'hero' | 'form' | 'floating'
+
+const QUALIFIED_BANDS: readonly BudgetBand[] = ['3k_7k', '7k_15k', '15k_plus']
+
+/* Each event fires at most once per lead ID. */
+const sent = new Set<string>()
+
+function once(event: string, leadId: string, params: Record<string, string>) {
+  const key = `${event}:${leadId}`
+  if (!leadId || sent.has(key)) return
+  sent.add(key)
+  gtag('event', event, { lead_id: leadId, transaction_id: leadId, ...params })
+}
+
+export function trackLead({ leadId, form }: { leadId: string; form: LeadForm }) {
+  once('generate_lead', leadId, { form_name: form })
+}
+
+/* Not called yet: the budget question arrives with the Phase 2 form. */
+export function trackQualifiedLead({
+  leadId,
+  form,
+  budgetBand,
+}: {
+  leadId: string
+  form: LeadForm
+  budgetBand: BudgetBand
+}) {
+  if (!QUALIFIED_BANDS.includes(budgetBand)) return
+  once('qualified_lead', leadId, { form_name: form, budget_band: budgetBand })
+}
+
+export function trackWhatsAppClick(placement: WhatsAppPlacement) {
+  gtag('event', 'whatsapp_click', { placement })
+}

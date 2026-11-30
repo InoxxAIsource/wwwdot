@@ -1,5 +1,6 @@
 import { BrandIcon, socials } from './socials'
 import { Wordmark } from './Wordmark'
+import { CookieSettingsButton } from './CookieSettingsButton'
 import { servicePages } from '../data/servicePages'
 
 export function Footer() {
@@ -49,6 +50,10 @@ export function Footer() {
               <a href="/#contact" className="text-muted transition-colors hover:text-ink">
                 Contact
               </a>
+              <a href="/privacy" className="text-muted transition-colors hover:text-ink">
+                Privacy
+              </a>
+              <CookieSettingsButton />
             </div>
           </nav>
 
