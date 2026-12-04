@@ -63,40 +63,45 @@ export default function PrivacyPage() {
         </div>
 
         <p className="mt-8 mb-12">
-          Effective date: <Pending>date of publication</Pending>
+          Effective date: <Pending>the production release date, set when this policy goes live</Pending>
         </p>
 
         <Section title="Who is responsible">
           <p>
-            This website, wwwdot.dev, is presented under the wwwdot.dev name. Privacy questions go
-            to {mail}.
+            This website, wwwdot.dev, is presented under the wwwdot.dev name and operates from
+            India. Privacy questions go to {mail}.
           </p>
           <ul>
             <li>
-              Legal name of the responsible person or company: <Pending>legal name</Pending>
+              Legal entity or data controller name: <Pending>legal name</Pending>
             </li>
             <li>
-              Postal address: <Pending>postal address</Pending>
+              Registered or business postal address: <Pending>postal address</Pending>
             </li>
             <li>
               Registration details, if any: <Pending>registration details</Pending>
             </li>
             <li>
-              Country of establishment and governing law: <Pending>country and law</Pending>
+              Governing law: <Pending>governing law</Pending>
             </li>
             <li>
-              EU or UK representative, if required: <Pending>representative</Pending>
+              EU representative requirement: <Pending>to be determined</Pending>
+            </li>
+            <li>
+              UK representative requirement: <Pending>to be determined</Pending>
             </li>
           </ul>
         </Section>
 
         <Section title="What we collect">
           <p>
-            <strong>When you send an enquiry:</strong> your name, email address, project type and
-            message, plus a company name where a form asks for it. If your page address contains
-            campaign parameters (such as <code>utm_source</code>) or a Google click identifier
-            (such as <code>gclid</code>), they are sent with the enquiry. A random reference number
-            is created for each enquiry.
+            <strong>When you send an enquiry:</strong> your name, work email address, company, the
+            project you want to discuss, a budget range and your message, where the form asks for
+            them. The homepage form currently asks for name, email, project type and message; the
+            company and budget fields apply to forms that ask for them. If your page address
+            contains campaign parameters (such as <code>utm_source</code>) or a Google click
+            identifier (such as <code>gclid</code>), they are sent with the enquiry. A random
+            reference number is created for each enquiry.
           </p>
           <p>
             <strong>To limit abuse:</strong> a one-way hash of your network address is held for
@@ -115,12 +120,12 @@ export default function PrivacyPage() {
 
         <Section title="Why we use it">
           <ul>
-            <li>To reply to your enquiry and prepare a proposal.</li>
+            <li>To respond to your enquiry and hold project discussions with you.</li>
             <li>To protect the form against spam and abuse.</li>
             <li>To run and secure the website.</li>
             <li>
-              To measure visits and enquiries, including which campaigns they came from, in line
-              with your cookie choice.
+              Analytics and attribution: to measure visits and enquiries, including which
+              campaigns they came from, in line with your cookie choice.
             </li>
           </ul>
           <p>
@@ -191,7 +196,8 @@ export default function PrivacyPage() {
 
         <Section title="How long we keep it">
           <p>
-            Enquiries and related emails: <Pending>retention period</Pending>
+            Enquiries and related emails: kept for 24 months.{' '}
+            <Pending>whether the 24 months run from receipt or from last contact</Pending>
           </p>
           <p>
             Analytics data retention: <Pending>confirm the Google Analytics setting</Pending>
