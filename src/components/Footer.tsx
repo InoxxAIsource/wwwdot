@@ -2,8 +2,48 @@ import { BrandIcon, socials } from './socials'
 import { Wordmark } from './Wordmark'
 import { CookieSettingsButton } from './CookieSettingsButton'
 import { servicePages } from '../data/servicePages'
+import { businessContact } from '../data/site'
 
-export function Footer() {
+/* The compact footer used by the paid landing page: no service tree and no
+   links to unrelated offers, only what a visitor needs to trust the page. */
+function CompactFooter() {
+  const link = 'text-muted transition-colors hover:text-ink'
+  return (
+    <footer className="border-t border-line">
+      <div className="mx-auto max-w-[1400px] px-5 py-12 md:px-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div>
+            <Wordmark className="text-[22px] text-ink" />
+            <p className="mt-4 max-w-xs text-sm text-muted">
+              AI engineering studio. Custom AI agents and automation systems, built to production
+              standard.
+            </p>
+          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-12 gap-y-3 text-sm">
+            <a href="/" className={link}>
+              wwwdot.dev
+            </a>
+            <a href="/privacy" className={link}>
+              Privacy
+            </a>
+            <CookieSettingsButton />
+            <a href={`mailto:${businessContact.email}`} className={link}>
+              {businessContact.email}
+            </a>
+          </nav>
+        </div>
+        <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-6 font-mono text-xs text-muted">
+          <span>© 2026 wwwdot.dev</span>
+          <span aria-hidden="true" className="text-line">•</span>
+          <span>WE WRITE WORKFLOWS™</span>
+        </p>
+      </div>
+    </footer>
+  )
+}
+
+export function Footer({ variant = 'full' }: { variant?: 'full' | 'compact' }) {
+  if (variant === 'compact') return <CompactFooter />
   return (
     <footer className="border-t border-line">
       <div className="mx-auto max-w-[1400px] px-5 py-14 md:px-10">

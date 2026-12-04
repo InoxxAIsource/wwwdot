@@ -60,11 +60,11 @@ not load the tag until Accept).
 
 ## Events
 
-| Event | Fires | Parameters | Phase 1 status |
+| Event | Fires | Parameters | Where |
 |---|---|---|---|
-| `generate_lead` | API returns a lead ID | `lead_id`, `transaction_id`, `form_name` | Homepage form |
-| `qualified_lead` | Lead with budget of $3k or more | `lead_id`, `transaction_id`, `form_name`, `budget_band` | Prepared, not called |
-| `whatsapp_click` | WhatsApp button click | `placement` | Prepared, button hidden |
+| `generate_lead` | API returns a lead ID | `lead_id`, `transaction_id`, `form_name` | Homepage and `/ai-automation` forms |
+| `qualified_lead` | `/ai-automation` enquiry with a budget range of $3,000 or more (preliminary, budget-based signal, not proof of a qualified sale) | `lead_id`, `transaction_id`, `form_name`, `budget_band` | `/ai-automation` form |
+| `whatsapp_click` | WhatsApp button click | `placement` (`hero`, `form`, `floating`) | Buttons hidden until a number is set |
 
 Each lead event fires once per lead ID. Marking key events in GA4 and importing
 them into Google Ads are account changes and have not been made.

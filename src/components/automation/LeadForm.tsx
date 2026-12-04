@@ -1,0 +1,264 @@
+'use client'
+
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { Mail } from 'lucide-react'
+import { Reveal } from '@/lib/Reveal'
+import { BUDGET_BANDS, type BudgetBand } from '@/lib/budget'
+import { readAttribution } from '@/lib/attribution'
+import { trackLead, trackQualifiedLead } from '@/lib/tracking'
+import { businessContact } from '@/data/site'
+import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { Eyebrow, wrap, sectionY } from './ui'
+
+const inputCls =
+  'w-full rounded-lg border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/20 aria-[invalid=true]:border-accent'
+
+type Field = 'name' | 'email' | 'company' | 'budget' | 'message'
+type Errors = Partial<Record<Field, string>>
+type Status = 'idle' | 'sending' | 'sent' | 'error'
+
+/*
+  The enquiry form. Five visible fields plus a hidden trap (`hp_ref`).
+  Every genuine enquiry is accepted, whatever the budget. The budget range only
+  decides whether the preliminary `qualified_lead` event also fires.
+*/
+export function LeadForm() {
+  const uid = useId()
+  const id = (f: string) => `${uid}-${f}`
+  const [errors, setErrors] = useState<Errors>({})
+  const [status, setStatus] = useState<Status>('idle')
+  const [message, setMessage] = useState('')
+  const sentRef = useRef<HTMLDivElement>(null)
+
+  /* After a successful send the form is replaced by a confirmation; move focus
+     to it once it exists, so screen-reader and keyboard users land on it. */
+  useEffect(() => {
+    if (status === 'sent') sentRef.current?.focus()
+  }, [status])
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const v = (k: string) => String(data.get(k) || '').trim()
+    const values = {
+      name: v('name'),
+      email: v('email'),
+      company: v('company'),
+      budget: v('budget'),
+      message: v('message'),
+    }
+
+    const errs: Errors = {}
+    if (!values.name) errs.name = 'Please add your name.'
+    if (!/^\S+@\S+\.\S+$/.test(values.email)) errs.email = 'Please use a valid work email.'
+    if (!values.company) errs.company = 'Please add your company.'
+    if (!values.budget) errs.budget = 'Please choose a budget range.'
+    if (!values.message) errs.message = 'Please tell us what you want to automate or build.'
+    setErrors(errs)
+    if (Object.keys(errs).length) {
+      const first = (['name', 'email', 'company', 'budget', 'message'] as Field[]).find((f) => errs[f])
+      if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+      return
+    }
+
+    setStatus('sending')
+    setMessage('')
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          form: 'ai-automation',
+          ...values,
+          hp_ref: v('hp_ref'),
+          attribution: readAttribution(window.location.search),
+        }),
+      })
+      const json = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        if (json.errors) {
+          setErrors(json.errors)
+          setStatus('idle')
+        } else {
+          setStatus('error')
+          setMessage(json.error || 'Something went wrong. Please try again.')
+        }
+        return
+      }
+
+      /* Only a real, accepted enquiry carries a lead ID. */
+      if (typeof json.leadId === 'string') {
+        trackLead({ leadId: json.leadId, form: 'ai-automation' })
+        trackQualifiedLead({
+          leadId: json.leadId,
+          form: 'ai-automation',
+          budgetBand: values.budget as BudgetBand,
+        })
+      }
+
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+      setMessage(`Could not reach the server. Please try again or email ${businessContact.email}.`)
+    }
+  }
+
+  const err = (f: Field) => (errors[f] ? { 'aria-invalid': true, 'aria-describedby': id(`${f}-err`) } : {})
+  const msg = (f: Field) =>
+    errors[f] ? (
+      <p id={id(`${f}-err`)} className="text-xs text-accent">
+        {errors[f]}
+      </p>
+    ) : null
+
+  return (
+    <section id="enquire" className="border-t border-line bg-surface">
+      <div className={`${wrap} ${sectionY}`}>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <Eyebrow>Start the conversation</Eyebrow>
+            <h2 className="mt-5 text-4xl font-semibold leading-[1.02] tracking-tighter md:text-5xl">
+              Tell us what to <span className="text-accent">automate.</span>
+            </h2>
+            <p className="mt-5 max-w-[44ch] leading-relaxed text-muted md:text-lg">
+              A few sentences about the process is enough. We aim to respond within one business day,
+              usually with questions.
+            </p>
+
+            <div className="mt-8 grid gap-4">
+              <a
+                href={`mailto:${businessContact.email}`}
+                className="flex w-fit items-center gap-3 text-ink transition-colors hover:text-accent"
+              >
+                <Mail size={18} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
+                <span className="font-mono text-sm">{businessContact.email}</span>
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100} className="lg:col-span-7">
+            {status === 'sent' ? (
+              <div
+                ref={sentRef}
+                tabIndex={-1}
+                role="status"
+                className="rounded-2xl border border-accent/40 bg-accent-soft p-8 outline-none md:p-10"
+              >
+                <h3 className="text-2xl font-semibold tracking-tight">Thank you. We have your enquiry.</h3>
+                <p className="mt-3 max-w-[48ch] leading-relaxed text-muted">
+                  We aim to respond within one business day. If anything is urgent, email{' '}
+                  <a className="text-ink underline underline-offset-2" href={`mailto:${businessContact.email}`}>
+                    {businessContact.email}
+                  </a>
+                  .
+                </p>
+              </div>
+            ) : (
+              <form
+                onSubmit={onSubmit}
+                noValidate
+                className="rounded-2xl border border-line bg-bg p-6 md:p-9"
+              >
+                {/* Spam trap: hidden from people and screen readers. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+                  <label htmlFor={id('hp')}>Leave this field empty</label>
+                  <input id={id('hp')} name="hp_ref" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-2">
+                    <label htmlFor={id('name')} className="text-sm font-medium">Name</label>
+                    <input id={id('name')} name="name" autoComplete="name" className={inputCls} {...err('name')} />
+                    {msg('name')}
+                  </div>
+                  <div className="grid gap-2">
+                    <label htmlFor={id('email')} className="text-sm font-medium">Work email</label>
+                    <input
+                      id={id('email')}
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      className={inputCls}
+                      {...err('email')}
+                    />
+                    {msg('email')}
+                  </div>
+                  <div className="grid gap-2">
+                    <label htmlFor={id('company')} className="text-sm font-medium">Company</label>
+                    <input
+                      id={id('company')}
+                      name="company"
+                      autoComplete="organization"
+                      className={inputCls}
+                      {...err('company')}
+                    />
+                    {msg('company')}
+                  </div>
+                  <div className="grid gap-2">
+                    <label htmlFor={id('budget')} className="text-sm font-medium">Budget range</label>
+                    <select id={id('budget')} name="budget" defaultValue="" className={inputCls} {...err('budget')}>
+                      <option value="" disabled>
+                        Choose a range
+                      </option>
+                      {BUDGET_BANDS.map((b) => (
+                        <option key={b.value} value={b.value}>
+                          {b.label}
+                        </option>
+                      ))}
+                    </select>
+                    {msg('budget')}
+                  </div>
+                </div>
+
+                <div className="mt-5 grid gap-2">
+                  <label htmlFor={id('message')} className="text-sm font-medium">
+                    What do you want to automate or build?
+                  </label>
+                  <textarea
+                    id={id('message')}
+                    name="message"
+                    rows={5}
+                    placeholder="The process, the tools involved, and what you would like to change."
+                    className={`${inputCls} resize-none`}
+                    {...err('message')}
+                  />
+                  {msg('message')}
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={status === 'sending'}
+                    className="flex-1 cursor-pointer rounded-full bg-accent px-7 py-3.5 font-semibold text-bg transition-transform hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+                  >
+                    {status === 'sending' ? 'Sending…' : 'Send enquiry'}
+                  </button>
+                  <WhatsAppButton placement="form" label="Prefer WhatsApp?" />
+                </div>
+
+                <p className="mt-4 text-xs leading-relaxed text-muted">
+                  We use these details to reply to your enquiry. See our{' '}
+                  <a href="/privacy" className="text-ink underline underline-offset-2 hover:text-accent">
+                    privacy policy
+                  </a>
+                  .
+                </p>
+
+                {status === 'error' && (
+                  <p className="mt-4 text-sm text-accent" role="alert">
+                    {message || 'Something went wrong. Please try again.'}
+                  </p>
+                )}
+              </form>
+            )}
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -28,7 +28,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       data-cursor="hover"
       onClick={() => trackWhatsAppClick(placement)}
-      className={`inline-flex items-center justify-center gap-3 rounded-full border border-line bg-raised/70 px-7 py-4 text-[15px] font-semibold text-ink backdrop-blur-sm transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-accent/50 active:translate-y-0 ${className}`}
+      className={`inline-flex items-center justify-center gap-3 rounded-full border border-line bg-raised/70 px-5 py-3.5 text-sm font-semibold text-ink md:px-7 md:py-4 md:text-[15px] backdrop-blur-sm transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-accent/50 active:translate-y-0 ${className}`}
     >
       {label}
     </a>

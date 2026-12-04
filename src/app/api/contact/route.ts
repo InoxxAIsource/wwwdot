@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { createRateLimiter } from '@/lib/rateLimit'
 import { ATTRIBUTION_KEYS } from '@/lib/attribution'
+import { budgetLabel } from '@/lib/budget'
 
 /*
   Server-side delivery for the contact form.
@@ -92,13 +93,24 @@ export async function POST(req: Request) {
   const name = line(body.name, 200)
   const email = line(body.email, 200)
   const company = line(body.company, 200)
-  const type = line(body.type, 100)
   const message = String(body.message ?? '').trim().slice(0, 5000)
+
+  /* The /ai-automation page posts form: "ai-automation" and also supplies a
+     company and a budget range. Everything else is the homepage form. */
+  const landing = body.form === 'ai-automation'
+  const type = landing ? 'AI automation' : line(body.type, 100)
+  const budget = landing ? budgetLabel(line(body.budget, 20)) : null
 
   const errors: Record<string, string> = {}
   if (!name) errors.name = 'Please add your name.'
   if (!EMAIL_RE.test(email)) errors.email = 'Please use a valid email.'
-  if (!message) errors.message = 'A sentence or two about the project helps.'
+  if (landing && !company) errors.company = 'Please add your company.'
+  if (landing && !budget) errors.budget = 'Please choose a budget range.'
+  if (!message) {
+    errors.message = landing
+      ? 'Please tell us what you want to automate or build.'
+      : 'A sentence or two about the project helps.'
+  }
   if (Object.keys(errors).length) {
     return NextResponse.json({ errors }, { status: 400 })
   }
@@ -136,6 +148,8 @@ export async function POST(req: Request) {
     `From: ${name} <${email}>`,
     company && `Company: ${company}`,
     `Project type: ${type || 'Not specified'}`,
+    budget && `Budget range: ${budget}`,
+    landing && 'Source form: ai-automation',
     `Lead ID: ${leadId}`,
     ...campaign,
   ].filter(Boolean)
@@ -147,7 +161,9 @@ export async function POST(req: Request) {
       /* Replying to the notification goes straight to the visitor, not back
          through the studio's own sending address. */
       replyTo: email,
-      subject: `Project inquiry: ${type || 'General'} — ${name}`,
+      subject: landing
+        ? `AI automation enquiry — ${name} — ${budget}`
+        : `Project inquiry: ${type || 'General'} — ${name}`,
       text: `${message}\n\n—\n${details.join('\n')}`,
     })
 

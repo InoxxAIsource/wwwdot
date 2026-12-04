@@ -21,7 +21,15 @@ const TAGLINE = 'AI Engineering Studio • WE WRITE WORKFLOWS™'
 
 /* `base` prefixes the in-page anchors, so another page can pass "/" and have
    them lead back to the homepage. The default leaves them unchanged. */
-export function Nav({ base = '' }: { base?: string }) {
+export function Nav({
+  base = '',
+  navLinks = links,
+  cta = { label: 'Work With Us', href: '#contact' },
+}: {
+  base?: string
+  navLinks?: Array<{ label: string; href: string }>
+  cta?: { label: string; href: string }
+}) {
   const to = (href: string) => (href.startsWith('#') ? `${base}${href}` : href)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -124,7 +132,7 @@ export function Nav({ base = '' }: { base?: string }) {
 
         {/* Links */}
         <nav className="ml-auto hidden items-center gap-8 md:flex">
-          {links.map((l) => (
+          {navLinks.map((l) => (
             <a
               key={l.href}
               href={to(l.href)}
@@ -139,11 +147,11 @@ export function Nav({ base = '' }: { base?: string }) {
 
         <div className="ml-auto flex items-center gap-3 md:ml-0">
           <a
-            href={to('#contact')}
+            href={to(cta.href)}
             data-cursor="hover"
             className="group hidden items-center gap-2 rounded-full border border-accent px-5 py-2.5 text-sm font-semibold text-accent transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-accent hover:text-bg active:translate-y-0 sm:inline-flex"
           >
-            Work With Us
+            {cta.label}
             <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path
                 d="M3 11L11 3M11 3H5M11 3V9"
@@ -205,7 +213,7 @@ export function Nav({ base = '' }: { base?: string }) {
             open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
           }`}
         >
-          {links.map((l) => (
+          {navLinks.map((l) => (
             <a
               key={l.href}
               href={to(l.href)}
@@ -216,11 +224,11 @@ export function Nav({ base = '' }: { base?: string }) {
             </a>
           ))}
           <a
-            href={to('#contact')}
+            href={to(cta.href)}
             onClick={() => setOpen(false)}
             className="mt-1 block rounded-xl bg-accent px-4 py-3 text-center text-base font-semibold text-bg"
           >
-            Work With Us
+            {cta.label}
           </a>
         </nav>
       </div>

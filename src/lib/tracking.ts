@@ -5,8 +5,10 @@
 */
 import { gtag } from './gtag'
 
+import type { BudgetBand } from './budget'
+
 export type LeadForm = 'home' | 'ai-automation'
-export type BudgetBand = 'under_3k' | '3k_7k' | '7k_15k' | '15k_plus' | 'not_sure'
+export type { BudgetBand }
 export type WhatsAppPlacement = 'hero' | 'form' | 'floating'
 
 const QUALIFIED_BANDS: readonly BudgetBand[] = ['3k_7k', '7k_15k', '15k_plus']
@@ -25,7 +27,10 @@ export function trackLead({ leadId, form }: { leadId: string; form: LeadForm }) 
   once('generate_lead', leadId, { form_name: form })
 }
 
-/* Not called yet: the budget question arrives with the Phase 2 form. */
+/*
+  A preliminary, budget-based signal: the visitor chose a range of $3,000 or
+  more. It is not proof of a real or qualified sale.
+*/
 export function trackQualifiedLead({
   leadId,
   form,

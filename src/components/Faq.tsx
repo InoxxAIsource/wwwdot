@@ -6,7 +6,13 @@ import { Reveal } from '../lib/Reveal'
 /* shared with the FAQPage JSON-LD — see src/data/site.ts */
 import { faqs } from '../data/site'
 
-export function Faq() {
+export function Faq({
+  items = faqs,
+  title = 'AI development questions, answered',
+}: {
+  items?: ReadonlyArray<{ q: string; a: string }>
+  title?: string
+}) {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
@@ -14,12 +20,12 @@ export function Faq() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
         <Reveal>
           <h2 className="text-4xl font-semibold tracking-tighter md:text-5xl">
-            AI development questions, answered
+            {title}
           </h2>
         </Reveal>
 
         <div>
-          {faqs.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i
             return (
               <Reveal key={f.q} delay={i * 60}>
