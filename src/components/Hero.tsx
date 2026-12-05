@@ -87,14 +87,19 @@ export function Hero() {
             ))}
           </h1>
 
-          <p
-            className="hero-rise order-2 mt-5 max-w-[62ch] text-base leading-relaxed text-muted md:order-none md:mt-7 md:text-xl"
+          <div
+            className="hero-rise order-2 mt-5 md:order-none md:mt-7"
             style={{ '--rise-delay': '120ms' } as CSSProperties}
           >
-            We partner with startups and enterprises to design, engineer and launch AI products,
-            SaaS platforms, automation systems and interactive digital experiences that are built
-            for performance, scalability and long-term growth.
-          </p>
+            {/* The rise animation sits on this wrapper, not on the paragraph: a width in
+              ch units on an element that is itself animating is not re-resolved
+              when the web font arrives, and would keep the fallback font's width. */}
+            <p className="max-w-[62ch] text-base leading-relaxed text-muted md:text-xl">
+              We partner with startups and enterprises to design, engineer and launch AI products,
+              SaaS platforms, automation systems and interactive digital experiences that are built
+              for performance, scalability and long-term growth.
+            </p>
+          </div>
 
           <div
             className="hero-rise order-1 mt-5 flex flex-wrap items-center gap-2 md:order-none md:mt-9 md:gap-3"

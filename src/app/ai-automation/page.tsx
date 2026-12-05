@@ -12,6 +12,7 @@ import {
   Fit,
   Industries,
   Integrations,
+  MidCta,
   NextSteps,
   Problems,
   Proof,
@@ -80,6 +81,7 @@ export default function AiAutomationPage() {
         <Integrations />
         <Industries />
         <Proof />
+        <MidCta />
         <WhyCustom />
         <Process steps={PROCESS_STEPS} title="From first call to production" />
         <Fit />

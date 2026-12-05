@@ -9,7 +9,7 @@ import type { BudgetBand } from './budget'
 
 export type LeadForm = 'home' | 'ai-automation'
 export type { BudgetBand }
-export type WhatsAppPlacement = 'hero' | 'form' | 'floating'
+export type WhatsAppPlacement = 'hero' | 'cta' | 'form' | 'floating'
 
 const QUALIFIED_BANDS: readonly BudgetBand[] = ['3k_7k', '7k_15k', '15k_plus']
 

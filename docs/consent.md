@@ -64,7 +64,7 @@ not load the tag until Accept).
 |---|---|---|---|
 | `generate_lead` | API returns a lead ID | `lead_id`, `transaction_id`, `form_name` | Homepage and `/ai-automation` forms |
 | `qualified_lead` | `/ai-automation` enquiry with a budget range of $3,000 or more (preliminary, budget-based signal, not proof of a qualified sale) | `lead_id`, `transaction_id`, `form_name`, `budget_band` | `/ai-automation` form |
-| `whatsapp_click` | WhatsApp button click | `placement` (`hero`, `form`, `floating`) | Buttons hidden until a number is set |
+| `whatsapp_click` | WhatsApp button click | `placement` (`hero`, `cta`, `form`, `floating`) | Buttons hidden until a number is set |
 
 Each lead event fires once per lead ID. Marking key events in GA4 and importing
 them into Google Ads are account changes and have not been made.

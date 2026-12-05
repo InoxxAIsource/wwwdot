@@ -57,10 +57,15 @@ export function SectionHead({
   )
 }
 
-/* Mono tag used for "illustrative" and "demo" labels. */
-export function Tag({ children }: { children: ReactNode }) {
+/* Mono tag used for "illustrative" and "demo" labels. `strong` raises the
+   contrast for tags that sit over imagery. */
+export function Tag({ children, strong = false }: { children: ReactNode; strong?: boolean }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+    <span
+      className={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] ${
+        strong ? 'border-ink/30 text-ink/80' : 'border-line text-muted'
+      }`}
+    >
       {children}
     </span>
   )

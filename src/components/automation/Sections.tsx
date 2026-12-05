@@ -23,7 +23,8 @@ import {
   PROOF,
   WHY_CUSTOM,
 } from '@/data/aiAutomation'
-import { ArrowIcon, SectionHead, Tag, sectionY, wrap } from './ui'
+import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { ArrowIcon, Eyebrow, SectionHead, Tag, primaryBtn, sectionY, wrap } from './ui'
 
 const icons: Record<string, LucideIcon> = {
   Bot,
@@ -301,6 +302,45 @@ export function Proof() {
       </div>
 
       <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-muted">{PROOF.note}</p>
+    </section>
+  )
+}
+
+/* Mid-page conversion band, after the proof. Compact, with a soft accent glow
+   from the top right. The WhatsApp button renders only once a number is set. */
+export function MidCta() {
+  return (
+    <section aria-labelledby="mid-cta-title" className={`${wrap} pb-4 md:pb-8`}>
+      <Reveal>
+        <div className="relative overflow-hidden rounded-2xl border border-accent/30 bg-surface p-7 md:p-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_130%_at_100%_0%,hsl(28_100%_55%/0.14),transparent_62%)]"
+          />
+          <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-7">
+              <Eyebrow>Your workflow</Eyebrow>
+              <h2
+                id="mid-cta-title"
+                className="mt-4 max-w-[24ch] text-3xl font-semibold leading-[1.05] tracking-tighter md:text-4xl"
+              >
+                What would you automate if your software could do more?
+              </h2>
+              <p className="mt-4 max-w-[52ch] leading-relaxed text-muted md:text-lg">
+                Tell us about your current workflow. We&apos;ll help you identify what can be
+                automated, integrated or built from scratch.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+              <a href="#enquire" data-cursor="hover" className={primaryBtn}>
+                Discuss Your Project
+                <ArrowIcon />
+              </a>
+              <WhatsAppButton placement="cta" />
+            </div>
+          </div>
+        </div>
+      </Reveal>
     </section>
   )
 }

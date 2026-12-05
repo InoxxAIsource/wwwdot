@@ -50,12 +50,14 @@ export function AutomationHero() {
               </span>
             </h1>
 
-            <p
-              className="hero-rise order-2 mt-5 max-w-[52ch] text-base leading-relaxed text-muted md:order-none md:mt-6 md:text-lg"
-              style={rise(120)}
-            >
-              {HERO.sub}
-            </p>
+            <div className="hero-rise order-2 mt-5 md:order-none md:mt-6" style={rise(120)}>
+              {/* The rise animation sits on this wrapper, not on the paragraph: a width in
+              ch units on an element that is itself animating is not re-resolved
+              when the web font arrives, and would keep the fallback font's width. */}
+              <p className="max-w-[52ch] text-base leading-relaxed text-muted md:text-lg">
+                {HERO.sub}
+              </p>
+            </div>
 
             <div
               className="hero-rise order-1 mt-5 flex flex-wrap items-center gap-2 md:order-none md:mt-8 md:gap-3"
@@ -88,18 +90,18 @@ export function AutomationHero() {
 /* A static, labelled illustration of one workflow run. No numbers, no claims. */
 function RunPanel() {
   return (
-    <div className="rounded-2xl border border-line bg-bg/80 shadow-[0_40px_90px_-40px_hsl(0_0%_0%/0.65)] backdrop-blur-sm">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-        <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
+    <div className="rounded-2xl border border-ink/15 bg-bg/90 shadow-[0_40px_90px_-40px_hsl(0_0%_0%/0.65)] backdrop-blur-md">
+      <div className="flex items-center justify-between gap-3 border-b border-ink/10 px-5 py-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/80">
           Workflow · {HERO_RUN.title}
         </p>
-        <Tag>Illustrative</Tag>
+        <Tag strong>Illustrative</Tag>
       </div>
       <ol className="px-5 py-2">
         {HERO_RUN.rows.map((row, i) => (
           <li
             key={row.stage}
-            className={`flex items-start gap-4 py-3.5 ${i > 0 ? 'border-t border-line' : ''}`}
+            className={`flex items-start gap-4 py-3.5 ${i > 0 ? 'border-t border-ink/10' : ''}`}
           >
             <span
               aria-hidden="true"
@@ -108,7 +110,7 @@ function RunPanel() {
                   ? 'border-accent/50 bg-accent-soft text-accent'
                   : row.state === 'active'
                     ? 'border-accent bg-accent text-bg'
-                    : 'border-line text-muted'
+                    : 'border-ink/35 text-ink/70'
               }`}
             >
               {row.state === 'done' ? (
@@ -116,15 +118,15 @@ function RunPanel() {
               ) : row.state === 'active' ? (
                 <span className="size-2 rounded-full bg-bg motion-safe:animate-pulse" />
               ) : (
-                <span className="size-1.5 rounded-full bg-line" />
+                <span className="size-1.5 rounded-full bg-ink/40" />
               )}
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink/75">
                 {row.stage}
               </p>
               <p
-                className={`mt-1 text-sm leading-snug ${row.state === 'pending' ? 'text-muted' : 'text-ink'}`}
+                className={`mt-1 text-sm leading-snug ${row.state === 'pending' ? 'text-ink/75' : 'text-ink'}`}
               >
                 {row.text}
               </p>
