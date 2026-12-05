@@ -8,6 +8,7 @@ import { videoMeta } from '@/data/videoMeta'
 import { caseStudies } from '@/data/caseStudies'
 import { servicePages } from '@/data/servicePages'
 import { Nav } from '@/components/Nav'
+import { SiteJsonLd } from '@/components/SiteJsonLd'
 import { Footer } from '@/components/Footer'
 import { WatchVideo } from '@/components/WatchVideo'
 
@@ -113,6 +114,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
+      <SiteJsonLd />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}

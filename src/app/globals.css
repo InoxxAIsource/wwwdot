@@ -17,8 +17,71 @@
   --color-accent: hsl(28 100% 55%);
   --color-accent-soft: hsl(28 100% 55% / 0.12);
 
-  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-sans: "General Sans", "General Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace, monospace;
+}
+
+/*
+  Metric-matched fallbacks. While a web font is loading, text is set in Arial
+  (or Courier New for mono) resized to the same average width and vertical
+  metrics, so swapping in the real font barely moves anything. Values were
+  measured from the loaded fonts, per weight, the way next/font derives them.
+  Where the system font is missing the stack falls through to system-ui.
+*/
+@font-face {
+  font-family: 'General Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  /* Latin text only: any other glyph (arrows, symbols) falls through to the system font exactly as before. */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F;
+  font-weight: 400;
+  size-adjust: 100.58%;
+  ascent-override: 100.42%;
+  descent-override: 23.86%;
+  line-gap-override: 9.94%;
+}
+@font-face {
+  font-family: 'General Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  /* Latin text only: any other glyph (arrows, symbols) falls through to the system font exactly as before. */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F;
+  font-weight: 500;
+  size-adjust: 103.43%;
+  ascent-override: 97.65%;
+  descent-override: 23.2%;
+  line-gap-override: 9.67%;
+}
+@font-face {
+  font-family: 'General Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  /* Latin text only: any other glyph (arrows, symbols) falls through to the system font exactly as before. */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F;
+  font-weight: 600;
+  size-adjust: 99.17%;
+  ascent-override: 101.84%;
+  descent-override: 24.2%;
+  line-gap-override: 10.08%;
+}
+@font-face {
+  font-family: 'General Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  /* Latin text only: any other glyph (arrows, symbols) falls through to the system font exactly as before. */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F;
+  font-weight: 700;
+  size-adjust: 101.91%;
+  ascent-override: 99.1%;
+  descent-override: 23.55%;
+  line-gap-override: 9.81%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  /* Latin text only: any other glyph (arrows, symbols) falls through to the system font exactly as before. */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F;
+  font-weight: 100 800;
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
 }
 
 html {

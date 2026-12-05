@@ -3,8 +3,9 @@ import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 import { Faq } from '@/components/Faq'
 import { Process } from '@/components/Process'
-import { SITE_URL } from '@/data/site'
+import { org } from '@/data/site'
 import { FAQ_ITEMS, PAGE, PROCESS_STEPS } from '@/data/aiAutomation'
+import { automationGraph } from '@/lib/automationSchema'
 import { AutomationHero } from '@/components/automation/Hero'
 import {
   Capabilities,
@@ -22,19 +23,35 @@ import { FloatingWhatsApp } from '@/components/automation/FloatingWhatsApp'
 
 /*
   Paid-traffic landing page. Held out of search results and the sitemap until
-  it is decided whether it should compete with the /services pages organically;
-  Google Ads can still review it. Switch `robots` to index when decided.
+  release is approved (switch `robots` to index then). Google Ads can still
+  review a noindex page.
+
+  Metadata is specific to this route. `alternates.canonical` resolves against
+  metadataBase to https://www.wwwdot.dev/ai-automation, the address the page
+  will have in production. Structured data comes from lib/automationSchema.ts,
+  and the site-wide graph is not rendered here.
 */
+const fullTitle = `${PAGE.title} | ${org.name}`
+
 export const metadata: Metadata = {
   title: PAGE.title,
   description: PAGE.description,
   alternates: { canonical: PAGE.path },
   robots: { index: false, follow: true },
   openGraph: {
-    title: `${PAGE.title} | wwwdot.dev`,
+    type: 'website',
+    siteName: org.name,
+    title: fullTitle,
     description: PAGE.description,
     url: PAGE.path,
-    type: 'website',
+    locale: 'en_US',
+    images: [{ url: org.ogImage, width: 1200, height: 630, alt: fullTitle }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: fullTitle,
+    description: PAGE.description,
+    images: [org.ogImage],
   },
 }
 
@@ -45,36 +62,14 @@ const navLinks = [
   { label: 'FAQ', href: '#faq' },
 ]
 
-/* Structured data describes only what is visible on the page. */
-const graph = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Service',
-      '@id': `${SITE_URL}${PAGE.path}#service`,
-      name: 'AI automation and custom AI agent development',
-      description: PAGE.description,
-      serviceType: 'AI automation and custom AI agent development',
-      provider: { '@id': `${SITE_URL}/#org` },
-      areaServed: 'Worldwide',
-      url: `${SITE_URL}${PAGE.path}`,
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${SITE_URL}${PAGE.path}#faq`,
-      mainEntity: FAQ_ITEMS.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    },
-  ],
-}
 
 export default function AiAutomationPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(automationGraph) }}
+      />
       <div id="top-sentinel" className="absolute top-0 h-24 w-px" aria-hidden="true" />
       <Nav navLinks={navLinks} cta={{ label: 'Discuss Your Project', href: '#enquire' }} />
       <main>

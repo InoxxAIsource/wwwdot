@@ -6,6 +6,7 @@ import { SITE_URL, org } from '@/data/site'
 import { servicePages, serviceBySlug } from '@/data/servicePages'
 import { featured } from '@/data/featured'
 import { Nav } from '@/components/Nav'
+import { SiteJsonLd } from '@/components/SiteJsonLd'
 import { Footer } from '@/components/Footer'
 
 export function generateStaticParams() {
@@ -117,6 +118,7 @@ export default async function ServicePage({
 
   return (
     <>
+      <SiteJsonLd />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { SITE_URL, org } from '@/data/site'
 import { servicePages } from '@/data/servicePages'
 import { Nav } from '@/components/Nav'
+import { SiteJsonLd } from '@/components/SiteJsonLd'
 import { Footer } from '@/components/Footer'
 
 export const metadata: Metadata = {
@@ -58,6 +59,7 @@ const graph = {
 export default function ServicesHub() {
   return (
     <>
+      <SiteJsonLd />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}

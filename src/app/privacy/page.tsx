@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { Nav } from '@/components/Nav'
+import { SiteJsonLd } from '@/components/SiteJsonLd'
 import { Footer } from '@/components/Footer'
 import { CookieSettingsButton } from '@/components/CookieSettingsButton'
 import { businessContact } from '@/data/site'
@@ -45,6 +46,7 @@ const mail = (
 export default function PrivacyPage() {
   return (
     <>
+      <SiteJsonLd />
       <div id="top-sentinel" className="absolute top-0 h-24 w-px" aria-hidden="true" />
       <Nav base="/" />
 

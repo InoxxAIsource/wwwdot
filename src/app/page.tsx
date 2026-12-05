@@ -1,4 +1,5 @@
 import { Nav } from '@/components/Nav'
+import { SiteJsonLd } from '@/components/SiteJsonLd'
 import { Hero } from '@/components/Hero'
 import { StudioIntro } from '@/components/StudioIntro'
 import { FeaturedWork } from '@/components/FeaturedWork'
@@ -22,6 +23,7 @@ import { Cursor } from '@/components/Cursor'
 export default function Home() {
   return (
     <>
+      <SiteJsonLd />
       <div id="top-sentinel" className="absolute top-0 h-24 w-px" aria-hidden="true" />
       <Cursor />
       <Nav />

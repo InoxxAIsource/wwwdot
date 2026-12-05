@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { SITE_URL, org } from '@/data/site'
 import { featured } from '@/data/featured'
 import { Nav } from '@/components/Nav'
+import { SiteJsonLd } from '@/components/SiteJsonLd'
 import { Footer } from '@/components/Footer'
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ const graph = {
 export default function WorkHub() {
   return (
     <>
+      <SiteJsonLd />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
