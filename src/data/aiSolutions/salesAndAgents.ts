@@ -462,8 +462,8 @@ export const AGENTS: Solution[] = [
   {
     id: 'rag-knowledge-assistant',
     category: 'agents',
-    name: 'RAG and company knowledge assistants',
-    short: 'Company knowledge assistant',
+    name: 'AI that answers from your documents (RAG knowledge assistants)',
+    short: 'Answers from your documents (RAG)',
     maturity: 'established',
     summary:
       'Answers questions from your own documents, policies and data, and shows the source for every answer. Access follows each person’s permissions, so people see only what they are allowed to see.',
@@ -560,8 +560,8 @@ export const AGENTS: Solution[] = [
   {
     id: 'multi-agent-systems',
     category: 'agents',
-    name: 'Multi-agent systems',
-    short: 'Multi-agent systems',
+    name: 'AI teams and multi-agent systems',
+    short: 'AI teams (multi-agent)',
     maturity: 'emerging',
     maturityNote:
       'Several cooperating agents add complexity. We use them only when a single agent with clear tools would not do the job, and we test them heavily.',

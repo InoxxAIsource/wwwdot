@@ -1,24 +1,40 @@
 'use client'
 
 import { useState, type KeyboardEvent } from 'react'
-import { ECOSYSTEM } from '@/data/integrationsEcosystem'
+import { BASIS_LABEL, BASIS_LEGEND, ECOSYSTEM, type Basis } from '@/data/integrationsEcosystem'
 import { SectionHead, sectionY, wrap } from './ui'
 
 /*
-  Integration ecosystem: ten groups around a core. Selecting a group lists what
-  we can connect to. Everything is rendered in the HTML (inactive panels are
+  Integration ecosystem: nine categories around a core. Selecting one shows what
+  we can connect to, as name tiles. Everything is rendered in the HTML (inactive panels are
   `hidden`; a <noscript> rule shows them all). Original SVG and CSS only; no
   vendor logos, so nothing here implies a partnership.
 */
-const ROWS = 5
 const groups = ECOSYSTEM.groups
-const left = groups.slice(0, ROWS)
-const right = groups.slice(ROWS)
+const LEFT = 5
+const left = groups.slice(0, LEFT)
+const right = groups.slice(LEFT)
+
+const badge: Record<Basis, string> = {
+  portfolio: 'border-accent bg-accent text-bg',
+  infrastructure: 'border-accent/70 text-accent',
+  potential: 'border-ink/25 text-ink/70',
+}
+const tile: Record<Basis, string> = {
+  portfolio: 'border-accent/60 bg-accent-soft',
+  infrastructure: 'border-accent/35 bg-bg',
+  potential: 'border-ink/15 bg-bg',
+}
+const Badge = ({ basis }: { basis: Basis }) => (
+  <span className={`inline-flex w-fit items-center rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] ${badge[basis]}`}>
+    {BASIS_LABEL[basis]}
+  </span>
+)
 
 export function IntegrationEcosystem() {
   const [active, setActive] = useState(groups[0].id)
 
-  const move = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+  const move = (e: KeyboardEvent<HTMLButtonElement>, i: number, v: string) => {
     let n = i
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % groups.length
     else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + groups.length) % groups.length
@@ -27,23 +43,23 @@ export function IntegrationEcosystem() {
     else return
     e.preventDefault()
     setActive(groups[n].id)
-    document.getElementById(`eco-tab-${groups[n].id}`)?.focus()
+    document.getElementById(`eco-tab-${groups[n].id}-${v}`)?.focus()
   }
 
-  const button = (g: (typeof groups)[number]) => {
+  const button = (g: (typeof groups)[number], v: string) => {
     const i = groups.indexOf(g)
     const on = g.id === active
     return (
       <button
         key={g.id}
-        id={`eco-tab-${g.id}`}
+        id={`eco-tab-${g.id}-${v}`}
         role="tab"
         type="button"
         aria-selected={on}
         aria-controls={`eco-panel-${g.id}`}
         tabIndex={on ? 0 : -1}
         onClick={() => setActive(g.id)}
-        onKeyDown={(e) => move(e, i)}
+        onKeyDown={(e) => move(e, i, v)}
         className={`flex h-full w-full cursor-pointer items-center gap-3 rounded-xl border px-4 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
           on ? 'border-accent bg-accent-soft font-semibold text-ink' : 'border-line bg-bg text-muted hover:border-ink/30 hover:text-ink'
         }`}
@@ -54,43 +70,49 @@ export function IntegrationEcosystem() {
     )
   }
 
+  const lines = (n: number, side: 'l' | 'r') =>
+    Array.from({ length: n }).map((_, r) => {
+      const y = (r + 0.5) * (100 / n)
+      const d = side === 'l' ? `M30 ${y} C 40 ${y}, 41 50, 50 50` : `M70 ${y} C 60 ${y}, 59 50, 50 50`
+      return <path key={side + r} className="eco-line" d={d} vectorEffect="non-scaling-stroke" />
+    })
+
   return (
     <section id="integrations" className={`${wrap} ${sectionY}`}>
       <SectionHead eyebrow={ECOSYSTEM.eyebrow} title={ECOSYSTEM.title} intro={ECOSYSTEM.intro} />
 
-      <div className="mt-12 md:mt-14">
-        <div role="tablist" aria-label="Integration groups" className="relative">
+      <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3" aria-label="How to read the labels">
+        {BASIS_LEGEND.map((l) => (
+          <p key={l.basis} className="flex max-w-[34ch] items-start gap-2 text-xs leading-snug text-muted">
+            <span className="mt-px shrink-0">
+              <Badge basis={l.basis} />
+            </span>
+            {l.text}
+          </p>
+        ))}
+      </div>
+
+      <div className="mt-8">
+        <div role="tablist" aria-label="Integration categories" className="relative">
           {/* Mobile and tablet: a plain grid. */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:hidden">
             {groups.map((g) => (
               <div key={g.id} className="h-14">
-                {button(g)}
+                {button(g, 'm')}
               </div>
             ))}
           </div>
 
-          {/* Desktop: five groups, the core, five groups. */}
+          {/* Desktop: five categories, the core, four categories. */}
           <div className="relative hidden lg:block">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="eco absolute inset-0 h-full w-full"
-            >
-              {Array.from({ length: ROWS }).map((_, r) => {
-                const y = (r + 0.5) * (100 / ROWS)
-                return (
-                  <g key={r}>
-                    <path className="eco-line" d={`M30 ${y} C 40 ${y}, 41 50, 50 50`} vectorEffect="non-scaling-stroke" />
-                    <path className="eco-line" d={`M70 ${y} C 60 ${y}, 59 50, 50 50`} vectorEffect="non-scaling-stroke" />
-                  </g>
-                )
-              })}
+            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="eco absolute inset-0 h-full w-full">
+              {lines(left.length, 'l')}
+              {lines(right.length, 'r')}
             </svg>
-            <div className="relative grid grid-cols-[30%_1fr_30%]">
-              <div className="grid auto-rows-[4.5rem]">
+            <div className="relative grid h-[22.5rem] grid-cols-[30%_1fr_30%]">
+              <div className="grid grid-rows-5">
                 {left.map((g) => (
-                  <div key={g.id} className="py-1.5">{button(g)}</div>
+                  <div key={g.id} className="py-1.5">{button(g, 'd')}</div>
                 ))}
               </div>
               <div className="grid place-items-center">
@@ -104,9 +126,9 @@ export function IntegrationEcosystem() {
                   </span>
                 </div>
               </div>
-              <div className="grid auto-rows-[4.5rem]">
+              <div className="grid grid-rows-4">
                 {right.map((g) => (
-                  <div key={g.id} className="py-1.5">{button(g)}</div>
+                  <div key={g.id} className="py-2">{button(g, 'd')}</div>
                 ))}
               </div>
             </div>
@@ -119,27 +141,21 @@ export function IntegrationEcosystem() {
               key={g.id}
               id={`eco-panel-${g.id}`}
               role="tabpanel"
-              aria-labelledby={`eco-tab-${g.id}`}
+              aria-labelledby={`eco-tab-${g.id}-d`}
               data-eco-panel
               data-off={g.id !== active ? '' : undefined}
               className="rounded-2xl border border-ink/15 bg-surface p-6 md:p-8"
             >
               <h3 className="text-xl font-semibold tracking-tight">{g.name}</h3>
               <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted md:text-base">{g.note}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {g.items.map((it) => (
-                  <li
-                    key={it.name}
-                    className={`rounded-full border px-3.5 py-1.5 text-sm ${
-                      it.portfolio ? 'border-accent/60 bg-accent-soft text-ink' : 'border-ink/20 bg-bg text-ink'
-                    }`}
-                  >
-                    {it.name}
-                    {it.portfolio && (
-                      <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
-                        <span aria-hidden="true">● </span>Portfolio
-                      </span>
-                    )}
+                  <li key={it.name} className={`flex min-h-[5.5rem] flex-col justify-between gap-3 rounded-xl border p-4 ${tile[it.basis]}`}>
+                    <div>
+                      <p className="text-lg font-semibold leading-tight tracking-tight">{it.name}</p>
+                      {it.what && <p className="mt-1 text-xs leading-snug text-ink/70">{it.what}</p>}
+                    </div>
+                    <Badge basis={it.basis} />
                   </li>
                 ))}
               </ul>
@@ -147,7 +163,7 @@ export function IntegrationEcosystem() {
           ))}
         </div>
         <noscript>
-          <style>{`[data-off]{display:block!important;margin-bottom:1rem}[aria-label="Integration groups"]{display:none!important}`}</style>
+          <style>{`[data-off]{display:block!important;margin-bottom:1rem}[aria-label="Integration categories"]{display:none!important}`}</style>
         </noscript>
 
         <p className="mt-5 max-w-[72ch] text-sm leading-relaxed text-muted">{ECOSYSTEM.legend}</p>

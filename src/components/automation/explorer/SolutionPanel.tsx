@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Plus } from 'lucide-react'
 import { MATURITY_LABEL, type Solution } from '@/data/aiSolutions'
+import { BUSINESS_VIEW } from '@/data/aiSolutions/businessView'
 import { COMPOSITIONS } from './compositions'
 import { Pipeline } from './Pipeline'
 import { ArrowIcon, Tag, primaryBtn } from '../ui'
@@ -48,6 +49,7 @@ const List = ({ items }: { items: string[] }) => (
 */
 export function SolutionPanel({ s, hidden }: { s: Solution; hidden: boolean }) {
   const Composition = s.flagship ? COMPOSITIONS[s.flagship] : null
+  const view = BUSINESS_VIEW[s.id]
 
   return (
     <div
@@ -76,14 +78,27 @@ export function SolutionPanel({ s, hidden }: { s: Solution; hidden: boolean }) {
 
         <div className="p-5 md:p-8">
           <h3 className="text-2xl font-semibold leading-tight tracking-tight md:text-3xl">{s.name}</h3>
-          <p className="mt-4 max-w-[68ch] leading-relaxed text-ink/90 md:text-lg">
-            <span className="mr-3 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-              What it does
-            </span>
-            {s.summary}
-          </p>
+          <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-ink md:text-xl">{view.plain}</p>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-ink/15 bg-surface p-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">In your business</p>
+              <p className="mt-2 leading-relaxed text-ink/90">{view.scenario}</p>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/70">
+                Illustrative scenario, not a client case
+              </p>
+            </div>
+            <div className="rounded-xl border border-accent/40 bg-accent-soft p-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">The outcome</p>
+              <p className="mt-2 leading-relaxed text-ink">{s.stages[5]}</p>
+              <p className="mt-3 border-t border-accent/30 pt-3 text-sm text-ink/90">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Where a person decides </span>
+                {s.stages[4]}
+              </p>
+            </div>
+          </div>
           {s.maturityNote && (
-            <p className="mt-3 max-w-[68ch] rounded-lg border border-accent/30 bg-accent-soft px-4 py-3 text-sm leading-relaxed text-ink/90">
+            <p className="mt-4 max-w-[68ch] rounded-lg border border-accent/30 bg-accent-soft px-4 py-3 text-sm leading-relaxed text-ink/90">
               {s.maturityNote}
             </p>
           )}
@@ -96,18 +111,27 @@ export function SolutionPanel({ s, hidden }: { s: Solution; hidden: boolean }) {
           ) : (
             <div className="mt-8 rounded-xl border border-ink/15 bg-surface p-5 md:p-7">
               <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70">
-                Example workflow · illustrative
+                How it works · example workflow · illustrative
               </p>
               <Pipeline stages={s.stages} />
             </div>
           )}
 
           <div className="mt-8 grid gap-x-10 lg:grid-cols-2">
-            <Disclosure title="Business problems it solves">
+            <Disclosure title="Business problems it solves" open>
               <List items={s.problems} />
             </Disclosure>
-            <Disclosure title="Example tasks">
+            <Disclosure title="Example tasks" open>
               <List items={s.tasks} />
+            </Disclosure>
+            <Disclosure title="Human approval and operational controls" open>
+              <List items={s.controls} />
+            </Disclosure>
+            <Disclosure title="Target businesses">
+              <p>{s.businesses}</p>
+            </Disclosure>
+            <Disclosure title="Technical summary">
+              <p>{s.summary}</p>
             </Disclosure>
             <Disclosure title="Potential integrations">
               <ul className="flex flex-wrap gap-2">
@@ -121,14 +145,8 @@ export function SolutionPanel({ s, hidden }: { s: Solution; hidden: boolean }) {
                 Potential only: connection depends on the system’s API and the scope of the project.
               </p>
             </Disclosure>
-            <Disclosure title="Target businesses">
-              <p>{s.businesses}</p>
-            </Disclosure>
             <Disclosure title="What we can customise">
               <List items={s.customize} />
-            </Disclosure>
-            <Disclosure title="Human approval and operational controls" open>
-              <List items={s.controls} />
             </Disclosure>
             <Disclosure title="Monitoring and reliability">
               <List items={s.reliability} />

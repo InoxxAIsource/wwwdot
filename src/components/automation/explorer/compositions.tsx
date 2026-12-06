@@ -208,7 +208,8 @@ export function SalesComposition() {
   return (
     <div role="group" aria-label="Illustrative AI sales agent interface with sample data">
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className={`${frame} p-4 lg:col-span-6`}>
+        <div className="grid content-start gap-4 lg:col-span-6">
+        <div className={`${frame} p-4`}>
           <Label>Pipeline · sample leads</Label>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
             {cols.map(([title, leads]) => (
@@ -221,6 +222,16 @@ export function SalesComposition() {
                 ))}
               </div>
             ))}
+          </div>
+        </div>
+<div className={`${frame} p-4`}>
+            <Label>CRM activity</Label>
+            <ul className="mt-2 grid gap-1.5 text-xs text-ink/80">
+              <li>Brief created and linked to the account</li>
+              <li>Score recorded with its reasons</li>
+              <li>Draft prepared, not sent</li>
+              <li>Meeting slots held tentatively</li>
+            </ul>
           </div>
         </div>
 
@@ -276,15 +287,7 @@ export function SalesComposition() {
             </div>
           </div>
 
-          <div className={`${frame} p-4`}>
-            <Label>CRM activity</Label>
-            <ul className="mt-2 grid gap-1.5 text-xs text-ink/80">
-              <li>Brief created and linked to the account</li>
-              <li>Score recorded with its reasons</li>
-              <li>Draft prepared, not sent</li>
-              <li>Meeting slots held tentatively</li>
-            </ul>
-          </div>
+          
         </div>
       </div>
       <Caption>Illustrative interface · sample data · not a shipped product</Caption>
@@ -300,7 +303,8 @@ export function VoiceComposition() {
   return (
     <div role="group" aria-label="Illustrative AI voice agent interface with sample data">
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className={`${frame} p-4 lg:col-span-7`}>
+        <div className="grid content-start gap-4 lg:col-span-7">
+        <div className={`${frame} p-4`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="grid size-9 place-items-center rounded-full bg-accent-soft text-accent ring-1 ring-accent/40">
@@ -342,6 +346,21 @@ export function VoiceComposition() {
           </div>
           <Caption>Sample transcript · no microphone or voice service is used here</Caption>
         </div>
+<div className={`${frame} p-4`}>
+            <div className="flex items-center gap-2">
+              <ShieldCheck size={14} className="text-accent" aria-hidden="true" />
+              <Label>Hand over to staff when</Label>
+            </div>
+            <ul className="mt-2 grid gap-1.5 text-xs text-ink/80">
+              <li>The caller asks for a person</li>
+              <li>A complaint or an urgent matter is mentioned</li>
+              <li>The request is outside the listed intents</li>
+            </ul>
+            <p className="mt-3 text-[11px] text-ink/70">
+              The agent discloses that it is an AI assistant at the start of every call.
+            </p>
+          </div>
+        </div>
 
         <div className="grid content-start gap-4 lg:col-span-5">
           <div className={`${frame} p-4`}>
@@ -361,20 +380,7 @@ export function VoiceComposition() {
               needed.
             </p>
           </div>
-          <div className={`${frame} p-4`}>
-            <div className="flex items-center gap-2">
-              <ShieldCheck size={14} className="text-accent" aria-hidden="true" />
-              <Label>Hand over to staff when</Label>
-            </div>
-            <ul className="mt-2 grid gap-1.5 text-xs text-ink/80">
-              <li>The caller asks for a person</li>
-              <li>A complaint or an urgent matter is mentioned</li>
-              <li>The request is outside the listed intents</li>
-            </ul>
-            <p className="mt-3 text-[11px] text-ink/70">
-              The agent discloses that it is an AI assistant at the start of every call.
-            </p>
-          </div>
+          
         </div>
       </div>
       <Caption>Illustrative interface · sample data · not a shipped product</Caption>
@@ -574,7 +580,7 @@ export function AssistantComposition() {
   return (
     <div role="group" aria-label="Illustrative business assistant interface with sample data">
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className={`${frame} p-4 lg:col-span-4`}>
+        <div className={`${frame} self-start p-4 lg:col-span-4`}>
           <div className="flex items-center gap-2">
             <Mail size={14} className="text-accent" aria-hidden="true" />
             <Label>Email triage · sample</Label>
@@ -598,7 +604,7 @@ export function AssistantComposition() {
           <p className="mt-3 text-[11px] text-ink/70">2 reply drafts ready for review</p>
         </div>
 
-        <div className={`${frame} p-4 lg:col-span-4`}>
+        <div className={`${frame} self-start p-4 lg:col-span-4`}>
           <Label>Calendar · today</Label>
           <ul className="mt-3 grid gap-2 text-xs">
             {[

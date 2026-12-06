@@ -303,8 +303,8 @@ export const INFRASTRUCTURE: Solution[] = [
   {
     id: 'mcp-servers',
     category: 'infrastructure',
-    name: 'MCP server development',
-    short: 'MCP servers',
+    name: 'Connecting AI to your tools (MCP servers)',
+    short: 'Connect AI to tools (MCP)',
     maturity: 'maturing',
     maturityNote:
       'The Model Context Protocol is an open standard now governed by the Linux Foundation’s Agentic AI Foundation. Tooling is moving quickly, so we pin versions and test on upgrade.',
@@ -354,8 +354,8 @@ export const INFRASTRUCTURE: Solution[] = [
   {
     id: 'api-tool-integrations',
     category: 'infrastructure',
-    name: 'API and tool integrations',
-    short: 'API and tool integrations',
+    name: 'Connecting your software (API and tool integrations)',
+    short: 'Connect your software (APIs)',
     maturity: 'established',
     summary:
       'Connects agents to the systems that hold your data and perform your actions, including systems with poor or no APIs, through well-defined tools with validation and error handling.',
@@ -403,8 +403,8 @@ export const INFRASTRUCTURE: Solution[] = [
   {
     id: 'multi-agent-orchestration',
     category: 'infrastructure',
-    name: 'Multi-agent orchestration',
-    short: 'Multi-agent orchestration',
+    name: 'Coordinating AI teams (multi-agent orchestration)',
+    short: 'AI team coordination',
     maturity: 'emerging',
     maturityNote:
       'Orchestration frameworks are changing quickly. We keep the control logic in your code, so you are not tied to one framework.',
@@ -454,8 +454,8 @@ export const INFRASTRUCTURE: Solution[] = [
   {
     id: 'model-routing',
     category: 'infrastructure',
-    name: 'Model routing',
-    short: 'Model routing',
+    name: 'Choosing the right AI model for each job (model routing)',
+    short: 'Right model per job',
     maturity: 'maturing',
     summary:
       'Chooses the right model for each task by quality, speed, cost and data rules, with fallbacks when a provider is slow or unavailable. Changing model becomes a configuration change.',
@@ -503,8 +503,8 @@ export const INFRASTRUCTURE: Solution[] = [
   {
     id: 'agent-memory-context',
     category: 'infrastructure',
-    name: 'Agent memory and context',
-    short: 'Memory and context',
+    name: 'AI memory for your business (agent memory and context)',
+    short: 'AI memory',
     maturity: 'maturing',
     summary:
       'Gives agents the context they need, such as customer history, preferences and prior decisions, stored outside any one model, with rules for what is remembered, who can see it and when it expires.',
@@ -552,8 +552,8 @@ export const INFRASTRUCTURE: Solution[] = [
   {
     id: 'agent-dashboards',
     category: 'infrastructure',
-    name: 'Agent management dashboards',
-    short: 'Agent management dashboards',
+    name: 'See what your AI is doing (agent management dashboards)',
+    short: 'AI control dashboards',
     maturity: 'maturing',
     summary:
       'An operations console for your agents: what they are doing, what is waiting for approval, what failed and what it cost. Operators can pause, review and correct from one place.',
@@ -601,8 +601,8 @@ export const INFRASTRUCTURE: Solution[] = [
   {
     id: 'human-approval-systems',
     category: 'infrastructure',
-    name: 'Human approval systems',
-    short: 'Human approval systems',
+    name: 'You approve before AI acts (human approval systems)',
+    short: 'Approval workflows',
     maturity: 'established',
     summary:
       'The checkpoints that keep people in charge: approval requests with the evidence attached, routing to the right approver, deadlines, escalation and a permanent record of who decided what.',
@@ -650,8 +650,8 @@ export const INFRASTRUCTURE: Solution[] = [
   {
     id: 'monitoring-evals-cost',
     category: 'infrastructure',
-    name: 'Agent monitoring, evaluations and cost management',
-    short: 'Monitoring, evaluations and cost',
+    name: 'Keeping AI reliable and affordable (monitoring, evaluations and cost management)',
+    short: 'Quality and cost control',
     maturity: 'maturing',
     summary:
       'The testing and observability that make agents dependable: test sets built from real cases, automatic checks before each release, tracing in production, quality sampling and cost limits per task.',
