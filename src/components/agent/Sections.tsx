@@ -184,17 +184,13 @@ const Badge = ({ basis }: { basis: Basis }) => (
 )
 const Tile = ({ it }: { it: StackItem }) =>
   it.kind ? (
-    <li className={`flex min-h-[6.5rem] flex-col justify-between gap-2 rounded-lg border p-3 ${tile[it.basis]}`}>
-      <div>
-        <p className="font-mono text-[9px] uppercase leading-snug tracking-[0.12em] text-ink/60">{it.kind}</p>
-        <div className="mt-2 flex h-6 items-center">
-          {it.brand ? <BrandMark brand={it.brand} height={18} /> : <p className="text-sm font-semibold leading-tight tracking-tight">{it.name}</p>}
+    <li className={`flex min-h-[6rem] flex-col justify-between gap-2 rounded-lg border p-3 ${tile[it.basis]}`}>
+      <div className="flex min-h-9 flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-2.5">
+        <BrandMark brand={it.brand} />
+        <div className="min-w-0">
+          <p className="text-base font-semibold leading-tight tracking-tight">{it.name}</p>
+          {it.what && <p className="mt-0.5 text-[11px] leading-snug text-ink/75">{it.what}</p>}
         </div>
-        <p className="mt-1.5 text-[11px] leading-snug text-ink/80">
-          {it.brand ? <span className="font-semibold text-ink">{it.name}</span> : null}
-          {it.brand && it.what ? ' · ' : ''}
-          {it.what}
-        </p>
       </div>
       <Badge basis={it.basis} />
     </li>

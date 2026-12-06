@@ -8,11 +8,9 @@ Assets are stored locally and used unmodified. No partnership, endorsement or ce
 
 | Brand | Asset file | Official source | Usage conditions | Verified | Size |
 |---|---|---|---|---|---|
-| OpenAI | `public/brands/openai-wordmark-white.svg` (original: `OAI_OpenAI_Wordmark_White.svg`, Wordmark, white (official monochrome for dark backgrounds)) | https://openai.com/brand (openai-logos.zip) | OpenAI brand guidelines and Marks usage terms: use only where it directly relates to OpenAI services; do not imply endorsement or partnership; not more prominent than our own brand; unmodified; permission revocable. | 2026-12-06 | 2.1 KB (2149 B) |
+| OpenAI | `public/brands/openai-blossom-white.svg` (original: `OAI_OpenAI-Blossom_White.svg`, Blossom symbol, white (official monochrome for dark backgrounds)) | https://openai.com/brand (openai-logos.zip) | OpenAI brand guidelines and Marks usage terms: use only where it directly relates to OpenAI services; do not imply endorsement or partnership; not more prominent than our own brand; unmodified; permission revocable. | 2026-12-06 | 2.4 KB (2415 B) |
 | Hugging Face | `public/brands/huggingface-logo.svg` (original: `hf-logo.svg`, Logo mark, full colour) | https://huggingface.co/brand | Page states: "Download the official Hugging Face brand assets to use in your projects." No further restriction stated. Used unmodified, descriptively. | 2026-12-06 | 34.5 KB (35286 B) |
-| Perplexity | `public/brands/perplexity-wordmark-offwhite.svg` (original: `perplexity-wordmark-offwhite.svg`, Wordmark, Off White (official variant for dark backgrounds)) | https://www.perplexity.ai/hub/brand | Public Brand Hub with downloads. No third-party usage terms are stated on the hub. Used unmodified and descriptively, with no endorsement claim. Remove on request. | 2026-12-06 | 3.1 KB (3173 B) |
-| Together AI | `public/brands/togetherai-horizontal-color-white.svg` (original: `TogetherAI_Logo_021026_Horizontal Lockup_White.svg`, Horizontal lockup, colour on dark (official)) | https://www.together.ai/brand (Together AI Logo Suite) | Brand page offers "all the official Together AI brand assets" for download. No third-party usage terms are stated. Used unmodified and descriptively, with no endorsement claim. Remove on request. | 2026-12-06 | 3.9 KB (3967 B) |
-| OpenRouter | `public/brands/openrouter-horizontal-cloud.svg` (original: `horizontal-cloud.svg`, Horizontal lockup, Cloud (official variant for dark backgrounds)) | https://openrouter.ai/brand | Brand assets page: "ready to use"; do not stretch, recolour or remix the marks. Used unmodified and descriptively. | 2026-12-06 | 4.4 KB (4476 B) |
+| OpenRouter | `public/brands/openrouter-glyph-cloud.svg` (original: `glyph-cloud.svg`, Glyph symbol, Cloud (official variant for dark backgrounds)) | https://openrouter.ai/brand | Brand assets page: "ready to use"; do not stretch, recolour or remix the marks. Used unmodified and descriptively. | 2026-12-06 | 0.5 KB (563 B) |
 
 ## Text tiles (no logo) and why
 
@@ -26,10 +24,12 @@ Assets are stored locally and used unmodified. No partnership, endorsement or ce
 | Mistral AI | Mistral publishes a brand kit and welcomes partners and collaborators, but its asset host blocked automated download. We do not work around access controls. Can be added from a manually downloaded official kit. |
 | Alibaba (Qwen) | No official brand guideline or asset kit found; only third-party copies exist. |
 | Cohere (Command) | Press kit logos are for editorial purposes only; non-editorial use requires permission. |
+| Perplexity (Sonar) | Public brand hub with downloads, but it states no terms for third-party use. A silent policy and a remove-on-request arrangement do not establish permission. |
 | Moonshot AI (Kimi) | Logo usage terms license assets solely for editorial, media and non-commercial promotional uses. |
 | Z.ai (GLM) | No official brand guideline or asset kit found. |
 | AWS Bedrock | AWS Architecture Icons are licensed for architecture diagrams, not for identifying a vendor in a marketing list; trademark guidelines apply. |
 | Microsoft Azure | Azure icons are permitted for architecture diagrams, training and documentation; not product listings. |
 | Groq | Trademark policy: brand guidelines and assets are supplied on approved request. |
+| Together AI | Public brand page with downloads, but it states no terms for third-party use. A silent policy and a remove-on-request arrangement do not establish permission. |
 | Fireworks AI | No official brand page or asset kit found. |
 | Ollama | No official brand page or asset kit found. |

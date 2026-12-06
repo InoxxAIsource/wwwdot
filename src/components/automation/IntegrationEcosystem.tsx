@@ -152,17 +152,13 @@ export function IntegrationEcosystem() {
               <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {g.items.map((it) =>
                   it.kind ? (
-                    <li key={it.name} className={`flex min-h-[8.25rem] flex-col justify-between gap-3 rounded-xl border p-4 ${tile[it.basis]}`}>
-                      <div>
-                        <p className="font-mono text-[9px] uppercase leading-snug tracking-[0.14em] text-ink/60">{it.kind}</p>
-                        <div className="mt-3 flex h-7 items-center">
-                          {it.brand ? <BrandMark brand={it.brand} height={22} /> : <p className="text-lg font-semibold leading-tight tracking-tight">{it.name}</p>}
+                    <li key={it.name} className={`flex min-h-[6.75rem] flex-col justify-between gap-3 rounded-xl border p-4 ${tile[it.basis]}`}>
+                      <div className="flex min-h-10 flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+                        <BrandMark brand={it.brand} />
+                        <div className="min-w-0">
+                          <p className="text-base font-semibold leading-tight tracking-tight sm:text-xl">{it.name}</p>
+                          {it.what && <p className="mt-0.5 text-xs leading-snug text-ink/75">{it.what}</p>}
                         </div>
-                        <p className="mt-2 text-xs leading-snug text-ink/80">
-                          {it.brand ? <span className="font-semibold text-ink">{it.name}</span> : null}
-                          {it.brand && it.what ? ' · ' : ''}
-                          {it.what}
-                        </p>
                       </div>
                       <Badge basis={it.basis} />
                     </li>

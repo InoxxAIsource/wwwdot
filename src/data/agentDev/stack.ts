@@ -19,7 +19,7 @@ import { MODEL_DEVELOPERS, MODEL_DISCLAIMER, MODEL_HOSTING, type ModelItem } fro
 export type StackItem = { name: string; basis: Basis; what?: string; kind?: string; brand?: string }
 export type StackLayer = { id: string; name: string; note: string; items: StackItem[] }
 
-const fromModel = (m: ModelItem): StackItem => ({ name: m.name, basis: m.basis, what: m.family, kind: m.kind, brand: m.brand })
+const fromModel = (m: ModelItem): StackItem => ({ name: m.name, basis: m.basis, what: m.what, kind: m.kind, brand: m.brand })
 const p = (name: string, what?: string): StackItem => ({ name, basis: 'portfolio', what })
 const i = (name: string, what?: string): StackItem => ({ name, basis: 'infrastructure', what })
 const o = (name: string, what?: string): StackItem => ({ name, basis: 'potential', what })

@@ -1,29 +1,25 @@
 import { BRAND_ASSETS } from '@/data/brandAssets'
 
 /*
-  An official brand logo from the shared registry, served from our own origin
-  (/brands). Decorative: the provider's name is always set as text beside it, so
-  the image carries an empty alt. Returns nothing for a brand without an asset.
+  An official graphical brand symbol from the shared registry, served from our
+  own origin (/brands). Decorative: the name is always set as text beside it, so
+  the image carries an empty alt. The symbol is fitted inside a fixed square so
+  every tile lines up whatever the symbol's proportions. Returns nothing for a
+  brand without an approved asset, so the tile falls back to typography only.
 */
-const OPTICAL: Record<string, number> = { openai: 1.5, perplexity: 1.45, togetherai: 1.1 }
-
-export function BrandMark({ brand, height = 24, className = '' }: { brand?: string; height?: number; className?: string }) {
+export function BrandMark({ brand, size = 36, className = 'h-7 w-7 sm:h-9 sm:w-9' }: { brand?: string; size?: number; className?: string }) {
   const a = brand ? BRAND_ASSETS[brand] : undefined
   if (!a) return null
-  /* Optical balance: padded wordmarks are scaled so all logos carry similar weight */
-  height = Math.round(height * (OPTICAL[a.key] ?? 1))
-  const w = Math.round((height * a.width) / a.height)
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={`/brands/${a.file}`}
       alt=""
-      width={w}
-      height={height}
+      width={size}
+      height={size}
       loading="lazy"
       decoding="async"
-      className={`block max-w-full object-contain object-left ${className}`}
-      style={{ height, width: 'auto' }}
+      className={`block shrink-0 object-contain ${className}`}
     />
   )
 }

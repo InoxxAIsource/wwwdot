@@ -39,7 +39,7 @@ export type EcosystemGroup = {
 
 import { MODEL_DEVELOPERS, MODEL_DISCLAIMER, MODEL_HOSTING, type ModelItem } from './modelEcosystem'
 
-const fromModel = (m: ModelItem): EcosystemItem => ({ name: m.name, basis: m.basis, what: m.family, kind: m.kind, brand: m.brand })
+const fromModel = (m: ModelItem): EcosystemItem => ({ name: m.name, basis: m.basis, what: m.what, kind: m.kind, brand: m.brand })
 
 export const BASIS_LABEL: Record<Basis, string> = {
   portfolio: 'Portfolio',
