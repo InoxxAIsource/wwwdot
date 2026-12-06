@@ -11,7 +11,7 @@ import { FAQ_ITEMS, PAGE } from '@/data/aiAutomation'
 import { SOLUTIONS } from '@/data/aiSolutions'
 
 const url = `${SITE_URL}${PAGE.path}`
-const SERVICE_NAME = 'AI automation and custom AI agent development'
+const SERVICE_NAME = 'AI Automation Services'
 
 const offered = SOLUTIONS.map((s) => s.name)
 

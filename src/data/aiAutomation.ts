@@ -11,14 +11,14 @@
 */
 
 export const PAGE = {
-  title: 'AI Automation & Custom AI Agent Development for Businesses',
+  title: 'AI Automation Services & Business Workflow Solutions',
   description:
-    'Custom AI agents, intelligent automation and connected software systems engineered around the way your business operates. Custom projects typically start around $3,000.',
+    'Custom AI automation for WhatsApp, sales, customer support and business operations. Connected workflows engineered around your business.',
   path: '/ai-automation',
 }
 
 export const HERO = {
-  eyebrow: 'AI automation and custom AI agent development',
+  eyebrow: 'AI automation for business workflows',
   headline: ['Your business has workflows.', 'We engineer the intelligence.'],
   sub: 'Custom AI agents, intelligent automation and connected software systems engineered around the way your business operates.',
   note: 'Custom projects typically start around $3,000. We aim to respond within one business day.',
