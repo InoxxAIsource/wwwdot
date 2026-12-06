@@ -2,6 +2,7 @@
 
 import { useState, type KeyboardEvent } from 'react'
 import { BASIS_LABEL, BASIS_LEGEND, ECOSYSTEM, type Basis } from '@/data/integrationsEcosystem'
+import { BrandMark } from '@/components/BrandMark'
 import { SectionHead, sectionY, wrap } from './ui'
 
 /*
@@ -11,7 +12,7 @@ import { SectionHead, sectionY, wrap } from './ui'
   vendor logos, so nothing here implies a partnership.
 */
 const groups = ECOSYSTEM.groups
-const LEFT = 5
+const LEFT = Math.ceil(groups.length / 2)
 const left = groups.slice(0, LEFT)
 const right = groups.slice(LEFT)
 
@@ -126,9 +127,9 @@ export function IntegrationEcosystem() {
                   </span>
                 </div>
               </div>
-              <div className="grid grid-rows-4">
+              <div className="grid grid-rows-5">
                 {right.map((g) => (
-                  <div key={g.id} className="py-2">{button(g, 'd')}</div>
+                  <div key={g.id} className="py-1.5">{button(g, 'd')}</div>
                 ))}
               </div>
             </div>
@@ -149,15 +150,32 @@ export function IntegrationEcosystem() {
               <h3 className="text-xl font-semibold tracking-tight">{g.name}</h3>
               <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted md:text-base">{g.note}</p>
               <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {g.items.map((it) => (
-                  <li key={it.name} className={`flex min-h-[5.5rem] flex-col justify-between gap-3 rounded-xl border p-4 ${tile[it.basis]}`}>
-                    <div>
-                      <p className="text-lg font-semibold leading-tight tracking-tight">{it.name}</p>
-                      {it.what && <p className="mt-1 text-xs leading-snug text-ink/70">{it.what}</p>}
-                    </div>
-                    <Badge basis={it.basis} />
-                  </li>
-                ))}
+                {g.items.map((it) =>
+                  it.kind ? (
+                    <li key={it.name} className={`flex min-h-[8.25rem] flex-col justify-between gap-3 rounded-xl border p-4 ${tile[it.basis]}`}>
+                      <div>
+                        <p className="font-mono text-[9px] uppercase leading-snug tracking-[0.14em] text-ink/60">{it.kind}</p>
+                        <div className="mt-3 flex h-7 items-center">
+                          {it.brand ? <BrandMark brand={it.brand} height={22} /> : <p className="text-lg font-semibold leading-tight tracking-tight">{it.name}</p>}
+                        </div>
+                        <p className="mt-2 text-xs leading-snug text-ink/80">
+                          {it.brand ? <span className="font-semibold text-ink">{it.name}</span> : null}
+                          {it.brand && it.what ? ' · ' : ''}
+                          {it.what}
+                        </p>
+                      </div>
+                      <Badge basis={it.basis} />
+                    </li>
+                  ) : (
+                    <li key={it.name} className={`flex min-h-[5.5rem] flex-col justify-between gap-3 rounded-xl border p-4 ${tile[it.basis]}`}>
+                      <div>
+                        <p className="text-lg font-semibold leading-tight tracking-tight">{it.name}</p>
+                        {it.what && <p className="mt-1 text-xs leading-snug text-ink/70">{it.what}</p>}
+                      </div>
+                      <Badge basis={it.basis} />
+                    </li>
+                  ),
+                )}
               </ul>
             </div>
           ))}

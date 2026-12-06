@@ -1,4 +1,5 @@
 import type { Basis } from '@/data/integrationsEcosystem'
+import { MODEL_DEVELOPERS, MODEL_DISCLAIMER, MODEL_HOSTING, type ModelItem } from '@/data/modelEcosystem'
 
 /*
   Technology map for /services/ai-agent-development, as layers of an agent stack.
@@ -11,12 +12,14 @@ import type { Basis } from '@/data/integrationsEcosystem'
 
   Agent frameworks (LangGraph, OpenAI Agents SDK, Claude Agent SDK, CrewAI,
   AutoGen, LlamaIndex and the like) are POTENTIAL. We do not claim to have shipped
-  with them. No logos, no external requests, no partnership claims.
+  with them. Official logos only for brands in brandAssets.ts; no external
+  requests, no partnership claims.
 */
 
-export type StackItem = { name: string; basis: Basis; what?: string }
+export type StackItem = { name: string; basis: Basis; what?: string; kind?: string; brand?: string }
 export type StackLayer = { id: string; name: string; note: string; items: StackItem[] }
 
+const fromModel = (m: ModelItem): StackItem => ({ name: m.name, basis: m.basis, what: m.family, kind: m.kind, brand: m.brand })
 const p = (name: string, what?: string): StackItem => ({ name, basis: 'portfolio', what })
 const i = (name: string, what?: string): StackItem => ({ name, basis: 'infrastructure', what })
 const o = (name: string, what?: string): StackItem => ({ name, basis: 'potential', what })
@@ -26,8 +29,7 @@ export const STACK = {
   title: 'The agent stack, layer by layer',
   intro:
     'We choose per project and stay provider-neutral. The label on each name says how we know it, so you can weigh it accordingly.',
-  legend:
-    'Framework and tool names describe what can be used. No partnership, certification or endorsement is claimed, and logos are not used. Frameworks listed as potential are options we evaluate, not previous deliveries.',
+  legend: `${MODEL_DISCLAIMER} Framework and tool names describe what can be used. Frameworks listed as potential are options we evaluate, not previous deliveries. Official logos appear only where the owner publishes them for use.`,
   layers: [
     {
       id: 'interface',
@@ -53,7 +55,13 @@ export const STACK = {
       id: 'models',
       name: 'Models',
       note: 'Routed behind one layer, so models can be compared and swapped.',
-      items: [p('OpenAI'), p('Anthropic'), p('Google Gemini'), p('xAI'), p('DeepSeek'), o('Mistral'), o('Open-weight models'), o('Private models')],
+      items: MODEL_DEVELOPERS.map(fromModel),
+    },
+    {
+      id: 'hosting',
+      name: 'Model hosting and inference',
+      note: 'Where the models run: managed hosting, inference providers, a gateway, or locally.',
+      items: MODEL_HOSTING.map(fromModel),
     },
     {
       id: 'tools',

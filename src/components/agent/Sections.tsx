@@ -16,6 +16,7 @@ import {
 import { STACK, type StackItem } from '@/data/agentDev/stack'
 import { BASIS_LABEL, BASIS_LEGEND, type Basis } from '@/data/integrationsEcosystem'
 import { servicePages } from '@/data/servicePages'
+import { BrandMark } from '@/components/BrandMark'
 import { Reveal } from '@/lib/Reveal'
 import { ArrowIcon, Eyebrow, SectionHead, Tag, primaryBtn, sectionY, wrap } from '@/components/automation/ui'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
@@ -181,15 +182,31 @@ const Badge = ({ basis }: { basis: Basis }) => (
     {BASIS_LABEL[basis]}
   </span>
 )
-const Tile = ({ it }: { it: StackItem }) => (
-  <li className={`flex min-h-[4.5rem] flex-col justify-between gap-2 rounded-lg border p-3 ${tile[it.basis]}`}>
-    <div>
-      <p className="text-sm font-semibold leading-tight tracking-tight">{it.name}</p>
-      {it.what && <p className="mt-0.5 text-[11px] leading-snug text-ink/70">{it.what}</p>}
-    </div>
-    <Badge basis={it.basis} />
-  </li>
-)
+const Tile = ({ it }: { it: StackItem }) =>
+  it.kind ? (
+    <li className={`flex min-h-[6.5rem] flex-col justify-between gap-2 rounded-lg border p-3 ${tile[it.basis]}`}>
+      <div>
+        <p className="font-mono text-[9px] uppercase leading-snug tracking-[0.12em] text-ink/60">{it.kind}</p>
+        <div className="mt-2 flex h-6 items-center">
+          {it.brand ? <BrandMark brand={it.brand} height={18} /> : <p className="text-sm font-semibold leading-tight tracking-tight">{it.name}</p>}
+        </div>
+        <p className="mt-1.5 text-[11px] leading-snug text-ink/80">
+          {it.brand ? <span className="font-semibold text-ink">{it.name}</span> : null}
+          {it.brand && it.what ? ' · ' : ''}
+          {it.what}
+        </p>
+      </div>
+      <Badge basis={it.basis} />
+    </li>
+  ) : (
+    <li className={`flex min-h-[4.5rem] flex-col justify-between gap-2 rounded-lg border p-3 ${tile[it.basis]}`}>
+      <div>
+        <p className="text-sm font-semibold leading-tight tracking-tight">{it.name}</p>
+        {it.what && <p className="mt-0.5 text-[11px] leading-snug text-ink/70">{it.what}</p>}
+      </div>
+      <Badge basis={it.basis} />
+    </li>
+  )
 
 export function StackMap() {
   return (

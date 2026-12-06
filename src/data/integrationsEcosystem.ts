@@ -12,14 +12,22 @@
                   it offers and on the scope of the project.
 
   Names are used only to say what can be connected. No official partnership,
-  certification or endorsement is claimed, and no third-party logos are used:
-  we have not verified brand-asset permissions, so every name is set as a
-  typographic tile. Add a logo only after checking that owner's guidelines.
+  certification or endorsement is claimed. Official logos are used only for
+  brands in brandAssets.ts, whose owners publish them for use; every other name
+  is a typographic tile (see docs/brand-asset-inventory.md for the reasons).
 */
 
 export type Basis = 'portfolio' | 'infrastructure' | 'potential'
 
-export type EcosystemItem = { name: string; basis: Basis; what?: string }
+export type EcosystemItem = {
+  name: string
+  basis: Basis
+  what?: string
+  /* Role label: model developer, inference provider, hosting, local tooling */
+  kind?: string
+  /* Key in brandAssets.ts. Without one the item is a typographic name tile. */
+  brand?: string
+}
 
 export type EcosystemGroup = {
   id: string
@@ -28,6 +36,10 @@ export type EcosystemGroup = {
   note: string
   items: EcosystemItem[]
 }
+
+import { MODEL_DEVELOPERS, MODEL_DISCLAIMER, MODEL_HOSTING, type ModelItem } from './modelEcosystem'
+
+const fromModel = (m: ModelItem): EcosystemItem => ({ name: m.name, basis: m.basis, what: m.family, kind: m.kind, brand: m.brand })
 
 export const BASIS_LABEL: Record<Basis, string> = {
   portfolio: 'Portfolio',
@@ -53,24 +65,21 @@ export const ECOSYSTEM = {
   title: 'Connected to the systems you already run',
   intro:
     'An agent is only as useful as the systems it can reach. Choose a category to see what we can connect to. We build around your tools; we do not ask you to replace them.',
-  legend:
-    'Names are used only to describe what can be connected. No official partnership, certification or endorsement is claimed, and logos are not used.',
+  legend: `${MODEL_DISCLAIMER} Names describe what can be used, and official logos appear only where the owner publishes them for use. Everything else is set as a name.`,
   groups: [
     {
       id: 'models',
       name: 'AI models and intelligence',
       short: 'AI models',
       note: 'Provider-neutral by design: models can be routed, compared and swapped.',
-      items: [
-        p('OpenAI', 'GPT models'),
-        p('Anthropic', 'Claude models'),
-        p('Google', 'Gemini models'),
-        p('xAI', 'Grok models'),
-        p('DeepSeek'),
-        o('Mistral'),
-        o('Open-weight models', 'Self-hosted options'),
-        o('Private models', 'Where data must stay in-house'),
-      ],
+      items: MODEL_DEVELOPERS.map(fromModel),
+    },
+    {
+      id: 'hosting',
+      name: 'Model hosting and inference infrastructure',
+      short: 'Model hosting',
+      note: 'Where models run: managed cloud hosting, inference providers, a gateway across many models, or locally for data that must stay in-house.',
+      items: MODEL_HOSTING.map(fromModel),
     },
     {
       id: 'messaging',
