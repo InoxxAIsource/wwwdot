@@ -1,23 +1,8 @@
-import {
-  BarChart3,
-  BookOpen,
-  Bot,
-  Check,
-  FileText,
-  Filter,
-  LayoutDashboard,
-  MessageSquare,
-  Search,
-  Workflow,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { Reveal } from '@/lib/Reveal'
 import {
-  CAPABILITIES,
   FIT,
   INDUSTRIES,
-  INTEGRATIONS,
   NEXT,
   PROBLEMS,
   PROOF,
@@ -25,18 +10,6 @@ import {
 } from '@/data/aiAutomation'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { ArrowIcon, Eyebrow, SectionHead, Tag, primaryBtn, sectionY, wrap } from './ui'
-
-const icons: Record<string, LucideIcon> = {
-  Bot,
-  Workflow,
-  MessageSquare,
-  Search,
-  BookOpen,
-  Filter,
-  FileText,
-  BarChart3,
-  LayoutDashboard,
-}
 
 /* 2. Problems: an editorial ledger beside a sticky heading, not a card grid. */
 export function Problems() {
@@ -73,109 +46,6 @@ export function Problems() {
   )
 }
 
-/* 3. What we build: two large cards, three medium, four compact. */
-export function Capabilities() {
-  const card = 'rounded-2xl border border-line bg-surface'
-  return (
-    <section id="build" className="border-t border-line bg-surface/40">
-      <div className={`${wrap} ${sectionY}`}>
-        <SectionHead eyebrow={CAPABILITIES.eyebrow} title={CAPABILITIES.title} intro={CAPABILITIES.intro} />
-
-        <div className="mt-12 grid gap-4 md:mt-16 md:gap-5 lg:grid-cols-12">
-          {CAPABILITIES.featured.map((c, i) => {
-            const Icon = icons[c.icon]
-            return (
-              <Reveal key={c.title} delay={i * 80} className="lg:col-span-6">
-                <article className={`${card} flex h-full flex-col p-7 md:p-9`}>
-                  <span className="grid size-11 place-items-center rounded-full border border-accent/40 bg-accent-soft text-accent">
-                    <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-7 text-2xl font-semibold tracking-tight md:text-3xl">{c.title}</h3>
-                  <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">{c.text}</p>
-                  <ul className="mt-6 grid gap-2 border-t border-line pt-6 font-mono text-xs text-muted">
-                    {c.use.map((u) => (
-                      <li key={u} className="flex gap-3">
-                        <span aria-hidden="true" className="text-accent">→</span>
-                        {u}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            )
-          })}
-
-          {CAPABILITIES.standard.map((c, i) => {
-            const Icon = icons[c.icon]
-            return (
-              <Reveal key={c.title} delay={i * 80} className="lg:col-span-4">
-                <article className={`${card} h-full p-6 md:p-7`}>
-                  <Icon size={20} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
-                  <h3 className="mt-5 text-xl font-semibold tracking-tight">{c.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">{c.text}</p>
-                </article>
-              </Reveal>
-            )
-          })}
-
-          {CAPABILITIES.compact.map((c, i) => {
-            const Icon = icons[c.icon]
-            return (
-              <Reveal key={c.title} delay={i * 60} className="lg:col-span-3">
-                <article className={`${card} h-full p-5 md:p-6`}>
-                  <Icon size={18} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
-                  <h3 className="mt-4 text-base font-semibold tracking-tight md:text-lg">{c.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.text}</p>
-                </article>
-              </Reveal>
-            )
-          })}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* 5. Integrations: a connector map of grouped lines, not tiles. */
-export function Integrations() {
-  return (
-    <section id="integrations" className={`${wrap} ${sectionY}`}>
-      <div className="lg:grid lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-4">
-          <SectionHead eyebrow={INTEGRATIONS.eyebrow} title={INTEGRATIONS.title} intro={INTEGRATIONS.intro} />
-        </div>
-        <div className="mt-12 lg:col-span-8 lg:mt-0">
-          <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-            {INTEGRATIONS.groups.map((g, i) => (
-              <Reveal
-                as="li"
-                key={g.name}
-                delay={(i % 2) * 70}
-                className={`bg-surface ${i === INTEGRATIONS.groups.length - 1 ? 'sm:col-span-2' : ''}`}
-              >
-                <div className="p-6 md:p-7">
-                  <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-accent">{g.name}</h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {g.items.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-full border border-line bg-bg px-3.5 py-1.5 text-sm text-ink"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-          <p className="mt-5 max-w-[64ch] text-sm leading-relaxed text-muted">{INTEGRATIONS.note}</p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* 6. Industries: an index of rows, with the human checkpoint on each. */
 export function Industries() {
   return (
@@ -201,10 +71,20 @@ export function Industries() {
                 <div className="group grid gap-2 border-b border-line py-6 transition-colors hover:bg-accent-soft md:grid-cols-12 md:gap-8 md:px-0">
                   <h3 className="text-xl font-semibold tracking-tight md:col-span-3">{it.name}</h3>
                   <p className="text-sm leading-relaxed text-muted md:col-span-5 md:text-base">{it.workflow}</p>
-                  <p className="flex gap-3 text-sm leading-relaxed text-ink md:col-span-4 md:text-base">
-                    <Check size={16} strokeWidth={2} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
-                    {it.checkpoint}
-                  </p>
+                  <div className="md:col-span-4">
+                    <p className="flex gap-3 text-sm leading-relaxed text-ink md:text-base">
+                      <Check size={16} strokeWidth={2} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
+                      {it.checkpoint}
+                    </p>
+                    <a
+                      href={`#solution-${it.solution}`}
+                      data-cursor="hover"
+                      className="mt-3 inline-flex items-center gap-2 pl-7 font-mono text-[11px] uppercase tracking-[0.2em] text-accent transition-opacity hover:opacity-70"
+                    >
+                      View the agent
+                      <ArrowIcon size={12} />
+                    </a>
+                  </div>
                 </div>
               </Reveal>
             ))}

@@ -8,17 +8,16 @@ import { FAQ_ITEMS, PAGE, PROCESS_STEPS } from '@/data/aiAutomation'
 import { automationGraph } from '@/lib/automationSchema'
 import { AutomationHero } from '@/components/automation/Hero'
 import {
-  Capabilities,
   Fit,
   Industries,
-  Integrations,
   MidCta,
   NextSteps,
   Problems,
   Proof,
   WhyCustom,
 } from '@/components/automation/Sections'
-import { WorkflowDemo } from '@/components/automation/WorkflowDemo'
+import { SolutionsExplorer } from '@/components/automation/explorer/SolutionsExplorer'
+import { IntegrationEcosystem } from '@/components/automation/IntegrationEcosystem'
 import { LeadForm } from '@/components/automation/LeadForm'
 import { FloatingWhatsApp } from '@/components/automation/FloatingWhatsApp'
 
@@ -57,8 +56,8 @@ export const metadata: Metadata = {
 }
 
 const navLinks = [
-  { label: 'What we build', href: '#build' },
-  { label: 'How it works', href: '#workflow' },
+  { label: 'Solutions', href: '#solutions' },
+  { label: 'Integrations', href: '#integrations' },
   { label: 'Proof', href: '#proof' },
   { label: 'FAQ', href: '#faq' },
 ]
@@ -76,9 +75,8 @@ export default function AiAutomationPage() {
       <main>
         <AutomationHero />
         <Problems />
-        <Capabilities />
-        <WorkflowDemo />
-        <Integrations />
+        <SolutionsExplorer />
+        <IntegrationEcosystem />
         <Industries />
         <Proof />
         <MidCta />

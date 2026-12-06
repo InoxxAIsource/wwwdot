@@ -7,16 +7,13 @@
   The only contact detail is the public business email.
 */
 import { SITE_URL, org, businessContact } from '@/data/site'
-import { CAPABILITIES, FAQ_ITEMS, PAGE } from '@/data/aiAutomation'
+import { FAQ_ITEMS, PAGE } from '@/data/aiAutomation'
+import { SOLUTIONS } from '@/data/aiSolutions'
 
 const url = `${SITE_URL}${PAGE.path}`
 const SERVICE_NAME = 'AI automation and custom AI agent development'
 
-const offered = [
-  ...CAPABILITIES.featured,
-  ...CAPABILITIES.standard,
-  ...CAPABILITIES.compact,
-].map((c) => c.title)
+const offered = SOLUTIONS.map((s) => s.name)
 
 export const automationGraph = {
   '@context': 'https://schema.org',

@@ -1,0 +1,660 @@
+import type { Solution } from './types'
+
+/* Category 1: sales, marketing and customer experience. */
+export const SALES_CX: Solution[] = [
+  {
+    id: 'whatsapp-agent',
+    category: 'sales-cx',
+    name: 'WhatsApp AI agents',
+    short: 'WhatsApp agent',
+    maturity: 'maturing',
+    flagship: 'whatsapp',
+    summary:
+      'A business-specific agent on the official WhatsApp Business Platform. It answers customer questions, qualifies enquiries, books appointments and hands the conversation to your team when a person is needed. It handles your own sales and support. It is not a general-purpose assistant.',
+    problems: [
+      'Enquiries arrive out of hours and wait for a reply',
+      'Staff retype conversation details into the CRM',
+      'Customers ask the same questions about hours, availability and process',
+    ],
+    tasks: [
+      'Answer questions from content you have approved',
+      'Ask qualifying questions and record the answers',
+      'Offer and book appointment slots',
+      'Write a summary and next step to the CRM',
+    ],
+    integrations: [
+      'WhatsApp Business Platform, through a messaging provider',
+      'CRM',
+      'Calendar',
+      'Booking or order system',
+      'Helpdesk',
+    ],
+    businesses:
+      'Clinics, schools, property agencies, retailers and service businesses whose customers already message them on WhatsApp.',
+    customize: [
+      'Tone, languages and conversation flows',
+      'Qualification criteria and routing rules',
+      'Business hours, escalation triggers and message templates',
+    ],
+    controls: [
+      'Customers opt in before you message them, and approved templates are used outside the 24-hour service window, as the platform requires',
+      'A person can take over at any point, and sensitive topics hand over automatically',
+    ],
+    reliability: [
+      'Answers come only from approved content; unknown questions are escalated, not guessed',
+      'Conversations are logged and sampled for review, with alerts on failed handovers or delivery errors',
+    ],
+    stages: [
+      'A customer message arrives on WhatsApp',
+      'Works out intent, language and urgency',
+      'Reads approved content, checks the calendar, writes to the CRM',
+      'Opted-in contacts only; approved templates; no price promises',
+      'Staff take over on sensitive or unclear requests',
+      'Enquiry qualified, appointment booked, CRM updated',
+    ],
+  },
+  {
+    id: 'sales-sdr-agent',
+    category: 'sales-cx',
+    name: 'AI sales and SDR agents',
+    short: 'Sales and SDR agent',
+    maturity: 'maturing',
+    flagship: 'sales',
+    summary:
+      'Researches inbound and target leads, scores them against your criteria, drafts personalised follow-ups and proposes meetings. Your reps stay in control of what is sent.',
+    problems: [
+      'Reps spend hours researching leads before the first message',
+      'Follow-ups slip when the pipeline is busy',
+      'Lead scoring differs from person to person',
+    ],
+    tasks: [
+      'Compile a lead brief from your CRM and public company information',
+      'Score leads against written criteria and explain the score',
+      'Draft follow-up emails for rep approval',
+      'Propose meeting times and log the activity',
+    ],
+    integrations: [
+      'CRM, for example HubSpot, Salesforce, Zoho or Pipedrive',
+      'Email and calendar',
+      'Data providers you license',
+      'Slack or Microsoft Teams',
+      'Meeting-notes tools',
+    ],
+    businesses: 'B2B teams with a defined ideal customer profile and a CRM that is kept in use.',
+    customize: [
+      'Scoring model and ideal-customer criteria',
+      'Message style, sequences and sending rules',
+      'Which fields and activities are written back to the CRM',
+    ],
+    controls: [
+      'Drafts wait for rep approval before sending; automatic sending is optional and limited to rules you set',
+      'Sending limits, do-not-contact lists and unsubscribe handling are enforced in code',
+    ],
+    reliability: [
+      'Every claim in a lead brief links to its source so a rep can check it',
+      'Sends and score changes are logged, and rejected or edited drafts are reviewed regularly',
+    ],
+    stages: [
+      'A new or existing lead enters the CRM',
+      'Researches the company and scores fit, with reasons',
+      'Reads CRM history, finds contacts, checks the calendar',
+      'Do-not-contact lists, sending limits, approved claims only',
+      'A rep reviews and approves the draft',
+      'Meeting proposed; activity and score written to the CRM',
+    ],
+  },
+  {
+    id: 'voice-agent',
+    category: 'sales-cx',
+    name: 'AI voice agents and receptionists',
+    short: 'Voice agent',
+    maturity: 'maturing',
+    flagship: 'voice',
+    summary:
+      'Answers calls, or places consented calls, for a defined purpose such as booking, triage or status updates. It says it is an AI assistant, captures what the caller needs, books appointments and transfers to staff when needed.',
+    problems: [
+      'Calls are missed outside opening hours',
+      'Front-desk staff are interrupted by routine calls',
+      'Call details are not recorded consistently',
+    ],
+    tasks: [
+      'Answer inbound calls and identify the reason for calling',
+      'Book, move or cancel appointments',
+      'Take messages with a structured summary',
+      'Transfer urgent or unclear calls to a person',
+    ],
+    integrations: [
+      'Telephony provider and phone numbers, by SIP or API',
+      'Calendar',
+      'CRM or practice-management software',
+      'SMS or WhatsApp confirmations',
+      'Call-recording and transcript storage',
+    ],
+    businesses:
+      'Clinics, salons, trades, hotels, property managers and offices with high inbound call volume.',
+    customize: [
+      'Voice, language, greeting and script',
+      'The intents it handles and when it transfers',
+      'Confirmation messages and summary format',
+    ],
+    controls: [
+      'The agent states that it is an AI assistant, and callers can ask for a person at any time',
+      'Outbound calls only to people who have consented, under the rules of each country; we recommend legal review for your markets',
+    ],
+    reliability: [
+      'Latency, transfer rate and failed-booking alerts, with transcripts sampled for review',
+      'Falls back to voicemail or staff if speech recognition or the telephony provider fails',
+    ],
+    stages: [
+      'A call arrives (sample here; no microphone is used)',
+      'Transcribes speech and detects the intent',
+      'Checks the calendar and reads the customer record',
+      'Handles listed intents only; consent and disclosure rules',
+      'Transfers to staff on urgent or unclear calls',
+      'Booking confirmed; summary saved to the CRM',
+    ],
+  },
+  {
+    id: 'support-agent',
+    category: 'sales-cx',
+    name: 'AI customer support agents',
+    short: 'Customer support agent',
+    maturity: 'established',
+    maturityNote:
+      'Support automation is widely used, but results vary. We design for easy access to a person and measure quality, not just volume handled.',
+    flagship: 'support',
+    summary:
+      'Classifies incoming tickets, retrieves answers from your documentation, resolves routine cases and escalates the rest to a person with the context already gathered.',
+    problems: [
+      'Repetitive questions crowd out complex cases',
+      'Answers differ between agents',
+      'Escalations arrive without context',
+    ],
+    tasks: [
+      'Classify and prioritise tickets',
+      'Retrieve policy and product answers with the source shown',
+      'Resolve routine requests such as order status',
+      'Escalate with a summary, the customer history and a suggested reply',
+    ],
+    integrations: [
+      'Helpdesk, for example Zendesk, Freshdesk or Intercom',
+      'Knowledge base',
+      'Order and billing systems',
+      'Chat widget and email',
+      'CRM',
+    ],
+    businesses: 'Support teams with documented policies and recurring request types.',
+    customize: [
+      'Which ticket types the agent may resolve',
+      'Knowledge sources, tone and languages',
+      'Escalation rules and service-level targets',
+    ],
+    controls: [
+      'Customers can always reach a person, and the agent never refuses a request for one',
+      'Refunds, exceptions and account changes need staff approval',
+    ],
+    reliability: [
+      'Answers cite your documents, and low-confidence questions escalate',
+      'Your team samples resolved tickets for quality, and dashboards show escalation reasons',
+    ],
+    stages: [
+      'A ticket arrives by email or chat',
+      'Classifies intent and urgency',
+      'Searches the knowledge base and order system',
+      'Answers only from approved sources; policy limits apply',
+      'Staff approve exceptions and take escalations',
+      'Routine case resolved, or escalated with context',
+    ],
+  },
+  {
+    id: 'marketing-intelligence',
+    category: 'sales-cx',
+    name: 'AI marketing and advertising intelligence',
+    short: 'Marketing intelligence',
+    maturity: 'maturing',
+    summary:
+      'Gathers campaign, analytics and competitor information into plain-language reports and recommendations. It highlights what changed and why, and drafts options for a marketer to approve. It does not spend budget on its own.',
+    problems: [
+      'Performance data sits in several dashboards',
+      'Weekly reporting takes hours',
+      'Changes in results are noticed late',
+    ],
+    tasks: [
+      'Compile cross-channel performance summaries',
+      'Flag anomalies and likely causes',
+      'Draft ad copy and test ideas within brand rules',
+      'Summarise public competitor activity',
+    ],
+    integrations: [
+      'Ad platform reporting APIs',
+      'Web analytics',
+      'CRM and sales data',
+      'Spreadsheets and BI tools',
+      'Slack or email for reports',
+    ],
+    businesses: 'Marketing teams and agencies running several channels.',
+    customize: [
+      'Metrics, thresholds and report formats',
+      'Brand and compliance rules for copy',
+      'Which accounts and channels are in scope',
+    ],
+    controls: [
+      'Read-only access by default; budget or campaign changes need a named approver',
+      'Drafted copy is checked against your approved claims before review',
+    ],
+    reliability: [
+      'Figures come from source systems and are reconciled to platform totals',
+      'Reports show data freshness and flag missing sources',
+    ],
+    stages: [
+      'A scheduled run, or a marketer asks a question',
+      'Compares periods and explains what changed',
+      'Reads ad, analytics and CRM data',
+      'Read-only access; approved claims only',
+      'A marketer approves any change or copy',
+      'Report delivered with suggested next steps',
+    ],
+  },
+  {
+    id: 'lead-qualification',
+    category: 'sales-cx',
+    name: 'Lead qualification and appointment booking',
+    short: 'Lead qualification and booking',
+    maturity: 'maturing',
+    summary:
+      'Captures enquiries from forms, chat and email, asks the questions you would ask, scores fit and books the right person’s calendar.',
+    problems: [
+      'Enquiries wait until someone is free',
+      'Unqualified leads take up sales time',
+      'Meeting times take several emails to agree',
+    ],
+    tasks: [
+      'Ask qualifying questions by chat or email',
+      'Score and route leads to the right owner',
+      'Offer and confirm meeting slots',
+      'Create or update the CRM record',
+    ],
+    integrations: [
+      'Website forms and chat',
+      'Email',
+      'Calendar scheduling',
+      'CRM',
+      'WhatsApp or SMS, for opted-in contacts',
+    ],
+    businesses: 'Service firms, agencies and B2B companies with a repeatable sales process.',
+    customize: [
+      'Qualification questions and scoring',
+      'Routing by territory, product or team',
+      'Booking rules and reminders',
+    ],
+    controls: [
+      'Rules decide who can be booked and when',
+      'Sales can review and override any score or booking',
+    ],
+    reliability: [
+      'Duplicate and spam handling, with an explanation for every score',
+      'Failed bookings and unrouted leads raise alerts',
+    ],
+    stages: [
+      'An enquiry arrives by form, chat or email',
+      'Extracts needs and scores fit',
+      'Reads the CRM and the owner’s calendar',
+      'Routing rules and booking limits',
+      'Sales can override scores and bookings',
+      'Qualified lead routed and meeting booked',
+    ],
+  },
+  {
+    id: 'crm-automation',
+    category: 'sales-cx',
+    name: 'CRM automation',
+    short: 'CRM automation',
+    maturity: 'established',
+    summary:
+      'Keeps your CRM accurate without manual entry: logs calls and emails, updates stages from evidence, creates tasks, and flags stale or duplicate records.',
+    problems: [
+      'Records are out of date',
+      'Reps avoid data entry',
+      'Duplicates and missing fields undermine reports',
+    ],
+    tasks: [
+      'Log emails, calls and meetings against the right record',
+      'Update deal stages from evidence in conversations',
+      'Create follow-up tasks and reminders',
+      'Flag likely duplicates for review',
+    ],
+    integrations: [
+      'CRM, for example HubSpot, Salesforce, Zoho or Pipedrive',
+      'Email and calendar',
+      'Telephony',
+      'Meeting notes',
+      'Spreadsheets',
+    ],
+    businesses: 'Sales and customer-success teams with an established CRM.',
+    customize: [
+      'Field mapping and stage definitions',
+      'Which updates apply automatically and which need review',
+      'Data-quality rules',
+    ],
+    controls: [
+      'Stage changes and merges can require approval',
+      'Writes are limited to fields you list, and every edit is reversible from the log',
+    ],
+    reliability: [
+      'A change log with before-and-after values',
+      'Handling for conflicts and rate limits, with alerts when a sync fails',
+    ],
+    stages: [
+      'New activity appears in email, calls or meetings',
+      'Matches it to the right account and deal',
+      'Reads and writes CRM records',
+      'Only listed fields; merges and stage changes follow rules',
+      'Reps approve stage changes where you require it',
+      'CRM updated and follow-up tasks created',
+    ],
+  },
+]
+
+/* Category 2: AI assistants and autonomous agents. */
+export const AGENTS: Solution[] = [
+  {
+    id: 'browser-agent',
+    category: 'agents',
+    name: 'AI browser and computer-use agents',
+    short: 'Browser and computer-use agent',
+    maturity: 'emerging',
+    maturityNote:
+      'Browser agents are an emerging technology and reliability varies by site. We supervise them, add approval checkpoints and prefer an API whenever one exists.',
+    flagship: 'browser',
+    summary:
+      'Operates web portals and applications that have no usable API, for tasks you authorise: collecting information, filling forms and downloading documents. It runs in a controlled environment, validates what it sees and pauses for approval before anything is submitted.',
+    problems: [
+      'Staff copy data between portals by hand',
+      'Suppliers and agencies offer no API',
+      'The same check is repeated across many websites',
+    ],
+    tasks: [
+      'Sign in with a scoped account and collect specified fields',
+      'Download statements or invoices',
+      'Fill forms from approved data and stop before submitting',
+      'Record every step for replay',
+    ],
+    integrations: [
+      'Sandboxed browser environments',
+      'Web portals and internal web apps',
+      'Spreadsheets and databases',
+      'Document storage',
+      'Ticketing or chat for approvals',
+    ],
+    businesses: 'Operations, finance and compliance teams working across many portals.',
+    customize: [
+      'Which sites, accounts and tasks are allowed',
+      'Validation rules and approval points',
+      'Schedule, retries and reporting',
+    ],
+    controls: [
+      'Runs only on sites and accounts you authorise, with scoped credentials kept out of the model',
+      'Anything that submits, pays or deletes pauses for approval',
+    ],
+    reliability: [
+      'Websites change, so each run validates what it sees and stops on anything unexpected',
+      'A step-by-step history with screenshots lets you audit and replay every run',
+    ],
+    stages: [
+      'An authorised task, for example collecting supplier invoices',
+      'Plans the steps and reads each page',
+      'A controlled browser session on approved sites',
+      'Allowed sites and actions only; secrets stay outside the model',
+      'A person approves submissions and exceptions',
+      'Data extracted and validated; history recorded',
+    ],
+  },
+  {
+    id: 'business-assistant',
+    category: 'agents',
+    name: 'Executive and business assistants',
+    short: 'Executive and business assistant',
+    maturity: 'maturing',
+    flagship: 'assistant',
+    summary:
+      'Triages email, prepares daily briefings, drafts replies, manages calendars and tracks tasks and approvals for a leader or a team. Nothing is sent or booked on your behalf beyond the permissions you set.',
+    problems: [
+      'Inbox triage consumes the morning',
+      'Meeting preparation is rushed',
+      'Tasks and approvals get lost between tools',
+    ],
+    tasks: [
+      'Sort email by priority and draft replies for review',
+      'Propose calendar changes and resolve clashes',
+      'Prepare a daily briefing from email, calendar and documents',
+      'Track tasks and pending approvals',
+    ],
+    integrations: [
+      'Gmail or Microsoft 365 email',
+      'Google Calendar or Outlook',
+      'Document stores',
+      'Slack or Microsoft Teams',
+      'Task tools and CRM',
+    ],
+    businesses: 'Founders, executives, practice managers and small teams who handle high message volume.',
+    customize: [
+      'Priority rules, tone and signature',
+      'Briefing content and delivery time',
+      'Which actions are automatic and which need approval',
+    ],
+    controls: [
+      'Nothing is sent, accepted or declined without approval unless you create a rule for it',
+      'Access is limited to the mailboxes, calendars and folders you grant',
+    ],
+    reliability: [
+      'Each draft shows the messages and documents it used',
+      'A log of actions taken, with undo where the system allows it',
+    ],
+    stages: [
+      'New email, calendar changes and documents',
+      'Ranks priority and drafts responses',
+      'Reads email, calendar and files you have granted',
+      'Granted mailboxes and folders only; sending needs approval',
+      'You approve replies, bookings and tasks',
+      'Briefing delivered; replies and tasks ready',
+    ],
+  },
+  {
+    id: 'rag-knowledge-assistant',
+    category: 'agents',
+    name: 'RAG and company knowledge assistants',
+    short: 'Company knowledge assistant',
+    maturity: 'established',
+    summary:
+      'Answers questions from your own documents, policies and data, and shows the source for every answer. Access follows each person’s permissions, so people see only what they are allowed to see.',
+    problems: [
+      'Answers are scattered across drives, wikis and inboxes',
+      'New staff depend on colleagues for basic questions',
+      'Policies change and old answers keep circulating',
+    ],
+    tasks: [
+      'Answer questions with citations to the source document',
+      'Summarise long documents and compare versions',
+      'Say clearly when the answer is not in the documents',
+      'Keep the index current as documents change',
+    ],
+    integrations: [
+      'Google Drive, SharePoint or Confluence',
+      'Databases and data warehouses',
+      'Helpdesk and wikis',
+      'Slack or Microsoft Teams',
+      'Single sign-on for permissions',
+    ],
+    businesses: 'Companies with large document sets, regulated procedures or heavy onboarding.',
+    customize: [
+      'Which sources are indexed and how often',
+      'Permission rules by team or role',
+      'Answer style, languages and citation format',
+    ],
+    controls: [
+      'Retrieval respects existing access permissions',
+      'Sensitive topics can require a named owner to confirm the answer',
+    ],
+    reliability: [
+      'Answers are grounded in retrieved text, and questions with no source are declined',
+      'A test set of real questions is run after every change, and unanswered questions are reported',
+    ],
+    stages: [
+      'A question in chat, email or an internal tool',
+      'Rephrases, retrieves passages and drafts a cited answer',
+      'Searches indexed documents the person can access',
+      'Permissions respected; answers only from sources',
+      'Owners confirm answers on sensitive topics',
+      'Cited answer delivered, or a clear “not found”',
+    ],
+  },
+  {
+    id: 'research-agents',
+    category: 'agents',
+    name: 'AI research and intelligence agents',
+    short: 'Research and intelligence agent',
+    maturity: 'maturing',
+    summary:
+      'Plans a research task, gathers sources, extracts what matters and produces a structured report with every claim linked to its source. Useful for market, competitor, supplier and regulatory monitoring.',
+    problems: [
+      'Research takes days of reading and copying',
+      'Findings are not repeatable or well sourced',
+      'Monitoring sources manually does not scale',
+    ],
+    tasks: [
+      'Gather and compare sources on a topic',
+      'Extract structured facts into tables',
+      'Monitor named sources and alert on changes',
+      'Produce a cited brief for review',
+    ],
+    integrations: [
+      'Web and news sources',
+      'Licensed data providers',
+      'Internal document stores',
+      'Spreadsheets and databases',
+      'Email or Slack delivery',
+    ],
+    businesses: 'Strategy, procurement, legal, analyst and marketing teams.',
+    customize: [
+      'Source lists and credibility rules',
+      'Report structure and depth',
+      'Schedules and alert thresholds',
+    ],
+    controls: [
+      'A researcher reviews briefs before they are shared',
+      'Only approved sources are used for claims; others are marked as unverified',
+    ],
+    reliability: [
+      'Each claim links to its source and retrieval date',
+      'Repeated runs are compared to catch drift, and failed source fetches are reported',
+    ],
+    stages: [
+      'A research question or a monitoring schedule',
+      'Plans searches, reads sources and extracts facts',
+      'Web, data providers and your documents',
+      'Approved sources for claims; others flagged',
+      'An analyst reviews the brief',
+      'Cited report delivered with open questions listed',
+    ],
+  },
+  {
+    id: 'multi-agent-systems',
+    category: 'agents',
+    name: 'Multi-agent systems',
+    short: 'Multi-agent systems',
+    maturity: 'emerging',
+    maturityNote:
+      'Several cooperating agents add complexity. We use them only when a single agent with clear tools would not do the job, and we test them heavily.',
+    summary:
+      'Several specialised agents that each handle one part of a process, such as intake, research, drafting and checking, coordinated by a supervisor. Each has a narrow role, its own tools and its own limits.',
+    problems: [
+      'One large agent becomes hard to test and trust',
+      'Processes span several systems and skills',
+      'Failures are hard to isolate',
+    ],
+    tasks: [
+      'Route work between specialised agents',
+      'Have one agent check another’s output',
+      'Run steps in parallel and combine results',
+      'Stop and escalate when agents disagree',
+    ],
+    integrations: [
+      'Model providers',
+      'Business systems through APIs',
+      'Message queues and workflow engines',
+      'Observability and logging tools',
+      'MCP servers',
+    ],
+    businesses: 'Teams with multi-step processes that are already well understood.',
+    customize: [
+      'Agent roles, tools and limits',
+      'Routing and escalation rules',
+      'Cost and time budgets per task',
+    ],
+    controls: [
+      'Each agent has the narrowest permissions that do its job',
+      'Disagreements and low-confidence results go to a person',
+    ],
+    reliability: [
+      'Per-agent tests plus end-to-end tests on real cases',
+      'Traces show which agent did what, with cost and time per step',
+    ],
+    stages: [
+      'A task that spans several steps',
+      'A supervisor splits the work among specialist agents',
+      'Each agent uses only its own tools',
+      'Narrow permissions, budgets and loop limits',
+      'A person resolves disagreements and approvals',
+      'Combined result delivered with a full trace',
+    ],
+  },
+  {
+    id: 'scheduled-agents',
+    category: 'agents',
+    name: 'Scheduled and event-triggered agents',
+    short: 'Scheduled and event-triggered agents',
+    maturity: 'maturing',
+    summary:
+      'Agents that run on a schedule or when something happens: a new file, a status change, a threshold crossed, a message received. They do the routine work and report what they did.',
+    problems: [
+      'Routine checks depend on someone remembering',
+      'Events are noticed late',
+      'Reports are assembled by hand each week',
+    ],
+    tasks: [
+      'Run nightly or weekly checks and reports',
+      'React to new documents, orders or messages',
+      'Watch thresholds and raise alerts',
+      'Retry failures and report outcomes',
+    ],
+    integrations: [
+      'Webhooks and event streams',
+      'Databases and file storage',
+      'Email, Slack and Teams',
+      'Calendars and schedulers',
+      'Business systems through APIs',
+    ],
+    businesses: 'Operations, finance and support teams with recurring or event-driven work.',
+    customize: [
+      'Triggers, schedules and thresholds',
+      'What each run may change',
+      'Where reports and alerts go',
+    ],
+    controls: [
+      'Runs can be limited to read-only or require approval before changes',
+      'Spending and volume limits per run',
+    ],
+    reliability: [
+      'Run history with inputs and results; alerts on missed or failed runs',
+      'Retries with backoff and protection against duplicate runs',
+    ],
+    stages: [
+      'A schedule or an event, such as a new file',
+      'Decides whether and how to act',
+      'Reads and updates connected systems',
+      'Read-only or limited writes; volume limits',
+      'Approval before risky changes',
+      'Action taken and a run report sent',
+    ],
+  },
+]

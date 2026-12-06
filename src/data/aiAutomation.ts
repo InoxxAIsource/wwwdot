@@ -57,195 +57,20 @@ export const PROBLEMS = {
     'None of this needs a bigger team. It needs a system that does the routine work and hands people the decisions.',
 }
 
-export const CAPABILITIES = {
-  eyebrow: 'What we build',
-  title: 'Systems that do the work, inside limits you set',
-  intro:
-    'Each system is scoped to a real process, connected to the tools you already use, and built so a person can see what it did and why.',
-  featured: [
-    {
-      icon: 'Bot',
-      title: 'AI agents',
-      text: 'Software that reads a request, uses your tools and completes a defined task. Its actions are limited by rules enforced outside the model, so a prompt cannot talk it past them.',
-      use: ['Triage and route inbound requests', 'Prepare responses for review', 'Carry out multi-step tasks across systems'],
-    },
-    {
-      icon: 'Workflow',
-      title: 'Workflow automation',
-      text: 'Triggered, multi-step processes with conditions, API calls and approval gates on anything that is hard to undo.',
-      use: ['Event or schedule triggers', 'Conditional logic and retries', 'Approval before irreversible steps'],
-    },
-  ],
-  standard: [
-    { icon: 'MessageSquare', title: 'Internal AI copilots', text: 'Assistants for your own team, grounded in company data and limited by role.' },
-    { icon: 'Search', title: 'Research and intelligence systems', text: 'Gather, compare and summarise sources into structured, cited reports.' },
-    { icon: 'BookOpen', title: 'Knowledge assistants (RAG)', text: 'Answers drawn from your documents, with the source shown rather than recalled from memory.' },
-  ],
-  compact: [
-    { icon: 'Filter', title: 'Lead qualification agents', text: 'Capture and score enquiries against your criteria, then route them.' },
-    { icon: 'FileText', title: 'Document processing', text: 'Extract fields from invoices, forms and emails into your systems, with checks.' },
-    { icon: 'BarChart3', title: 'Reporting and decision support', text: 'Scheduled reports and dashboards assembled from live systems.' },
-    { icon: 'LayoutDashboard', title: 'Custom SaaS and internal tools', text: 'Complete products and admin systems with AI built in, when a script is no longer enough.' },
-  ],
-}
-
-export const STAGES = [
-  'Business tools',
-  'AI intelligence',
-  'Rules and permissions',
-  'Human approval',
-  'Automated actions and reporting',
-] as const
-
-export type WorkflowExample = {
-  id: string
-  industry: string
-  scenario: string
-  stages: [string, string, string, string, string]
-  output: { title: string; lines: string[] }
-}
-
-export const WORKFLOW = {
-  eyebrow: 'How it works',
-  title: 'Your tools stay. An intelligence layer joins them.',
-  intro:
-    'We build around the systems you already run. The AI reads and decides within rules, people approve what matters, and the result lands back in your tools.',
-  disclaimer: 'Illustrative example workflows. They show the pattern, not a client deployment.',
-  examples: [
-    {
-      id: 'logistics',
-      industry: 'Logistics',
-      scenario: 'Booking requests and shipment documents',
-      stages: [
-        'Shared inbox, TMS, carrier documents',
-        'Reads emails and documents; extracts shipment details',
-        'Checks against rate sheets; flags weight or charge mismatches',
-        'Dispatcher approves exceptions and rate changes',
-        'Updates the TMS, drafts the customer status email, compiles the exceptions report',
-      ],
-      output: {
-        title: 'Daily exceptions report',
-        lines: [
-          'Shipments with weight or charge mismatches, awaiting dispatcher review',
-          'Customer status updates sent after approval',
-          'Queries escalated to a person',
-        ],
-      },
-    },
-    {
-      id: 'real-estate',
-      industry: 'Real estate',
-      scenario: 'Portal and website enquiries',
-      stages: [
-        'Listing portals, website forms, CRM, calendar',
-        'Reads each enquiry; picks out budget, area and timeline',
-        'Assigns by agent territory; never states prices or terms',
-        'Agent approves the outbound message',
-        'Updates the CRM, proposes viewing slots, compiles the pipeline report',
-      ],
-      output: {
-        title: 'Weekly pipeline report',
-        lines: [
-          'New enquiries by source and agent',
-          'Enquiries waiting for a reply',
-          'Viewings proposed and confirmed',
-        ],
-      },
-    },
-    {
-      id: 'insurance',
-      industry: 'Insurance',
-      scenario: 'Claim file preparation',
-      stages: [
-        'Claim forms, policy system, email attachments',
-        'Summarises documents and checks the file for completeness',
-        'Reads policy data; routes by claim type and role',
-        'An adjuster makes every coverage decision',
-        'Requests missing documents, updates the claim file, keeps an audit trail',
-      ],
-      output: {
-        title: 'Claims readiness summary',
-        lines: [
-          'Files complete and ready for review',
-          'Files waiting on missing documents',
-          'Decisions recorded with who made them and when',
-        ],
-      },
-    },
-    {
-      id: 'recruitment',
-      industry: 'Recruitment',
-      scenario: 'Candidate screening',
-      stages: [
-        'Applicant tracking system, inbox, job boards',
-        'Parses CVs against criteria the recruiter defines',
-        'Applies the criteria as written; no automated rejections',
-        'Recruiter approves shortlists and outreach',
-        'Updates candidate records, sends approved messages, compiles the pipeline report',
-      ],
-      output: {
-        title: 'Role pipeline report',
-        lines: [
-          'Candidates shortlisted for each role, with the reasons',
-          'Outreach awaiting approval',
-          'Roles with no suitable candidates yet',
-        ],
-      },
-    },
-    {
-      id: 'operations',
-      industry: 'Business operations',
-      scenario: 'Invoices and internal requests',
-      stages: [
-        'Accounting software, spreadsheets, internal chat',
-        'Reads invoices and requests; matches them to orders',
-        'Applies spend limits and role permissions',
-        'A manager approves anything above the limit',
-        'Posts approved entries, notifies the owner, compiles the weekly operations report',
-      ],
-      output: {
-        title: 'Weekly operations report',
-        lines: [
-          'Items processed without intervention',
-          'Items held for approval, with the reason',
-          'Mismatches between invoices and orders',
-        ],
-      },
-    },
-  ] as WorkflowExample[],
-}
-
-export const INTEGRATIONS = {
-  eyebrow: 'Integrations',
-  title: 'Connected to the systems you already run',
-  intro:
-    'We do not ask you to replace your CRM or move your data. The system connects to what exists.',
-  groups: [
-    { name: 'Communication', items: ['Email', 'WhatsApp Business API', 'Slack', 'Microsoft Teams'] },
-    { name: 'Business systems', items: ['CRM', 'ERP and accounting', 'Helpdesk', 'Applicant tracking'] },
-    { name: 'Data', items: ['SQL and NoSQL databases', 'Spreadsheets', 'File storage', 'Data warehouses'] },
-    { name: 'Platforms and APIs', items: ['REST and GraphQL APIs', 'Webhooks', 'Message queues', 'MCP servers'] },
-    { name: 'Productivity', items: ['Google Workspace', 'Microsoft 365', 'Calendars', 'Document stores'] },
-    { name: 'Payments', items: ['Stripe', 'Razorpay', 'PayPal', 'Subscription billing'] },
-    { name: 'Custom', items: ['Internal dashboards', 'Legacy backends', 'Third-party SaaS APIs', 'Bespoke systems'] },
-  ],
-  note: 'These are examples, not a list of partners. Whether a system can be connected depends on the API or export it offers, and we confirm that in discovery.',
-}
-
 export const INDUSTRIES = {
   eyebrow: 'Use cases by industry',
   title: 'The same pattern, applied to your sector',
   intro: 'Practical examples of where the work tends to sit, and where a person stays in charge.',
   note: 'Illustrative examples of how the approach applies. They are not client deployments.',
   items: [
-    { name: 'Logistics and freight', workflow: 'Read booking emails and documents, extract shipment details, update the transport system, draft status replies.', checkpoint: 'A dispatcher approves rate and exception changes.' },
-    { name: 'Real estate', workflow: 'Qualify portal enquiries, match them to listings, propose viewing slots, keep the CRM current.', checkpoint: 'An agent approves outbound messages.' },
-    { name: 'Recruitment', workflow: 'Parse CVs against the recruiter’s criteria, build shortlists, keep candidate records up to date.', checkpoint: 'A recruiter makes every shortlist and rejection decision.' },
-    { name: 'Call centres and BPO', workflow: 'Summarise calls, tag outcomes, draft follow-ups, flag phrases for review.', checkpoint: 'A team lead reviews everything flagged.' },
-    { name: 'Insurance', workflow: 'Check claim files for completeness, summarise documents, request what is missing.', checkpoint: 'An adjuster makes every coverage decision.' },
-    { name: 'Property management', workflow: 'Triage tenant requests, route them to vendors, track work orders, report to owners.', checkpoint: 'A manager approves spend above a set limit.' },
-    { name: 'Ecommerce', workflow: 'Answer order-status queries, reconcile returns, flag stock and listing issues.', checkpoint: 'Staff approve refunds outside policy.' },
-    { name: 'Professional services', workflow: 'Triage client requests, prepare documents from templates, chase timesheets and invoices.', checkpoint: 'A partner approves anything sent to a client.' },
+    { name: 'Logistics and freight', solution: 'logistics-freight', workflow: 'Read booking emails and documents, extract shipment details, update the transport system, draft status replies.', checkpoint: 'A dispatcher approves rate and exception changes.' },
+    { name: 'Real estate', solution: 'real-estate', workflow: 'Qualify portal enquiries, match them to listings, propose viewing slots, keep the CRM current.', checkpoint: 'An agent approves outbound messages.' },
+    { name: 'Recruitment', solution: 'recruitment-hr', workflow: 'Parse CVs against the recruiter’s criteria, build shortlists, keep candidate records up to date.', checkpoint: 'A recruiter makes every shortlist and rejection decision.' },
+    { name: 'Call centres and BPO', solution: 'voice-agent', workflow: 'Summarise calls, tag outcomes, draft follow-ups, flag phrases for review.', checkpoint: 'A team lead reviews everything flagged.' },
+    { name: 'Insurance', solution: 'document-pdf-processing', workflow: 'Check claim files for completeness, summarise documents, request what is missing.', checkpoint: 'An adjuster makes every coverage decision.' },
+    { name: 'Property management', solution: 'workflow-automation', workflow: 'Triage tenant requests, route them to vendors, track work orders, report to owners.', checkpoint: 'A manager approves spend above a set limit.' },
+    { name: 'Ecommerce', solution: 'order-management', workflow: 'Answer order-status queries, reconcile returns, flag stock and listing issues.', checkpoint: 'Staff approve refunds outside policy.' },
+    { name: 'Professional services', solution: 'email-automation', workflow: 'Triage client requests, prepare documents from templates, chase timesheets and invoices.', checkpoint: 'A partner approves anything sent to a client.' },
   ],
 }
 
@@ -321,6 +146,7 @@ export const WHY_CUSTOM = {
     ['Permissions', 'The same access for everyone', 'Actions and data scoped by role'],
     ['Approvals', 'Rarely built in', 'Human sign-off exactly where you want it'],
     ['Auditability', 'Limited history', 'Inputs, tool calls and outcomes recorded'],
+    ['Reliability', 'Behaviour you cannot inspect or test', 'Evaluation sets, monitoring, cost limits and a rollback path'],
     ['Scale', 'Priced and limited per seat', 'Designed for your volumes'],
     ['Ownership', 'A subscription you rent', 'You receive the source code and documentation'],
   ],
@@ -403,6 +229,26 @@ export const FAQ_ITEMS = [
   {
     q: 'Do you provide ongoing support?',
     a: 'Yes. Projects include a support window after launch, and you can then take the system in-house or continue on a retainer.',
+  },
+  {
+    q: 'Can an agent work over WhatsApp?',
+    a: 'Yes, business-to-customer messaging is possible through the official WhatsApp Business Platform, using an approved messaging provider. It requires customer opt-in and approved templates for messages outside the conversation window, and we design the flow around those rules.',
+  },
+  {
+    q: 'Can an AI voice agent handle calls?',
+    a: 'A voice agent can answer, collect details, book appointments and hand over to a person. It depends on your telephony provider. Call-recording consent and AI-disclosure rules differ by country, so we recommend legal review before launch.',
+  },
+  {
+    q: 'Is it safe to let an agent use a browser or my software?',
+    a: 'It is designed to be controlled. Browser and computer-use agents run in a sandbox with scoped access, approval checkpoints before consequential steps, and a recorded history of what they did. We do not recommend them for work where a person must decide.',
+  },
+  {
+    q: 'How do you check an agent behaves correctly?',
+    a: 'We build evaluation sets from real examples, test edge cases and approval paths, monitor runs after launch and set cost limits. Results are reviewed with you, and changes can be rolled back.',
+  },
+  {
+    q: 'Which AI models do you use?',
+    a: 'We are provider-neutral. We have built with OpenAI, Anthropic Claude, Google Gemini, xAI Grok and DeepSeek, and can route between them or use a private model where the data requires it.',
   },
   {
     q: 'What happens to our data?',

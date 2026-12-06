@@ -36,6 +36,28 @@ export function LeadForm() {
     if (status === 'sent') sentRef.current?.focus()
   }, [status])
 
+  /* "Discuss this agent" in the Explorer names a service. Add it to the
+     requirement field without losing anything already typed: an empty field
+     gets the line; otherwise the line goes on top (or replaces our own earlier
+     line). The field stays editable. No analytics event is sent. */
+  const prefillRef = useRef('')
+  useEffect(() => {
+    const apply = (name: string) => {
+      const el = document.getElementById(`${uid}-message`) as HTMLTextAreaElement | null
+      if (!el || !name) return
+      const line = `Interested in: ${name}.`
+      const last = prefillRef.current
+      const cur = el.value
+      if (cur.trim() === '') el.value = `${line} `
+      else if (last && cur.startsWith(last)) el.value = line + cur.slice(last.length)
+      else el.value = `${line}\n${cur}`
+      prefillRef.current = line
+    }
+    const onPrefill = (e: Event) => apply(String((e as CustomEvent<string>).detail ?? ''))
+    window.addEventListener('wwwdot:prefill-requirement', onPrefill)
+    return () => window.removeEventListener('wwwdot:prefill-requirement', onPrefill)
+  }, [uid])
+
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
