@@ -45,6 +45,25 @@ const EMAIL_RE = /^\S+@\S+\.\S+$/
 /* See docs/rate-limiting.md: in-memory unless Redis is configured. */
 const limiter = createRateLimiter({ limit: 5, windowSeconds: 600 })
 
+/*
+  Dedicated landing-page forms. Each posts a form key and also supplies a
+  company and a budget range; everything else is the homepage form. Adding a
+  service page adds one entry here. The AI automation entry reproduces the
+  original behaviour exactly.
+*/
+const LANDING_FORMS: Record<string, { type: string; subject: string; messageError: string }> = {
+  'ai-automation': {
+    type: 'AI automation',
+    subject: 'AI automation enquiry',
+    messageError: 'Please tell us what you want to automate or build.',
+  },
+  'ai-agent-development': {
+    type: 'AI agent development',
+    subject: 'AI agent development enquiry',
+    messageError: 'Please tell us what you want the agent to do.',
+  },
+}
+
 /* Hidden field name. Deliberately meaningless, so browser autofill does not
    fill it and `company` stays free for a real field. */
 const HONEYPOT_FIELD = 'hp_ref'
@@ -95,10 +114,12 @@ export async function POST(req: Request) {
   const company = line(body.company, 200)
   const message = String(body.message ?? '').trim().slice(0, 5000)
 
-  /* The /ai-automation page posts form: "ai-automation" and also supplies a
-     company and a budget range. Everything else is the homepage form. */
-  const landing = body.form === 'ai-automation'
-  const type = landing ? 'AI automation' : line(body.type, 100)
+  const landingForm =
+    typeof body.form === 'string' && Object.prototype.hasOwnProperty.call(LANDING_FORMS, body.form)
+      ? LANDING_FORMS[body.form]
+      : null
+  const landing = landingForm !== null
+  const type = landingForm ? landingForm.type : line(body.type, 100)
   const budget = landing ? budgetLabel(line(body.budget, 20)) : null
 
   const errors: Record<string, string> = {}
@@ -107,8 +128,8 @@ export async function POST(req: Request) {
   if (landing && !company) errors.company = 'Please add your company.'
   if (landing && !budget) errors.budget = 'Please choose a budget range.'
   if (!message) {
-    errors.message = landing
-      ? 'Please tell us what you want to automate or build.'
+    errors.message = landingForm
+      ? landingForm.messageError
       : 'A sentence or two about the project helps.'
   }
   if (Object.keys(errors).length) {
@@ -149,7 +170,7 @@ export async function POST(req: Request) {
     company && `Company: ${company}`,
     `Project type: ${type || 'Not specified'}`,
     budget && `Budget range: ${budget}`,
-    landing && 'Source form: ai-automation',
+    landing && `Source form: ${body.form}`,
     `Lead ID: ${leadId}`,
     ...campaign,
   ].filter(Boolean)
@@ -161,8 +182,8 @@ export async function POST(req: Request) {
       /* Replying to the notification goes straight to the visitor, not back
          through the studio's own sending address. */
       replyTo: email,
-      subject: landing
-        ? `AI automation enquiry — ${name} — ${budget}`
+      subject: landingForm
+        ? `${landingForm.subject} — ${name} — ${budget}`
         : `Project inquiry: ${type || 'General'} — ${name}`,
       text: `${message}\n\n—\n${details.join('\n')}`,
     })

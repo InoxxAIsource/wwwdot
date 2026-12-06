@@ -1,17 +1,50 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Mail } from 'lucide-react'
 import { Reveal } from '@/lib/Reveal'
 import { BUDGET_BANDS, type BudgetBand } from '@/lib/budget'
 import { readAttribution } from '@/lib/attribution'
-import { trackLead, trackQualifiedLead } from '@/lib/tracking'
+import { trackLead, trackQualifiedLead, type LeadForm as LeadFormKey } from '@/lib/tracking'
 import { businessContact } from '@/data/site'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { Eyebrow, wrap, sectionY } from './ui'
 
 const inputCls =
   'w-full rounded-lg border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/20 aria-[invalid=true]:border-accent'
+
+/*
+  Copy and identity of one enquiry form. The defaults below reproduce the
+  /ai-automation form exactly; another service page passes its own config and
+  reuses everything else (validation, honeypot, attribution, consent-aware
+  tracking, prefill). The form key must exist in the contact API.
+*/
+export type LeadFormConfig = {
+  form: Extract<LeadFormKey, 'ai-automation' | 'ai-agent-development'>
+  eyebrow: string
+  heading: ReactNode
+  intro: string
+  messageLabel: string
+  messagePlaceholder: string
+  messageError: string
+  /* Optional line shown above the fields, for example the pricing note. */
+  note?: string
+}
+
+export const AUTOMATION_FORM: LeadFormConfig = {
+  form: 'ai-automation',
+  eyebrow: 'Start the conversation',
+  heading: (
+    <>
+      Tell us what to <span className="text-accent">automate.</span>
+    </>
+  ),
+  intro:
+    'A few sentences about the process is enough. We aim to respond within one business day, usually with questions.',
+  messageLabel: 'What do you want to automate or build?',
+  messagePlaceholder: 'The process, the tools involved, and what you would like to change.',
+  messageError: 'Please tell us what you want to automate or build.',
+}
 
 type Field = 'name' | 'email' | 'company' | 'budget' | 'message'
 type Errors = Partial<Record<Field, string>>
@@ -22,7 +55,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
   Every genuine enquiry is accepted, whatever the budget. The budget range only
   decides whether the preliminary `qualified_lead` event also fires.
 */
-export function LeadForm() {
+export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig }) {
   const uid = useId()
   const id = (f: string) => `${uid}-${f}`
   const [errors, setErrors] = useState<Errors>({})
@@ -76,7 +109,7 @@ export function LeadForm() {
     if (!/^\S+@\S+\.\S+$/.test(values.email)) errs.email = 'Please use a valid work email.'
     if (!values.company) errs.company = 'Please add your company.'
     if (!values.budget) errs.budget = 'Please choose a budget range.'
-    if (!values.message) errs.message = 'Please tell us what you want to automate or build.'
+    if (!values.message) errs.message = config.messageError
     setErrors(errs)
     if (Object.keys(errs).length) {
       const first = (['name', 'email', 'company', 'budget', 'message'] as Field[]).find((f) => errs[f])
@@ -92,7 +125,7 @@ export function LeadForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          form: 'ai-automation',
+          form: config.form,
           ...values,
           hp_ref: v('hp_ref'),
           attribution: readAttribution(window.location.search),
@@ -113,10 +146,10 @@ export function LeadForm() {
 
       /* Only a real, accepted enquiry carries a lead ID. */
       if (typeof json.leadId === 'string') {
-        trackLead({ leadId: json.leadId, form: 'ai-automation' })
+        trackLead({ leadId: json.leadId, form: config.form })
         trackQualifiedLead({
           leadId: json.leadId,
-          form: 'ai-automation',
+          form: config.form,
           budgetBand: values.budget as BudgetBand,
         })
       }
@@ -142,14 +175,16 @@ export function LeadForm() {
       <div className={`${wrap} ${sectionY}`}>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>Start the conversation</Eyebrow>
+            <Eyebrow>{config.eyebrow}</Eyebrow>
             <h2 className="mt-5 text-4xl font-semibold leading-[1.02] tracking-tighter md:text-5xl">
-              Tell us what to <span className="text-accent">automate.</span>
+              {config.heading}
             </h2>
             <p className="mt-5 max-w-[44ch] leading-relaxed text-muted md:text-lg">
-              A few sentences about the process is enough. We aim to respond within one business day,
-              usually with questions.
+              {config.intro}
             </p>
+            {config.note && (
+              <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-ink/80">{config.note}</p>
+            )}
 
             <div className="mt-8 grid gap-4">
               <a
@@ -239,13 +274,13 @@ export function LeadForm() {
 
                 <div className="mt-5 grid gap-2">
                   <label htmlFor={id('message')} className="text-sm font-medium">
-                    What do you want to automate or build?
+                    {config.messageLabel}
                   </label>
                   <textarea
                     id={id('message')}
                     name="message"
                     rows={5}
-                    placeholder="The process, the tools involved, and what you would like to change."
+                    placeholder={config.messagePlaceholder}
                     className={`${inputCls} resize-none`}
                     {...err('message')}
                   />

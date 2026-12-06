@@ -14,6 +14,8 @@
   Routes render at /services/<slug>, with /services as the hub.
 */
 
+import { FAQ_ITEMS, HERO, PAGE } from './agentDev/content'
+
 export type ServicePage = {
   slug: string
   /* <h1> — carries the primary commercial keyword */
@@ -91,50 +93,36 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'ai-agent-development',
     h1: 'AI Agent Development',
-    title: 'AI Agent Development Company',
-    description:
-      'We build AI agents that execute inside real guardrails: tool use, multi-agent routing, reasoning traces and hard limits on what an agent is allowed to do.',
-    intent: 'Hire a company to build autonomous AI agents that can be trusted.',
-    lede: 'An agent that can act is only useful if you can predict what it will do. wwwdot.dev builds agent systems where autonomy is bounded by explicit limits, every decision leaves a trace, and a human can see why the agent did what it did.',
+    title: PAGE.title,
+    description: PAGE.description,
+    intent: 'Hire a team to engineer custom AI agents and agent platforms with real controls.',
+    lede: HERO.lede,
     capabilities: [
-      'Single-purpose and multi-agent systems',
-      'Tool and function calling',
-      'Agent orchestration and routing',
-      'Reasoning trace capture and inspection',
-      'On-chain and policy-based guardrails',
-      'Memory and long-running state',
-      'Live agent monitoring consoles',
+      'Custom, task-oriented and multi-agent systems',
+      'Tool calling, MCP servers and integrations',
+      'Memory, context engineering and retrieval',
+      'Agent orchestration and multi-model routing',
+      'Approval gates, permissions and audit logs',
+      'Evaluations, observability and cost controls',
+      'Agent platforms, builders and control centres',
     ],
     approach: [
       {
-        title: 'Guardrails are the product',
-        body: 'The hard part of an agent is not making it act, it is bounding what it may do. Limits are enforced outside the model — in policy, in code, or on-chain — so a prompt cannot talk its way past them. AXIOM executes trading strategy strictly inside limits set on-chain.',
+        title: 'Controls sit outside the model',
+        body: 'Permissions, limits and approvals are enforced in code and policy, so a prompt cannot argue its way past them.',
       },
       {
         title: 'Traceable by construction',
-        body: 'Every agent decision records its inputs, tool calls and reasoning, so a failure can be replayed rather than guessed at. ORCHESTRA Console renders a live agent network where an operator watches routing, traces and memory pressure resolve in real time.',
+        body: 'Decisions, tool calls and costs are recorded so a failure can be replayed and explained.',
       },
       {
-        title: 'Scoped autonomy',
-        body: 'Agents are given the narrowest capability that accomplishes the task. Broad autonomy is earned by demonstrated reliability on a narrow scope, not assumed at the start.',
+        title: 'Evaluated on your real cases',
+        body: 'Quality is measured with examples from your work and re-run on every change.',
       },
     ],
-    evidence: ['axiom', 'orchestra-console', 'orchestra'],
-    faqs: [
-      {
-        q: 'How do you stop an AI agent doing something harmful?',
-        a: 'Constraints are enforced outside the model. Spending caps, allowed actions and rate limits live in policy, application code or on-chain contracts, so no prompt can override them. The model proposes; the guardrail decides.',
-      },
-      {
-        q: 'What is a multi-agent system?',
-        a: 'Several specialised agents that route work between each other rather than one agent attempting everything. It improves reliability because each agent has a narrow, testable job, and it makes failures easier to isolate. ORCHESTRA Console is a live example.',
-      },
-      {
-        q: 'Can AI agents connect to our existing tools?',
-        a: 'Yes. Agents connect to existing systems through tool and function calling, MCP servers, or direct API integration, so they operate against the data and services a company already runs.',
-      },
-    ],
-    related: ['ai-development', 'ai-saas-development', 'blockchain-development'],
+    evidence: ['orchestra-console', 'orchestra', 'geoiq'],
+    faqs: FAQ_ITEMS.slice(0, 3),
+    related: ['ai-development', 'ai-saas-development', 'mvp-development'],
   },
 
   {

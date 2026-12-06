@@ -339,3 +339,34 @@ html[data-consent-open] .wa-float {
     transform: none;
   }
 }
+
+/* AI Agent Development page: engineering-console identity. A faint blueprint
+   grid and status dots. Decorative only; no animation here. */
+.blueprint {
+  background-image:
+    linear-gradient(to right, hsl(32 24% 93% / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(32 24% 93% / 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.blueprint-fade {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.sdot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-faint);
+}
+.sdot[data-s='ok'] { background: hsl(142 55% 50%); }
+.sdot[data-s='warn'] { background: hsl(28 100% 55%); }
+.sdot[data-s='block'] { background: hsl(0 72% 58%); }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-edge[data-on='true'] {
+    stroke-dasharray: 4 6;
+    animation: eco-dash 1.2s linear infinite;
+  }
+}
+.snode { cursor: pointer; outline: none; }
+.snode:focus-visible rect.nbox { stroke: var(--color-ink); stroke-width: 2.5; }

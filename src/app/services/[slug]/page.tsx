@@ -10,7 +10,8 @@ import { SiteJsonLd } from '@/components/SiteJsonLd'
 import { Footer } from '@/components/Footer'
 
 export function generateStaticParams() {
-  return servicePages.map((s) => ({ slug: s.slug }))
+  /* ai-agent-development has its own static route. */
+  return servicePages.filter((s) => s.slug !== 'ai-agent-development').map((s) => ({ slug: s.slug }))
 }
 
 export async function generateMetadata({

@@ -7,7 +7,7 @@ import { gtag } from './gtag'
 
 import type { BudgetBand } from './budget'
 
-export type LeadForm = 'home' | 'ai-automation'
+export type LeadForm = 'home' | 'ai-automation' | 'ai-agent-development'
 export type { BudgetBand }
 export type WhatsAppPlacement = 'hero' | 'cta' | 'form' | 'floating'
 
