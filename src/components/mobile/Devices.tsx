@@ -15,7 +15,7 @@ export function Phone({ children, className = '', style }: { children: ReactNode
   )
 }
 
-const StatusBar = ({ dark = false }: { dark?: boolean }) => (
+export const StatusBar = ({ dark = false }: { dark?: boolean }) => (
   <div className="m-sb" style={{ color: dark ? '#f2efe9' : '#17140f' }}>
     <span>9:41</span>
     <svg width="44" height="11" viewBox="0 0 44 11" fill="currentColor" aria-hidden="true">

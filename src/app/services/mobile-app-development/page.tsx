@@ -8,6 +8,7 @@ import { mobileGraph } from '@/lib/mobileSchema'
 import { MobileHero } from '@/components/mobile/Hero'
 import { MidCta, Platforms, Process, Proof, RelatedServices, WhatWeBuild } from '@/components/mobile/Sections'
 import { BriefBuilder } from '@/components/mobile/BriefBuilder'
+import { ProductStudio } from '@/components/mobile/studio/ProductStudio'
 import { LeadForm, type LeadFormConfig } from '@/components/automation/LeadForm'
 import { FloatingWhatsApp } from '@/components/automation/FloatingWhatsApp'
 
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
 }
 
 const navLinks = [
+  { label: 'Studio', href: '#studio' },
   { label: 'Platforms', href: '#platforms' },
   { label: 'What we build', href: '#build' },
   { label: 'Proof', href: '#proof' },
@@ -71,6 +73,7 @@ export default function MobileAppDevelopmentPage() {
       <main>
         <MobileHero />
         <Platforms />
+        <ProductStudio />
         <WhatWeBuild />
         <Proof />
         <MidCta />

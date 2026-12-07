@@ -439,3 +439,28 @@ html[data-consent-open] .wa-float {
   mask-image: linear-gradient(transparent, #000 40%, transparent);
   -webkit-mask-image: linear-gradient(transparent, #000 40%, transparent);
 }
+
+/* Mobile Product Studio motion. Every effect explains a state change; all of
+   it is off under reduced motion, where states simply switch. */
+@media (prefers-reduced-motion: no-preference) {
+  .st-spin { animation: st-spin 0.9s linear infinite; transform-origin: center; }
+  .st-flash { animation: st-flash 1.6s ease-out; }
+  .st-ping { animation: st-ping 1.6s ease-out 2; transform-origin: center; transform-box: fill-box; }
+  .st-progress { animation: st-progress 14s linear forwards; }
+  .st-kenburns { animation: st-kenburns 14s ease-out forwards; }
+  .st-rail {
+    background: repeating-linear-gradient(90deg, hsl(28 100% 55% / 0.8) 0 6px, transparent 6px 12px);
+    background-size: 24px 1px;
+    animation: st-rail 0.6s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-progress { width: 35%; }
+  .st-rail { background: hsl(28 100% 55% / 0.7); }
+}
+@keyframes st-spin { to { transform: rotate(360deg); } }
+@keyframes st-flash { from { background-color: hsl(28 100% 55% / 0.22); } }
+@keyframes st-ping { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+@keyframes st-progress { from { width: 2%; } to { width: 35%; } }
+@keyframes st-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes st-rail { to { background-position: 24px 0; } }

@@ -48,10 +48,10 @@ export function MobileHero() {
                 <ArrowIcon />
               </a>
               <a
-                href="#build"
+                href="#studio"
                 className="inline-flex items-center justify-center rounded-full border border-line px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-accent/50 md:px-7 md:py-4 md:text-[15px]"
               >
-                See what we build
+                Explore the Product Studio
               </a>
               <WhatsAppButton placement="hero" />
             </div>
