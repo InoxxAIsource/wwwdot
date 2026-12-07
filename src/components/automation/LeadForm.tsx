@@ -20,7 +20,7 @@ const inputCls =
   tracking, prefill). The form key must exist in the contact API.
 */
 export type LeadFormConfig = {
-  form: Extract<LeadFormKey, 'ai-automation' | 'ai-agent-development'>
+  form: Extract<LeadFormKey, 'ai-automation' | 'ai-agent-development' | 'mobile-app-development'>
   eyebrow: string
   heading: ReactNode
   intro: string
@@ -69,16 +69,16 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
     if (status === 'sent') sentRef.current?.focus()
   }, [status])
 
-  /* "Discuss this agent" in the Explorer names a service. Add it to the
-     requirement field without losing anything already typed: an empty field
-     gets the line; otherwise the line goes on top (or replaces our own earlier
-     line). The field stays editable. No analytics event is sent. */
+  /* "Discuss this agent" in the Explorer names a service; the mobile brief
+     builder sends a whole brief line. Add it to the requirement field without
+     losing anything already typed: an empty field gets the line; otherwise the
+     line goes on top (or replaces our own earlier line). The field stays
+     editable. No analytics event is sent. */
   const prefillRef = useRef('')
   useEffect(() => {
-    const apply = (name: string) => {
+    const apply = (line: string) => {
       const el = document.getElementById(`${uid}-message`) as HTMLTextAreaElement | null
-      if (!el || !name) return
-      const line = `Interested in: ${name}.`
+      if (!el || !line) return
       const last = prefillRef.current
       const cur = el.value
       if (cur.trim() === '') el.value = `${line} `
@@ -86,9 +86,18 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
       else el.value = `${line}\n${cur}`
       prefillRef.current = line
     }
-    const onPrefill = (e: Event) => apply(String((e as CustomEvent<string>).detail ?? ''))
+    const detail = (e: Event) => String((e as CustomEvent<string>).detail ?? '').trim()
+    const onPrefill = (e: Event) => {
+      const name = detail(e)
+      if (name) apply(`Interested in: ${name}.`)
+    }
+    const onBrief = (e: Event) => apply(detail(e))
     window.addEventListener('wwwdot:prefill-requirement', onPrefill)
-    return () => window.removeEventListener('wwwdot:prefill-requirement', onPrefill)
+    window.addEventListener('wwwdot:prefill-brief', onBrief)
+    return () => {
+      window.removeEventListener('wwwdot:prefill-requirement', onPrefill)
+      window.removeEventListener('wwwdot:prefill-brief', onBrief)
+    }
   }, [uid])
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {

@@ -11,7 +11,7 @@ import { Footer } from '@/components/Footer'
 
 export function generateStaticParams() {
   /* ai-agent-development has its own static route. */
-  return servicePages.filter((s) => s.slug !== 'ai-agent-development').map((s) => ({ slug: s.slug }))
+  return servicePages.filter((s) => !['ai-agent-development', 'mobile-app-development'].includes(s.slug)).map((s) => ({ slug: s.slug }))
 }
 
 export async function generateMetadata({

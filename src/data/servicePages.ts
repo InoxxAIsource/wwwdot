@@ -15,6 +15,7 @@
 */
 
 import { FAQ_ITEMS, HERO, PAGE } from './agentDev/content'
+import { FAQ_ITEMS as MOBILE_FAQ, HERO as MOBILE_HERO, PAGE as MOBILE_PAGE } from './mobileDev/content'
 
 export type ServicePage = {
   slug: string
@@ -221,6 +222,40 @@ export const servicePages: ServicePage[] = [
       },
     ],
     related: ['ai-saas-development', 'ai-development', 'ai-agent-development'],
+  },
+
+  {
+    slug: 'mobile-app-development',
+    h1: 'Mobile App Development',
+    title: MOBILE_PAGE.title,
+    description: MOBILE_PAGE.description,
+    intent: 'Hire a team to build Android and iOS apps together with the backend and admin systems behind them.',
+    lede: MOBILE_HERO.lede,
+    capabilities: [
+      'Android, iOS and cross-platform apps',
+      'React Native and Expo development',
+      'Backend APIs, databases and authentication',
+      'Admin and management dashboards',
+      'AI features, payments, maps and notifications',
+      'Google Play and App Store release assistance',
+    ],
+    approach: [
+      {
+        title: 'The app and the business system together',
+        body: 'The app, its backend and the dashboard your team uses are designed and built as one product.',
+      },
+      {
+        title: 'Honest about evidence',
+        body: 'Every category on the page says whether we have shipped it, shipped it on the web, or can build it.',
+      },
+      {
+        title: 'Release is part of the job',
+        body: 'Store listings, privacy details and submission are prepared with you. Approval is decided by Google and Apple.',
+      },
+    ],
+    evidence: ['factoryos', 'orchestra-console', 'auren'],
+    faqs: MOBILE_FAQ.slice(0, 3),
+    related: ['mvp-development', 'full-stack-development', 'ai-agent-development'],
   },
 
   {

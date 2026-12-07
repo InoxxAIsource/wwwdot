@@ -62,6 +62,11 @@ const LANDING_FORMS: Record<string, { type: string; subject: string; messageErro
     subject: 'AI agent development enquiry',
     messageError: 'Please tell us what you want the agent to do.',
   },
+  'mobile-app-development': {
+    type: 'Mobile app development',
+    subject: 'Mobile app development enquiry',
+    messageError: 'Please tell us about the app you want to build.',
+  },
 }
 
 /* Hidden field name. Deliberately meaningless, so browser autofill does not
