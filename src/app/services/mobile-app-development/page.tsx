@@ -7,6 +7,7 @@ import { FAQ_ITEMS, PAGE, PRICE_LINE, PRICE_NOTE } from '@/data/mobileDev/conten
 import { mobileGraph } from '@/lib/mobileSchema'
 import { MobileHero } from '@/components/mobile/Hero'
 import { MidCta, Platforms, Process, Proof, RelatedServices, WhatWeBuild } from '@/components/mobile/Sections'
+import { TechEcosystem } from '@/components/mobile/TechEcosystem'
 import { BriefBuilder } from '@/components/mobile/BriefBuilder'
 import { ProductStudio } from '@/components/mobile/studio/ProductStudio'
 import { LeadForm, type LeadFormConfig } from '@/components/automation/LeadForm'
@@ -44,6 +45,7 @@ const navLinks = [
   { label: 'Platforms', href: '#platforms' },
   { label: 'What we build', href: '#build' },
   { label: 'Proof', href: '#proof' },
+  { label: 'Technology', href: '#technology' },
   { label: 'Process', href: '#process' },
   { label: 'FAQ', href: '#faq' },
 ]
@@ -76,6 +78,7 @@ export default function MobileAppDevelopmentPage() {
         <ProductStudio />
         <WhatWeBuild />
         <Proof />
+        <TechEcosystem />
         <MidCta />
         <Process />
         <div id="faq">

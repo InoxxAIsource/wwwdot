@@ -1,6 +1,6 @@
 /*
-  Shared brand asset registry, used by /ai-automation and
-  /services/ai-agent-development.
+  Shared brand asset registry, used by /ai-automation,
+  /services/ai-agent-development and /services/mobile-app-development.
 
   Only graphical symbols whose OWNER publishes an official kit AND states
   terms that allow this descriptive use are listed. A silent policy or a
@@ -33,9 +33,16 @@ export type BrandAsset = {
   variant: string
   conditions: string
   verified: string
+  /* Notice the owner requires wherever the mark appears (shown in the section footnote). */
+  attribution?: string
+  /* The file is a full lockup (symbol + name), so tiles must not repeat the name beside it. */
+  lockup?: boolean
+  /* SHA-256 of the stored file, checked by the tests (files must stay unmodified). */
+  sha256?: string
 }
 
 const VERIFIED = '2026-12-06'
+const VERIFIED_MOBILE = '2026-12-07'
 
 export const BRAND_ASSETS: Record<string, BrandAsset> = {
   openai: {
@@ -77,6 +84,112 @@ export const BRAND_ASSETS: Record<string, BrandAsset> = {
       'Brand assets page: "ready to use"; do not stretch, recolour or remix the marks. Used unmodified and descriptively.',
     verified: VERIFIED,
   },
+  android: {
+    key: 'android',
+    name: 'Android',
+    file: 'android-robot-head-flat.png',
+    width: 303,
+    height: 177,
+    source: 'https://developer.android.com/distribute/marketing-tools/brand-guidelines (android-head_flat.png)',
+    original: 'android-head_flat.png',
+    variant: 'Android robot (head, flat), official green. PNG used because the published SVG has no viewBox and cannot scale unmodified.',
+    conditions:
+      'The Android robot is licensed under Creative Commons Attribution 3.0 and may be reproduced with the attribution line. The Android logo, wordmark and typeface are not used. "Android" is not used as a product name.',
+    attribution:
+      'The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Android is a trademark of Google LLC.',
+    sha256: 'f60aacb42b7594e60acd716f65a54a90a7faf45c90b7de920f32df624aaad035',
+    verified: VERIFIED_MOBILE,
+  },
+  expo: {
+    key: 'expo',
+    name: 'Expo',
+    file: 'expo-symbol-light.png',
+    width: 1024,
+    height: 914,
+    source: 'https://expo.dev/brand (github.com/expo/logos, main.zip)',
+    original: 'png/logo-type-a-light.png',
+    variant: 'Expo symbol, official light variant for dark backgrounds (the kit’s SVG exists only in black; recolouring is not allowed)',
+    conditions:
+      'Expo brand guidelines: a permitted logo may be used, less prominently than our own name, to describe that a product uses or integrates with Expo; unmodified; no suggestion of endorsement; not in our business or product name.',
+    attribution: 'Expo is a registered trademark of 650 Industries, Inc.',
+    sha256: '16cd12046fd396fe293e85a148f931560d6b6bd3511a4e8d1daf61585b6d1eb5',
+    verified: VERIFIED_MOBILE,
+  },
+  kotlin: {
+    key: 'kotlin',
+    name: 'Kotlin',
+    file: 'kotlin-icon.svg',
+    width: 48,
+    height: 48,
+    source: 'https://kotlinlang.org/docs/kotlin-brand-assets.html (kotlin_logos.zip); terms at https://kotlinfoundation.org/guidelines/',
+    original: 'Kotlin Ecosystem Logos/Kotlin/Primary/Kotlin icon.svg',
+    variant: 'Kotlin icon (primary, gradient). The full Kotlin logo is reserved for official or pre-approved purposes and is not used.',
+    conditions:
+      'Kotlin Foundation guidelines, section III: permitted use is "Using the icon among other programming languages icons to refer to Kotlin language". Must not suggest support, endorsement or affiliation; Kotlin® on first mention; unmodified; clear space of half the mark height.',
+    attribution: 'Kotlin® is a trademark of the Kotlin Foundation. This page is not associated with the Kotlin Foundation.',
+    sha256: 'd8028c48b8e1d20a6ebe7c19354dd1b48945e8721316cbacfd763bdc8decd7c2',
+    verified: VERIFIED_MOBILE,
+  },
+  supabase: {
+    key: 'supabase',
+    name: 'Supabase',
+    file: 'supabase-icon-green.svg',
+    width: 109,
+    height: 113,
+    source: 'https://supabase.com/brand-assets',
+    original: 'supabase-icon-green-transparent.svg',
+    variant: 'Supabase icon, green, transparent (the variant the owner recommends next to other brand icons)',
+    conditions: 'Supabase brand assets: use the logos only to refer to Supabase; do not change the files or colours.',
+    attribution: 'Supabase and the Supabase logo are trademarks of Supabase Inc.',
+    sha256: 'eb9ffcd100ad26228a578100ba7cbfc5b383e4995338d122abdc6a3b4d210ed3',
+    verified: VERIFIED_MOBILE,
+  },
+  vercel: {
+    key: 'vercel',
+    name: 'Vercel',
+    file: 'vercel-symbol-white.svg',
+    width: 115,
+    height: 100,
+    source: 'https://vercel.com/geist/brands',
+    original: 'vercel-symbol-white.svg',
+    variant: 'Vercel symbol, white (for dark backgrounds; symbol is for places where several brands’ icons are shown)',
+    conditions:
+      'Vercel brand guidelines: unmodified; not more prominent than our own name; not in our business, product or domain name; attribution statement required.',
+    attribution:
+      'Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates in the US and other countries.',
+    sha256: 'b9d0609118db4332f29e69efae32a8992136e3396a556c24467222992d5b6ead',
+    verified: VERIFIED_MOBILE,
+  },
+  mapbox: {
+    key: 'mapbox',
+    name: 'Mapbox',
+    file: 'mapbox-logo-white.svg',
+    width: 800,
+    height: 180,
+    source: 'https://www.mapbox.com/brand-guidelines ("Download logo" folder, Mapbox logo - for digital)',
+    original: 'mapbox-logo-white.svg',
+    variant: 'Mapbox logo (wordmark with icon), white, for dark backgrounds',
+    conditions:
+      'Mapbox brand guidelines: always use the wordmark and icon together; white on dark backgrounds; never smaller than 30 px high; clear space of at least one icon; no recolouring, gradients, shadows or deformation.',
+    lockup: true,
+    sha256: '5de7c30b7d06dc489e762b57cb717d3b97c440a8d1964875c6ab0deb8ba2d727',
+    verified: VERIFIED_MOBILE,
+  },
+  figma: {
+    key: 'figma',
+    name: 'Figma',
+    file: 'figma-icon-full-color.svg',
+    width: 1024,
+    height: 1280,
+    source: 'https://www.figma.com/using-the-figma-brand/ ("Download our logos here")',
+    original: 'Figma Brand Assets/Figma Icon (Full-color)/Figma Icon (Full-color).svg',
+    variant: 'Figma icon, full colour',
+    conditions:
+      'Figma brand guidelines: use the marks truthfully to identify Figma; our own marks larger and more prominent; unmodified; not in our company or product name; not on merchandise.',
+    attribution: 'Figma is a trademark of Figma, Inc.',
+    sha256: '9798b710e015c7f3fa6101779e323568d6a5a022651d427021262ce850467b07',
+    verified: VERIFIED_MOBILE,
+  },
 }
 
 /* Reasons the remaining brands are typography-only tiles (see the inventory). */
@@ -104,4 +217,22 @@ export const TEXT_TILE_REASONS: Record<string, string> = {
     'Public brand page with downloads, but it states no terms for third-party use. A silent policy and a remove-on-request arrangement do not establish permission.',
   'Fireworks AI': 'No official brand page or asset kit found.',
   Ollama: 'No official brand page or asset kit found.',
+  /* Mobile App Development technology ecosystem (checked 2026-12-07) */
+  'Node.js':
+    'OpenJS Foundation Trademark Policy: do not use a logo on websites or other marketing materials to promote your products or services without written permission. Name used as text only.',
+  GitHub: 'GitHub logo guidelines: do not use GitHub trademarks, logos or artwork without prior written permission, outside linking, social buttons and showing a project’s integration with GitHub.',
+  Redis:
+    'The trademark policy allows informational use with attribution, but links no logo download, and the official brand site (brand.redis.io) fails TLS certificate validation. We do not work around it or use third-party copies. Can be added from an officially obtained file.',
+  'Apple iOS, Swift, App Store': 'Apple logos are for authorised licensees only; the App Store badge is for promoting a specific app.',
+  'React Native': 'No official brand guidelines or logo terms found.',
+  'Flutter, Dart': 'Logo use is allowed on personal sites only; commercial use needs written permission.',
+  Firebase: 'Lockups are for slides and blog posts and may not suggest involvement.',
+  PostgreSQL: 'Trademark policy fair use covers the name, not the elephant logo.',
+  AWS: 'Trademark guidelines reserve logos for customers’ content on AWS and for partners.',
+  Docker: 'Logos only after authorisation.',
+  'Stripe, Razorpay': 'Logos and badges are governed by usage agreements for merchants, not for agencies listing tools.',
+  'Google Maps, Google Play': 'Google marks; geo guidelines cover map imagery and the Play badge promotes a specific app.',
+  Twilio: 'Logos need express written permission.',
+  Sentry: 'Branding page states no terms for third-party use.',
+  'RevenueCat, OneSignal': 'No official brand page or logo terms found.',
 }

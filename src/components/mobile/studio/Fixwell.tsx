@@ -19,6 +19,8 @@ const DAYS = [
   ['Sat', 18],
 ] as const
 const SLOTS = ['08:30', '10:30', '11:30', '13:00', '15:30', '17:00']
+/* Marco's Thursday: already-booked one-hour visits, shared by app and console. */
+const BASE_TAKEN = ['08:30', '15:30']
 
 function Avatar({ i, s = 40 }: { i: string; s?: number }) {
   return (
@@ -38,14 +40,14 @@ export function FixwellApp({ status, ok, runAs, retry }: AppProps) {
   const [view, setView] = useState<View>('list')
   const [day, setDay] = useState(2)
   const [slot, setSlot] = useState('10:30')
-  const [taken, setTaken] = useState<string[]>(['08:30', '15:30'])
+  const [taken, setTaken] = useState<string[]>(BASE_TAKEN)
   const [booked, setBooked] = useState<string | null>(null)
 
   const confirmed = status === 'success'
   if (confirmed && booked !== slot) setBooked(slot)
 
   const book = () => {
-    runAs(!(slot === '10:30' && !ok))
+    runAs(!(slot === '10:30' && !ok), { slot, held: taken.filter((t) => !BASE_TAKEN.includes(t)).join(',') })
   }
   const recover = () => {
     setTaken((t) => [...t, '10:30'])
@@ -274,22 +276,42 @@ const BASE: Row[] = [
   { t: '08:52', text: 'New provider · documents checked', pill: 'review', tone: 'plain' },
   { t: '08:44', text: 'Payout batch · 38 providers', pill: 'paid', tone: 'ok' },
 ]
-const HOURS = ['08', '09', '10', '11', '12', '13', '14', '15']
+/* Half-hour cells 08:00–18:00; every visit is one hour (two cells). */
+const HOURS = ['08', '09', '10', '11', '12', '13', '14', '15', '16', '17']
+const CELLS = HOURS.flatMap((h) => [`${h}:00`, `${h}:30`])
+const at = (t: string) => CELLS.indexOf(t)
+const covers = (start: string, i: number) => at(start) >= 0 && i >= at(start) && i < at(start) + 2
 
-export function FixwellConsole({ synced, outcome }: ConsoleProps) {
+export function FixwellConsole({ synced, outcome, detail }: ConsoleProps) {
   const ok = synced && outcome === 'ok'
   const bad = synced && outcome === 'fail'
+  const slot = detail?.slot ?? '10:30'
+  /* Slots another customer took during this demo (the 10:30 race). */
+  const held = (detail?.held ?? '').split(',').filter(Boolean)
   const fresh: Row | undefined = ok
-    ? { t: '09:02', text: <><b>BK-3307</b> · Dana O. · Marco R. · Thu</>, pill: 'booked', tone: 'new' }
+    ? { t: '09:02', text: <><b>BK-3307</b> · Dana O. · Marco R. · Thu {slot}</>, pill: 'booked', tone: 'new' }
     : bad
-      ? { t: '09:02', text: <>Conflict · Marco R. Thu 10:30 already held</>, pill: 'conflict', tone: 'warn' }
+      ? { t: '09:02', text: <>Conflict · Marco R. Thu {slot} already held</>, pill: 'conflict', tone: 'warn' }
       : undefined
-  /* Provider schedule: [start hour index, length] blocks per provider. */
-  const rows: { n: string; blocks: [number, number][] }[] = [
-    { n: 'Marco R.', blocks: [[0, 1], [2, 1], [5, 2]] },
-    { n: 'Ana S.', blocks: [[1, 2], [4, 1]] },
-    { n: 'Kofi M.', blocks: [[0, 2], [3, 1], [6, 1]] },
+  /* Provider schedule: one-hour visits by start time. Marco's row mirrors the app. */
+  const marcoTaken = [...BASE_TAKEN, ...held, ...(bad ? [slot] : [])]
+  const rows: { n: string; starts: string[] }[] = [
+    { n: 'Marco R.', starts: marcoTaken },
+    { n: 'Ana S.', starts: ['09:00', '13:30', '16:00'] },
+    { n: 'Kofi M.', starts: ['08:00', '11:00', '14:30'] },
   ]
+  const state = (ri: number, i: number) => {
+    if (ri === 0 && ok && covers(slot, i)) return 'new'
+    if (ri === 0 && bad && covers(slot, i)) return 'conflict'
+    return rows[ri].starts.some((st) => covers(st, i)) ? 'booked' : 'free'
+  }
+  const cellTone = { new: 'st-flash bg-accent', conflict: 'bg-[hsl(0_70%_55%)]', booked: 'bg-[hsl(170_35%_32%)]', free: 'bg-[hsl(24_9%_14%)]' }
+  const summary = (ri: number) => {
+    const r = rows[ri]
+    const list = [...r.starts.filter((st) => !(ri === 0 && bad && st === slot)), ...(ri === 0 && ok ? [slot] : [])].sort()
+    return `${r.n}: booked ${list.join(', ')}${ri === 0 && ok ? ` (new booking at ${slot})` : ''}${ri === 0 && bad ? `; conflict at ${slot}` : ''}`
+  }
+
   return (
     <ConsoleFrame title="Fixwell · operations" label="Fixwell marketplace operations (illustrative)">
       <div className="grid grid-cols-3 border-b border-line">
@@ -300,32 +322,28 @@ export function FixwellConsole({ synced, outcome }: ConsoleProps) {
       <div className="grid sm:grid-cols-[1fr_1.2fr]">
         <div className="border-b border-line p-4 sm:border-b-0 sm:border-r">
           <p className="text-[10.5px] text-muted">Thursday · provider schedule</p>
-          <div className="mt-3 grid grid-cols-[4.2rem_repeat(8,1fr)] gap-y-1.5 text-[10px]">
+          <div className="mt-3 grid grid-cols-[3.6rem_repeat(20,minmax(0,1fr))] gap-x-px gap-y-1.5 text-[10px]" aria-hidden="true">
             <span />
             {HOURS.map((h) => (
-              <span key={h} className="text-center font-mono text-muted">
+              <span key={h} className="col-span-2 font-mono text-muted">
                 {h}
               </span>
             ))}
             {rows.map((r, ri) => (
               <div key={r.n} className="contents">
-                <span className="truncate text-ink/85">{r.n}</span>
-                {HOURS.map((_, hi) => {
-                  const busy = r.blocks.some(([s, l]) => hi >= s && hi < s + l)
-                  const isNew = ri === 0 && ((ok && hi === 3) || false)
-                  const clash = ri === 0 && bad && hi === 2
-                  return (
-                    <span
-                      key={hi}
-                      className={`mx-px h-5 rounded-[3px] ${
-                        isNew ? 'st-flash bg-accent' : clash ? 'bg-[hsl(0_70%_55%)]' : busy ? 'bg-[hsl(170_35%_32%)]' : 'bg-[hsl(24_9%_14%)]'
-                      }`}
-                    />
-                  )
+                <span className="truncate pr-1 text-ink/85">{r.n}</span>
+                {CELLS.map((c, i) => {
+                  const st = state(ri, i)
+                  return <span key={c} data-provider={ri} data-cell={c} data-state={st} className={`h-5 ${i % 2 ? 'rounded-r-[3px]' : 'rounded-l-[3px]'} ${cellTone[st]}`} />
                 })}
               </div>
             ))}
           </div>
+          <ul className="sr-only">
+            {rows.map((r, ri) => (
+              <li key={r.n}>{summary(ri)}</li>
+            ))}
+          </ul>
           <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted">
             <span className="flex items-center gap-1"><i className="size-2 rounded-sm bg-[hsl(170_35%_32%)]" />booked</span>
             <span className="flex items-center gap-1"><i className="size-2 rounded-sm bg-accent" />new</span>

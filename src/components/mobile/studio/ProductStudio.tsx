@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Phone } from '../Devices'
 import { Eyebrow, sectionY, wrap } from '@/components/automation/ui'
-import type { LayerId, Outcome, Scenario, Status } from './types'
+import type { Detail, LayerId, Outcome, Scenario, Status } from './types'
 import { FieldlineApp, FieldlineConsole, fieldline } from './Fieldline'
 import { MaisonRueApp, MaisonRueConsole, maisonRue } from './MaisonRue'
 import { NightreelApp, NightreelConsole, nightreel } from './Nightreel'
@@ -87,6 +87,7 @@ export function ProductStudio() {
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [step, setStep] = useState(0)
   const [mount, setMount] = useState(0)
+  const [detail, setDetail] = useState<Detail | undefined>(undefined)
   const [view, setView] = useState<View>('app')
   const [runId, setRunId] = useState(0)
   const [seen, setSeen] = useState<Record<'console' | 'arch', number>>({ console: -1, arch: -1 })
@@ -124,16 +125,18 @@ export function ProductStudio() {
   const reset = useCallback((remount: boolean) => {
     clear()
     busy.current = false
+    setDetail(undefined)
     setStatus('idle')
     setOutcome(null)
     setStep(0)
     if (remount) setMount((m) => m + 1)
   }, [])
 
-  const start = useCallback((good: boolean) => {
+  const start = useCallback((good: boolean, d?: Detail) => {
     if (busy.current) return
     busy.current = true
     clear()
+    setDetail(d)
     const o: Outcome = good ? 'ok' : 'fail'
     const finish = () => {
       busy.current = false
@@ -367,7 +370,7 @@ export function ProductStudio() {
               </span>
             </div>
 
-            <Console synced={synced} outcome={outcome} />
+            <Console synced={synced} outcome={outcome} detail={detail} />
             </div>
 
             <div data-view="arch" className={`grid gap-5 xl:grid-cols-[1.25fr_1fr] ${view === 'arch' ? '' : 'max-lg:hidden'}`}>

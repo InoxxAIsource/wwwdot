@@ -19,10 +19,13 @@ export type AppProps = {
   ok: boolean
   run: () => void
   /* Run with an explicit outcome (used for recovery paths, e.g. a new slot). */
-  runAs: (ok: boolean) => void
+  runAs: (ok: boolean, detail?: Detail) => void
   retry: () => void
 }
+/* Optional facts from the app the console must mirror exactly (e.g. the booked slot). */
+export type Detail = Record<string, string>
 export type ConsoleProps = {
+  detail?: Detail
   /* The console has received the event (the admin step of the trace ran). */
   synced: boolean
   outcome: Outcome | null
