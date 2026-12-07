@@ -7,18 +7,34 @@ import type { LayerId, Outcome, Scenario, Status } from './types'
 import { FieldlineApp, FieldlineConsole, fieldline } from './Fieldline'
 import { MaisonRueApp, MaisonRueConsole, maisonRue } from './MaisonRue'
 import { NightreelApp, NightreelConsole, nightreel } from './Nightreel'
+import { AtlasApp, AtlasConsole, atlas } from './Atlas'
+import { FixwellApp, FixwellConsole, fixwell } from './Fixwell'
+import { LedgerlyApp, LedgerlyConsole, ledgerly } from './Ledgerly'
 
 /*
-  Mobile Product Studio (Phase 2: workforce, e-commerce, streaming).
+  Mobile Product Studio: workforce, e-commerce, streaming, AI assistant,
+  booking and fintech.
   The visitor uses an illustrative app; its action runs through a simulated
   backend trace step by step, and the admin console updates when the trace
   reaches the admin layer. All state is local and fictional: no network
-  requests, payments, location, camera, streaming or analytics.
+  requests, payments, location, camera, streaming, AI calls or analytics.
+  Below lg the panel splits into App / Console / Architecture views; all three
+  stay mounted (hidden with CSS) so switching never loses simulation state.
 */
 const SCENARIOS: Scenario[] = [
   { ...fieldline, App: FieldlineApp, Console: FieldlineConsole },
   { ...maisonRue, App: MaisonRueApp, Console: MaisonRueConsole },
   { ...nightreel, App: NightreelApp, Console: NightreelConsole },
+  { ...atlas, App: AtlasApp, Console: AtlasConsole },
+  { ...fixwell, App: FixwellApp, Console: FixwellConsole },
+  { ...ledgerly, App: LedgerlyApp, Console: LedgerlyConsole },
+]
+
+type View = 'app' | 'console' | 'arch'
+const VIEWS: { id: View; label: string }[] = [
+  { id: 'app', label: 'App' },
+  { id: 'console', label: 'Console' },
+  { id: 'arch', label: 'Architecture' },
 ]
 
 const STEP_MS = 520
@@ -42,6 +58,24 @@ const tabIcon: Record<string, ReactNode> = {
       <path d="M10 9l5 3-5 3z" />
     </>
   ),
+  assistant: (
+    <>
+      <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
+      <path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z" />
+    </>
+  ),
+  booking: (
+    <>
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </>
+  ),
+  fintech: (
+    <>
+      <rect x="3" y="6" width="18" height="12" rx="2" />
+      <path d="M3 10h18M7 15h4" />
+    </>
+  ),
 }
 
 const toneDot: Record<string, string> = { ok: 'ok', warn: 'warn', block: 'block' }
@@ -53,7 +87,13 @@ export function ProductStudio() {
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [step, setStep] = useState(0)
   const [mount, setMount] = useState(0)
+  const [view, setView] = useState<View>('app')
+  const [runId, setRunId] = useState(0)
+  const [seen, setSeen] = useState<Record<'console' | 'arch', number>>({ console: -1, arch: -1 })
   const timers = useRef<number[]>([])
+  /* Synchronous guard: a burst of clicks lands before React re-renders, so
+     the status check alone could start the same transaction twice. */
+  const busy = useRef(false)
 
   const s = SCENARIOS[idx]
   const trace = outcome ? s.trace[outcome] : []
@@ -61,6 +101,19 @@ export function ProductStudio() {
   const synced = !!outcome && adminAt >= 0 && step > adminAt
   const touched = new Set<LayerId>(trace.slice(0, step).map((l) => l.layer))
   const stoppedAt = outcome === 'fail' ? trace.findIndex((l) => l.tone === 'block') : -1
+  const done = status === 'success' || status === 'error'
+  const fresh = {
+    console: synced && seen.console !== runId && view !== 'console',
+    arch: done && seen.arch !== runId && view !== 'arch',
+  }
+  const go = (v: View) => {
+    if (v === view) return
+    setSeen((x) => ({
+      console: (view === 'console' || v === 'console') && synced ? runId : x.console,
+      arch: (view === 'arch' || v === 'arch') && done ? runId : x.arch,
+    }))
+    setView(v)
+  }
 
   const clear = () => {
     timers.current.forEach((t) => window.clearTimeout(t))
@@ -70,35 +123,44 @@ export function ProductStudio() {
 
   const reset = useCallback((remount: boolean) => {
     clear()
+    busy.current = false
     setStatus('idle')
     setOutcome(null)
     setStep(0)
     if (remount) setMount((m) => m + 1)
   }, [])
 
-  const run = useCallback(() => {
-    if (status === 'running') return
+  const start = useCallback((good: boolean) => {
+    if (busy.current) return
+    busy.current = true
     clear()
-    const o: Outcome = ok ? 'ok' : 'fail'
+    const o: Outcome = good ? 'ok' : 'fail'
+    const finish = () => {
+      busy.current = false
+      setStatus(o === 'ok' ? 'success' : 'error')
+    }
+    setRunId((r) => r + 1)
     const n = s.trace[o].length
     setOutcome(o)
     setStatus('running')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) {
       setStep(n)
-      timers.current.push(window.setTimeout(() => setStatus(o === 'ok' ? 'success' : 'error'), 250))
+      timers.current.push(window.setTimeout(finish, 250))
       return
     }
     setStep(1)
     for (let i = 2; i <= n; i++) timers.current.push(window.setTimeout(() => setStep(i), (i - 1) * STEP_MS))
-    timers.current.push(window.setTimeout(() => setStatus(o === 'ok' ? 'success' : 'error'), n * STEP_MS))
-  }, [ok, s, status])
+    timers.current.push(window.setTimeout(finish, n * STEP_MS))
+  }, [s])
+  const run = useCallback(() => start(ok), [start, ok])
 
   const choose = (i: number) => {
     if (i === idx) return
     reset(true)
     setOk(true)
     setIdx(i)
+    setView('app')
   }
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     let n = i
@@ -142,7 +204,7 @@ export function ProductStudio() {
         </p>
       </div>
 
-      <div role="tablist" aria-label="Choose an app" className="mt-10 flex w-full gap-1.5 overflow-x-auto rounded-2xl border border-line bg-surface p-1.5 sm:w-fit">
+      <div role="tablist" aria-label="Choose an app" className="mt-10 grid w-full grid-cols-3 gap-1.5 rounded-2xl border border-line bg-surface p-1.5 lg:flex lg:w-fit">
         {SCENARIOS.map((x, i) => {
           const on = i === idx
           return (
@@ -156,11 +218,11 @@ export function ProductStudio() {
               tabIndex={on ? 0 : -1}
               onClick={() => choose(i)}
               onKeyDown={(e) => onTabKey(e, i)}
-              className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2.5 text-[13px] sm:gap-2 sm:px-3.5 sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-none sm:px-4 ${
+              className={`flex min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-1.5 py-2.5 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-2 sm:px-3.5 sm:text-sm lg:flex-none lg:px-4 ${
                 on ? 'bg-raised text-ink shadow-[0_0_0_1px_hsl(24_9%_20%)]' : 'text-muted hover:text-ink'
               }`}
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" className="hidden shrink-0 min-[380px]:block">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" className="hidden shrink-0 min-[420px]:block">
                 {tabIcon[x.id]}
               </svg>
               {x.tab}
@@ -212,18 +274,80 @@ export function ProductStudio() {
           {announce}
         </p>
 
+        {/* Narrow screens: one view at a time, state shared */}
+        <div className="mt-5 lg:hidden">
+          <div role="group" aria-label="Studio view" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-bg p-1">
+            {VIEWS.map((v) => {
+              const on = view === v.id
+              const dot = v.id !== 'app' && fresh[v.id]
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => go(v.id)}
+                  className={`relative cursor-pointer rounded-lg px-2 py-2 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    on ? 'bg-raised text-ink shadow-[0_0_0_1px_hsl(24_9%_20%)]' : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {v.label}
+                  {dot && (
+                    <>
+                      <span aria-hidden="true" className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent" />
+                      <span className="sr-only"> (updated)</span>
+                    </>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+          {status !== 'idle' && (
+            <div
+              data-studio-banner={status}
+              className={`mt-3 flex flex-col gap-2 rounded-xl border px-3.5 py-3 text-[13px] leading-snug ${
+                status === 'success'
+                  ? 'border-[hsl(145_40%_28%)] bg-[hsl(145_40%_10%)] text-[hsl(145_55%_80%)]'
+                  : status === 'error'
+                    ? 'border-[hsl(0_50%_36%)] bg-[hsl(0_45%_11%)] text-[hsl(0_85%_85%)]'
+                    : 'border-line bg-bg text-muted'
+              }`}
+            >
+              <p>
+                <b className="font-semibold">{status === 'success' ? 'Success' : status === 'error' ? 'Handled error' : 'Processing'}</b>
+                {' · '}
+                {status === 'success' ? s.summary.ok : status === 'error' ? s.summary.fail : s.running}
+              </p>
+              {done && (
+                <p className="flex flex-wrap gap-2">
+                  {VIEWS.filter((v) => v.id !== view).map((v) => (
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => go(v.id)}
+                      className="cursor-pointer rounded-full border border-current/40 px-3 py-1 text-[12px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {v.id === 'app' ? 'Back to the app' : v.id === 'console' ? 'See the admin console' : 'See the trace'}
+                    </button>
+                  ))}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+
         <div className="mt-6 grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10">
           {/* Phone */}
-          <div className="flex justify-center lg:sticky lg:top-24 lg:self-start">
+          <div data-view="app" className={`flex justify-center lg:sticky lg:top-24 lg:self-start ${view === 'app' ? '' : 'max-lg:hidden'}`}>
             <div role="group" aria-label={`${s.app} app, illustrative`} className="relative">
               <Phone>
-                <App key={`${s.id}-${mount}`} status={status} ok={ok} run={run} retry={() => reset(false)} />
+                <App key={`${s.id}-${mount}`} status={status} ok={ok} run={run} runAs={start} retry={() => reset(false)} />
               </Phone>
             </div>
           </div>
 
           {/* Backend and admin */}
-          <div className="flex min-w-0 flex-col gap-5">
+          <div className={`flex min-w-0 flex-col gap-5 ${view === 'app' ? 'max-lg:hidden' : ''}`}>
+            <div data-view="console" className={`flex min-w-0 flex-col gap-5 ${view === 'console' ? '' : 'max-lg:hidden'}`}>
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
               <span className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${status === 'idle' ? 'border-line text-muted' : 'border-accent/50 text-ink'}`}>
                 <span className="text-accent">{s.request.split(' ')[0]}</span>
@@ -244,8 +368,9 @@ export function ProductStudio() {
             </div>
 
             <Console synced={synced} outcome={outcome} />
+            </div>
 
-            <div className="grid gap-5 xl:grid-cols-[1.25fr_1fr]">
+            <div data-view="arch" className={`grid gap-5 xl:grid-cols-[1.25fr_1fr] ${view === 'arch' ? '' : 'max-lg:hidden'}`}>
               <div className="rounded-2xl border border-line bg-bg p-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Execution trace</p>
                 {trace.length === 0 ? (
@@ -286,7 +411,7 @@ export function ProductStudio() {
         </div>
 
         {/* Architecture: only the layers this scenario uses */}
-        <ol aria-label={`${s.app} architecture`} className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-line sm:grid-cols-3 xl:grid-cols-6">
+        <ol aria-label={`${s.app} architecture`} className={`mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-line sm:grid-cols-3 xl:grid-cols-6 ${view === 'arch' ? 'max-lg:mt-5' : 'max-lg:hidden'}`}>
           {s.layers.map((l, i) => {
             const on = touched.has(l.id)
             const stop = stoppedAt >= 0 && trace[stoppedAt]?.layer === l.id && step > stoppedAt
@@ -307,7 +432,7 @@ export function ProductStudio() {
           })}
         </ol>
         <p className="mt-4 text-[12px] leading-relaxed text-muted">
-          Simulation only: no real payments, location, camera, streaming or API calls. Technologies shown are typical choices; the stack is agreed per project.
+          Simulation only: no real payments, transfers, bookings, AI calls, location, camera, streaming or API calls. Technologies shown are typical choices; the stack is agreed per project.
         </p>
       </div>
     </section>

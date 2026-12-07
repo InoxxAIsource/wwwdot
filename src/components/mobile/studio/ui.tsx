@@ -20,11 +20,11 @@ export function ConsoleFrame({ title, children, label }: { title: string; childr
   )
 }
 
-export function Kpi({ label, value, delta, changed, tone = 'accent' }: { label: string; value: string; delta?: string; changed?: boolean; tone?: 'accent' | 'warn' }) {
+export function Kpi({ label, value, delta, changed, tone = 'accent', className = '' }: { label: string; value: string; delta?: string; changed?: boolean; tone?: 'accent' | 'warn'; className?: string }) {
   return (
-    <div className={`border-r border-line px-3 py-3 last:border-r-0 sm:px-4 ${changed ? 'st-flash' : ''}`}>
+    <div className={`min-w-0 border-r border-line px-3 py-3 last:border-r-0 sm:px-4 ${changed ? 'st-flash' : ''} ${className}`}>
       <p className="truncate text-[10.5px] text-muted">{label}</p>
-      <p className="mt-1 flex items-baseline gap-1.5">
+      <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
         <b className="text-lg font-semibold tracking-[-0.02em] sm:text-[22px]">{value}</b>
         {changed && delta && (
           <span className={`font-mono text-[10.5px] ${tone === 'warn' ? 'text-[hsl(0_80%_72%)]' : 'text-accent'}`}>
@@ -81,6 +81,7 @@ export function TabBar<T extends string>({
   style,
   activeColor,
   label,
+  badgeText = '#fff',
 }: {
   tabs: { id: T; label: string; icon: ReactNode; badge?: number }[]
   active: T
@@ -88,6 +89,7 @@ export function TabBar<T extends string>({
   style: CSSProperties
   activeColor: string
   label: string
+  badgeText?: string
 }) {
   return (
     <nav aria-label={label} className="absolute inset-x-0 bottom-0 flex justify-around px-2.5 pb-5 pt-2" style={style}>
@@ -107,7 +109,7 @@ export function TabBar<T extends string>({
             </svg>
             {t.label}
             {!!t.badge && (
-              <span className="absolute right-1.5 top-0 grid size-4 place-items-center rounded-full text-[9px] font-semibold" style={{ background: activeColor, color: '#fff' }}>
+              <span className="absolute right-1.5 top-0 grid size-4 place-items-center rounded-full text-[9px] font-semibold" style={{ background: activeColor, color: badgeText }}>
                 {t.badge}
               </span>
             )}

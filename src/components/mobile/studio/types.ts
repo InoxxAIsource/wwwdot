@@ -18,6 +18,8 @@ export type AppProps = {
   /* The simulated condition: true takes the success path. */
   ok: boolean
   run: () => void
+  /* Run with an explicit outcome (used for recovery paths, e.g. a new slot). */
+  runAs: (ok: boolean) => void
   retry: () => void
 }
 export type ConsoleProps = {
