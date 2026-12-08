@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Wordmark } from './Wordmark'
 
 /* Every entry renders as a plain <a>, which is what lets an in-page anchor and
@@ -33,6 +33,7 @@ export function Nav({
   const to = (href: string) => (href.startsWith('#') ? `${base}${href}` : href)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
   const [onLight, setOnLight] = useState(false)
 
   useEffect(() => {
@@ -80,10 +81,16 @@ export function Nav({
     }
   }, [])
 
-  /* Escape closes the drawer; scroll locks while it is open. */
+  /* Escape closes the drawer and hands focus back to the trigger, since the
+     drawer turns inert and could otherwise drop focus to the page body.
+     Scroll locks while it is open. */
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      trigger.current?.focus()
+    }
     window.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -165,6 +172,7 @@ export function Nav({
 
           {/* Mobile menu trigger */}
           <button
+            ref={trigger}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -195,12 +203,14 @@ export function Nav({
         </div>
       </div>
 
-      {/* Mobile drawer — absolute so it adds no height to the bar */}
+      {/* Mobile drawer — absolute so it adds no height to the bar. While closed it
+          is inert: hidden from assistive tech and its links take no keyboard
+          focus, even though it stays in the DOM for the transition. */}
       <div
         className={`absolute inset-x-0 top-full pt-2 md:hidden ${
           open ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
-        aria-hidden={!open}
+        inert={!open}
       >
         <div
           onClick={() => setOpen(false)}
