@@ -15,6 +15,7 @@
 */
 
 import { FAQ_ITEMS, HERO, PAGE } from './agentDev/content'
+import { FAQ_ITEMS as AI_FAQ, HERO as AI_HERO, PAGE as AI_PAGE } from './aiDev/content'
 import { FAQ_ITEMS as MOBILE_FAQ, HERO as MOBILE_HERO, PAGE as MOBILE_PAGE } from './mobileDev/content'
 
 export type ServicePage = {
@@ -45,49 +46,34 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'ai-development',
     h1: 'AI Development Services',
-    title: 'AI Development Services',
-    description:
-      'AI development company building production AI products, agents and automation. Shipped platforms in AI orchestration, quant research and market intelligence.',
+    title: AI_PAGE.title,
+    description: AI_PAGE.description,
     intent: 'Find a company that builds production AI products, not prototypes.',
-    lede: 'Most AI projects stall between a working demo and something a business can depend on. wwwdot.dev builds the second kind: AI products with real evaluation, observable failure modes, and an operational cost you can forecast before launch.',
+    lede: AI_HERO.lede,
     capabilities: [
-      'AI agents and copilots',
-      'Multi-model routing and orchestration',
-      'Retrieval pipelines over private data',
-      'AI research and analysis engines',
-      'Workflow and process automation',
-      'Prediction and scoring models',
-      'AI-powered dashboards and consoles',
+      'Machine learning and predictive analytics',
+      'Forecasting, classification and anomaly detection',
+      'Computer vision and document intelligence',
+      'Natural language processing, semantic search and retrieval',
+      'Generative and multimodal AI',
+      'Model evaluation, deployment and monitoring',
     ],
     approach: [
       {
         title: 'Evaluation before scale',
-        body: 'A model that works on ten hand-picked inputs tells you nothing about the eleven-thousandth. We build an evaluation set from your real data first, so quality is a number that moves rather than an impression, and regressions surface before users find them.',
+        body: 'Every model is compared with a simple baseline and measured on held-out examples from your own data, so quality is a number that moves rather than an impression.',
       },
       {
-        title: 'Model-agnostic by default',
-        body: 'Providers change pricing, deprecate models and shift capability quarterly. Systems are built behind a routing layer so a model can be swapped without touching product code. ORCHESTRA routes GPT, Claude and Gemini through exactly this pattern.',
+        title: 'The right-sized model',
+        body: 'Most projects start by integrating an existing model. We fine-tune or build a custom system only when the data and the economics justify it.',
       },
       {
-        title: 'Cost modelled, not discovered',
-        body: 'Token spend is designed in: caching, context trimming, cheaper models for cheaper decisions. You get a per-request cost estimate during architecture, not a surprise on the first invoice.',
+        title: 'Monitored after launch',
+        body: 'Drift, latency and cost are tracked, with rollback rules and a retraining plan agreed before release.',
       },
     ],
-    evidence: ['orchestra', 'orchestra-console', 'axiom', 'geoiq', 'quantos'],
-    faqs: [
-      {
-        q: 'What is the difference between an AI prototype and a production AI product?',
-        a: 'A prototype answers whether something is possible. A production AI product handles the inputs nobody planned for: it has an evaluation set, defined failure behaviour, cost controls, observability and a path to change models without a rewrite. wwwdot.dev builds the second, and treats the first as a step rather than a deliverable.',
-      },
-      {
-        q: 'Which AI models does wwwdot.dev work with?',
-        a: 'GPT, Claude, Gemini and open models, routed behind a provider-agnostic layer so a model can be replaced without changing product code. Model choice is made per task on cost and quality rather than fixed up front.',
-      },
-      {
-        q: 'How long does an AI product take to build?',
-        a: 'An AI MVP typically runs 4 to 8 weeks and a full AI platform 2 to 4 months. A concrete timeline is committed after the discovery call, with working software demonstrated weekly.',
-      },
-    ],
+    evidence: ['orchestra', 'orchestra-console', 'geoiq', 'quantos', 'yap'],
+    faqs: AI_FAQ.slice(0, 3),
     related: ['ai-agent-development', 'ai-saas-development', 'mvp-development'],
   },
 

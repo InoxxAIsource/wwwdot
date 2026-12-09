@@ -13,14 +13,13 @@ AI engineering studio. We partner with startups and enterprises to design, engin
 ## Services
 
 ### AI Development
-Agents that do real work.
-- AI agents and copilots
-- AI trading / portfolio agents
-- AI research assistants
-- AI CRM and support agents
-- Workflow automation tools
-- Price prediction models
-- AI-powered dashboards
+Models that earn their place in production.
+- Machine learning and predictive models
+- Forecasting and anomaly detection
+- Computer vision and document AI
+- Generative and multimodal AI
+- Semantic search and recommendations
+- Model evaluation and monitoring
 
 ### Full-Stack Development
 Complete products, not pages.

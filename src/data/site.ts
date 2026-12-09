@@ -91,16 +91,15 @@ export const services = [
   {
     slug: 'ai-development',
     title: 'AI Development',
-    blurb: 'Agents that do real work.',
+    blurb: 'Models that earn their place in production.',
     icon: 'Sparkles',
     items: [
-      'AI agents and copilots',
-      'AI trading / portfolio agents',
-      'AI research assistants',
-      'AI CRM and support agents',
-      'Workflow automation tools',
-      'Price prediction models',
-      'AI-powered dashboards',
+      'Machine learning and predictive models',
+      'Forecasting and anomaly detection',
+      'Computer vision and document AI',
+      'Generative and multimodal AI',
+      'Semantic search and recommendations',
+      'Model evaluation and monitoring',
     ],
   },
   {

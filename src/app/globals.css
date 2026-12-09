@@ -464,3 +464,17 @@ html[data-consent-open] .wa-float {
 @keyframes st-progress { from { width: 2%; } to { width: 35%; } }
 @keyframes st-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
 @keyframes st-rail { to { background-position: 24px 0; } }
+
+/* AI Development page: the "research bench" backdrop. A fine measurement grid
+   and an amber glow; static, so no motion rules apply. */
+.ai-spot {
+  background: radial-gradient(closest-side, hsl(28 100% 50% / 0.13), transparent 70%);
+}
+.ai-grid {
+  background-image:
+    linear-gradient(hsl(24 9% 11%) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(24 9% 11%) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(#000 60%, transparent);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+}

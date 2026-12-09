@@ -20,7 +20,7 @@ const inputCls =
   tracking, prefill). The form key must exist in the contact API.
 */
 export type LeadFormConfig = {
-  form: Extract<LeadFormKey, 'ai-automation' | 'ai-agent-development' | 'mobile-app-development'>
+  form: Extract<LeadFormKey, 'ai-automation' | 'ai-agent-development' | 'mobile-app-development' | 'ai-development'>
   eyebrow: string
   heading: ReactNode
   intro: string
