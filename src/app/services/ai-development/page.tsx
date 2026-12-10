@@ -6,7 +6,7 @@ import { org } from '@/data/site'
 import { FAQ_ITEMS, PAGE } from '@/data/aiDev/content'
 import { aiDevGraph } from '@/lib/aiDevSchema'
 import { AiHero } from '@/components/aiDev/Hero'
-import { Approach, Lifecycle, MidCta, Neighbours, Outcomes, Reliability, RelatedServices, WhatWeBuild } from '@/components/aiDev/Sections'
+import { Approach, LabSection, Lifecycle, MidCta, Neighbours, Outcomes, Reliability, RelatedServices, WhatWeBuild } from '@/components/aiDev/Sections'
 import { BriefBuilder } from '@/components/aiDev/BriefBuilder'
 import { LeadForm, type LeadFormConfig } from '@/components/automation/LeadForm'
 import { FloatingWhatsApp } from '@/components/automation/FloatingWhatsApp'
@@ -39,6 +39,7 @@ export const metadata: Metadata = {
 }
 
 const navLinks = [
+  { label: 'AI Lab', href: '#lab' },
   { label: 'What we build', href: '#build' },
   { label: 'Approach', href: '#approach' },
   { label: 'Process', href: '#process' },
@@ -70,6 +71,7 @@ export default function AiDevelopmentPage() {
       <main>
         <AiHero />
         <Outcomes />
+        <LabSection />
         <WhatWeBuild />
         <Approach />
         <Lifecycle />

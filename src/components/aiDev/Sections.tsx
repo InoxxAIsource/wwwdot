@@ -7,14 +7,18 @@ import {
   BASIS_LABEL,
   BASIS_LEGEND,
   BUILD,
+  LAB,
   LIFECYCLE,
   MID_CTA,
+  PRICING,
+  PRICING_WELCOME,
   NEIGHBOURS,
   OUTCOMES,
   RELIABILITY,
   type Basis,
 } from '@/data/aiDev/content'
 import { ArrowIcon, Eyebrow, SectionHead, primaryBtn, sectionY, wrap } from '@/components/automation/ui'
+import { LabLoader } from '@/components/aiDev/LabLoader'
 
 /* 2. Outcomes: one quiet band, six columns divided by hairlines. */
 export function Outcomes() {
@@ -39,6 +43,27 @@ export function Outcomes() {
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  )
+}
+
+/* AI Engineering Lab: server-rendered heading and note, client island below. */
+export function LabSection() {
+  return (
+    <section id="lab" aria-labelledby="lab-title" className="scroll-mt-20 border-b border-line bg-bg">
+      <div className={`${wrap} ${sectionY}`}>
+        <Reveal>
+          <Eyebrow>{LAB.eyebrow}</Eyebrow>
+          <h2 id="lab-title" className="mt-5 max-w-[22ch] text-4xl font-semibold leading-[1.02] tracking-tighter md:text-5xl">
+            {LAB.title}
+          </h2>
+          <p className="mt-5 max-w-[60ch] leading-relaxed text-muted md:text-lg">{LAB.intro}</p>
+        </Reveal>
+        <div className="mt-10">
+          <LabLoader />
+        </div>
+        <p className="mt-5 max-w-[80ch] text-sm leading-relaxed text-muted">{LAB.disclaimer}</p>
       </div>
     </section>
   )
@@ -243,7 +268,11 @@ export function MidCta() {
   return (
     <section aria-label="Discuss your AI project" className="border-y border-line">
       <div className={`${wrap} flex flex-col gap-5 py-10 md:flex-row md:items-center md:justify-between`}>
-        <p className="max-w-[56ch] text-lg font-semibold leading-snug tracking-tight md:text-xl">{MID_CTA}</p>
+        <div className="max-w-[60ch]">
+          <p className="text-lg font-semibold leading-snug tracking-tight md:text-xl">{MID_CTA}</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted md:text-[15px]">{PRICING}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted md:text-[15px]">{PRICING_WELCOME}</p>
+        </div>
         <div className="flex flex-wrap items-center gap-3">
           <a href="#enquire" data-cursor="hover" className={primaryBtn}>
             Discuss Your AI Project

@@ -8,7 +8,7 @@
     behind them. "Can build" means a capability we offer with no public case.
   - No client outcome, accuracy figure, model performance or customer is
     stated. Illustrative figures are synthetic and labelled Simulated.
-  - No pricing line: none has been supplied. The page states no price.
+  - One pricing line (PRICING), supplied by the owner and used verbatim. It is not structured data.
   - No compliance, certification or partnership claims. Regulatory notes are
     dated and are not legal advice.
   - This page does not describe agent graphs, tool calling or workflow
@@ -201,6 +201,18 @@ export const NEIGHBOURS = {
 }
 
 export const MID_CTA = 'Have data and a decision you want to improve? Describe it in a few sentences.'
+
+/* Supplied verbatim by the owner. Used in the commercial band only. */
+export const PRICING = 'Custom AI development projects typically start from $5,000, depending on data requirements, model complexity, integrations and deployment scope.'
+export const PRICING_WELCOME = 'Smaller projects and uncertain budgets are welcome. Tell us what you have and we will say what is realistic.'
+
+export const LAB = {
+  eyebrow: 'AI Engineering Lab',
+  title: 'Move the threshold. Watch the decision change.',
+  intro:
+    'Three working experiments on synthetic data. Change the data, the model or the threshold, and the metrics, the review queue and the final decision follow from the same numbers.',
+  disclaimer: 'Synthetic data and simulated results. These illustrative models were not trained, validated or deployed for any customer.',
+}
 
 export const FAQ_ITEMS = [
   {
