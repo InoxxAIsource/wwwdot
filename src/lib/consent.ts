@@ -8,6 +8,7 @@ export type ConsentChoice = 'granted' | 'denied'
 
 export const CONSENT_STORAGE_KEY = 'wwwdot-consent'
 export const CONSENT_OPEN_EVENT = 'wwwdot:consent-open'
+export const CONSENT_CHANGE_EVENT = 'wwwdot:consent-change'
 
 /* A saved choice is asked for again after this long. */
 export const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000
@@ -80,6 +81,7 @@ export function applyChoice(choice: ConsentChoice) {
   }
   gtag('consent', 'update', consentSignals(choice))
   if (choice === 'denied') removeGoogleCookies()
+  window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT))
 }
 
 /*

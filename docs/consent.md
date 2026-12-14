@@ -68,3 +68,12 @@ not load the tag until Accept).
 
 Each lead event fires once per lead ID. Marking key events in GA4 and importing
 them into Google Ads are account changes and have not been made.
+
+## Apollo website tracker
+
+Apollo's tracker (`assets.apollo.io`, app ID in `src/lib/apollo.ts`) is separate from Google Consent Mode and is stricter:
+
+- It loads **only after Accept**, and only on `www.wwwdot.dev` and `wwwdot.dev`. Not before a choice, not after Reject, and never on Preview or local builds.
+- This applies everywhere, including regions where Google signals default to granted.
+- Pressing Reject later stops it loading on the next page view; a copy already running in the current page is not unloaded.
+- Apollo sets its own cookies and may identify visiting companies. Name it in the privacy notice before it goes live.

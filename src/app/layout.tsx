@@ -5,6 +5,7 @@ import './globals.css'
 import { SITE_URL, org } from '@/data/site'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import { ConsentBanner } from '@/components/ConsentBanner'
+import { ApolloTracker } from '@/components/ApolloTracker'
 import { analyticsBootstrap } from '@/lib/consent'
 
 /*
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll />
         {children}
         <ConsentBanner />
+        <ApolloTracker />
       </body>
     </html>
   )
