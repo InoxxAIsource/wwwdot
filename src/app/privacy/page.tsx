@@ -160,11 +160,66 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p>
-            Your choice is saved in your browser’s local storage for 12 months. We do not send your
+            Accept also allows the Apollo tracker described below. Your choice is saved in your
+            browser’s local storage for 12 months. We do not send your
             name, email address, phone number or message to analytics.
           </p>
           <p className="[&_button]:text-accent [&_button]:underline [&_button]:underline-offset-2">
             Change or withdraw your choice: <CookieSettingsButton />
+          </p>
+        </Section>
+
+        <Section title="Visitor identification (Apollo)">
+          <p>
+            <Pending>legal review of this whole section</Pending>
+          </p>
+          <p>
+            If you press <strong>Accept</strong>, the site loads a website tracker from{' '}
+            <strong>Apollo</strong> (Apollo.io), a business-contact and sales service. Its purpose is
+            to tell us which companies visit and which pages they view. It does not load before you
+            choose, after you reject, or if your browser sends Global Privacy Control.
+          </p>
+          <ul>
+            <li>
+              <strong>What it sends to Apollo:</strong> a random visitor identifier, the address of
+              each page viewed including any parameters in it, the referring site, campaign
+              parameters, and your network address and browser details, which any request carries.
+            </li>
+            <li>
+              <strong>Identification:</strong> Apollo says it uses network addresses and device
+              identifiers to infer information such as your company, industry and location.
+            </li>
+            <li>
+              <strong>LiveIntent:</strong> Apollo&rsquo;s script also loads code from LiveIntent
+              (<code>liadm.com</code>), which can return scrambled (hashed) forms of an email address
+              already associated with your browser. These are sent to Apollo with page views and may
+              let a visit be linked to a person. LiveIntent may set its own cookies.
+            </li>
+            <li>
+              <strong>Stored in your browser:</strong> local storage entries named{' '}
+              <code>apolloAnonId</code> and <code>liveIntentData</code>, and entries ending{' '}
+              <code>_eventQueue</code> and <code>_canTrack</code>. The visitor identifier has no
+              expiry date.
+            </li>
+          </ul>
+          <p>
+            In our review of its code, the tracker does not read what you type into our forms.
+          </p>
+          <p>
+            <strong>Withdrawing consent:</strong> choose Reject under cookie settings. Apollo&rsquo;s
+            script has no off switch, so we delete the entries it stored for this site and reload the
+            page without it. This cannot recall data already sent, and cannot remove cookies held on
+            LiveIntent&rsquo;s own domain. To ask the companies themselves, use{' '}
+            <a href="https://www.apollo.io/company/privacy-center" rel="noopener noreferrer" target="_blank">Apollo&rsquo;s Privacy Center</a>{' '}
+            and{' '}
+            <a href="https://privacy.liveintent.com/" rel="noopener noreferrer" target="_blank">LiveIntent&rsquo;s privacy request page</a>.
+          </p>
+          <p>
+            Apollo&rsquo;s role (processor or independent controller):{' '}
+            <Pending>confirm with Apollo and legal review</Pending>
+          </p>
+          <p>
+            Apollo and LiveIntent retention periods: <Pending>not published for the tracker</Pending>
           </p>
         </Section>
 
@@ -178,6 +233,10 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Google</strong>: analytics and our email service.
+            </li>
+            <li>
+              <strong>Apollo</strong>, with <strong>LiveIntent</strong> through Apollo&rsquo;s script:
+              visitor identification, only if you accept.
             </li>
             <li>
               <strong>Fontshare</strong>: a typeface loaded from its servers, which receive your

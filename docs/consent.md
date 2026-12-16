@@ -71,9 +71,26 @@ them into Google Ads are account changes and have not been made.
 
 ## Apollo website tracker
 
-Apollo's tracker (`assets.apollo.io`, app ID in `src/lib/apollo.ts`) is separate from Google Consent Mode and is stricter:
+Apollo's tracker (`assets.apollo.io`, app ID in `src/lib/apollo.ts`) is separate from Google Consent Mode and is stricter.
 
-- It loads **only after Accept**, and only on `www.wwwdot.dev` and `wwwdot.dev`. Not before a choice, not after Reject, and never on Preview or local builds.
-- This applies everywhere, including regions where Google signals default to granted.
-- Pressing Reject later stops it loading on the next page view; a copy already running in the current page is not unloaded.
-- Apollo sets its own cookies and may identify visiting companies. Name it in the privacy notice before it goes live.
+### When it loads
+
+Only when all of these hold: the host is `www.wwwdot.dev` or `wwwdot.dev`; the saved choice is Accept; that choice was made against banner wording that names Apollo (version 2); and the browser does not send Global Privacy Control. This applies in every region. An Accept saved before version 2 keeps Google as it was and shows the banner again.
+
+### What the script does (read from the script, 2026-12; not all documented by Apollo)
+
+- Sends page views (full URL with query and fragment, external referrer, campaign parameters, a random ID) to `aplo-evnt.com`.
+- Writes localStorage: `apolloAnonId` (no expiry), `<appId>_eventQueue`, `<appId>_canTrack`, `liveIntentData`. No cookies of its own.
+- Loads LiveIntent (`d-code.liadm.com`) and attaches hashed email identifiers when LiveIntent returns them. LiveIntent may set cookies.
+- Listens for body clicks and sends a page view when the address changed. No unload handler, history patch or timer.
+- Has **no** stop, opt-out or consent method. Apollo's Knowledge Base could not be read (HTTP 403), so this rests on the script, the privacy policy and the API docs.
+
+### Withdrawal
+
+On Reject (in this tab or another, or on returning to a cached page) the site removes the four entries above and LiveIntent-prefixed storage and cookies it can reach, then reloads the page without the script. The reload happens only if the tracker had started. The banner warns that typed form text is lost.
+
+Limits: data already sent stays with Apollo and LiveIntent; cookies on LiveIntent's domain cannot be removed from this site; the LiveIntent name list is a best effort; a request already in flight may complete.
+
+### Before it goes live
+
+Legal review of the privacy text, Apollo's role and retention, and a decision on the LiveIntent matching.

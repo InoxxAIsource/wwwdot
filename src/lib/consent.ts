@@ -37,15 +37,25 @@ export function consentSignals(value: ConsentChoice) {
   }
 }
 
-export function readChoice(): ConsentChoice | null {
+/* Version of the banner wording a choice was made against. 2 names Apollo, so
+   an earlier Accept does not cover it and the banner is shown again. */
+export const APOLLO_CONSENT_VERSION = 2
+
+export type ConsentRecord = { choice: ConsentChoice; version: number }
+
+export function readRecord(): ConsentRecord | null {
   try {
     const saved = JSON.parse(window.localStorage.getItem(CONSENT_STORAGE_KEY) || 'null')
     if (!saved || (saved.choice !== 'granted' && saved.choice !== 'denied')) return null
     if (!(Date.now() - saved.savedAt < CONSENT_MAX_AGE_MS)) return null
-    return saved.choice
+    return { choice: saved.choice, version: typeof saved.version === 'number' ? saved.version : 1 }
   } catch {
     return null
   }
+}
+
+export function readChoice(): ConsentChoice | null {
+  return readRecord()?.choice ?? null
 }
 
 export function removeGoogleCookies() {
@@ -74,7 +84,7 @@ export function applyChoice(choice: ConsentChoice) {
   try {
     window.localStorage.setItem(
       CONSENT_STORAGE_KEY,
-      JSON.stringify({ choice, savedAt: Date.now() }),
+      JSON.stringify({ choice, savedAt: Date.now(), version: APOLLO_CONSENT_VERSION }),
     )
   } catch {
     /* Storage blocked: the choice still applies to this page view. */

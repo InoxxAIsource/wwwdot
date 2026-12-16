@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { CONSENT_OPEN_EVENT, applyChoice, readChoice, type ConsentChoice } from '@/lib/consent'
+import { APOLLO_CONSENT_VERSION, CONSENT_OPEN_EVENT, applyChoice, readChoice, readRecord, type ConsentChoice } from '@/lib/consent'
+import { apolloStarted } from '@/lib/apollo'
 
 /* Accept and Reject share one style, so neither is favoured. */
 const buttonCls =
@@ -26,7 +27,8 @@ export function ConsentBanner() {
   useEffect(() => {
     const saved = readChoice()
     setCurrent(saved)
-    if (!saved) setOpen(true)
+    /* Ask again where an Accept predates the wording that names Apollo. */
+    if (!saved || (saved === 'granted' && (readRecord()?.version ?? 1) < APOLLO_CONSENT_VERSION)) setOpen(true)
 
     const reopen = () => {
       setCurrent(readChoice())
@@ -101,7 +103,7 @@ export function ConsentBanner() {
         Cookies
       </p>
       <p className="text-xs leading-snug text-muted sm:mt-3 sm:text-sm sm:leading-relaxed">
-        Google Analytics cookies measure visits and enquiries, including advertising results.{' '}
+        Google Analytics measures visits and enquiries. If you accept, Apollo also identifies visiting companies and may match hashed email identifiers.{' '}
         <a href="/privacy" className="text-ink underline underline-offset-2 hover:text-accent">
           Privacy policy
         </a>
@@ -110,6 +112,9 @@ export function ConsentBanner() {
         <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
           Current choice: {current === 'granted' ? 'accepted' : 'rejected'}
         </p>
+      )}
+      {current === 'granted' && apolloStarted() && (
+        <p className="mt-2 text-xs leading-snug text-muted">Rejecting reloads this page to stop Apollo, which clears anything typed into a form.</p>
       )}
       <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
         <button type="button" className={buttonCls} onClick={() => choose('denied')}>
