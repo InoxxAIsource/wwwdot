@@ -7,6 +7,8 @@ import { FAQ_ITEMS, PAGE } from '@/data/aiDev/content'
 import { aiDevGraph } from '@/lib/aiDevSchema'
 import { AiHero } from '@/components/aiDev/Hero'
 import { Approach, LabSection, Lifecycle, MidCta, Neighbours, Outcomes, Reliability, RelatedServices, WhatWeBuild } from '@/components/aiDev/Sections'
+import { TechStack } from '@/components/aiDev/TechStack'
+import { Portfolio } from '@/components/aiDev/Portfolio'
 import { BriefBuilder } from '@/components/aiDev/BriefBuilder'
 import { LeadForm, type LeadFormConfig } from '@/components/automation/LeadForm'
 import { FloatingWhatsApp } from '@/components/automation/FloatingWhatsApp'
@@ -41,9 +43,9 @@ export const metadata: Metadata = {
 const navLinks = [
   { label: 'AI Lab', href: '#lab' },
   { label: 'What we build', href: '#build' },
-  { label: 'Approach', href: '#approach' },
   { label: 'Process', href: '#process' },
-  { label: 'Evaluation', href: '#evaluation' },
+  { label: 'Technology', href: '#technology' },
+  { label: 'Work', href: '#work' },
   { label: 'FAQ', href: '#faq' },
 ]
 
@@ -76,6 +78,8 @@ export default function AiDevelopmentPage() {
         <Approach />
         <Lifecycle />
         <Reliability />
+        <TechStack />
+        <Portfolio />
         <Neighbours />
         <MidCta />
         <div id="faq">

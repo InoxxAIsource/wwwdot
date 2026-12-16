@@ -90,7 +90,7 @@ export function DocumentLab() {
         </>
       }
       instrument={
-        <div className="grid gap-4 md:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
           <Panel title="Invoice INV-0417" kicker="synthetic" id="doc-page-title">
             <div className="overflow-hidden rounded-lg bg-[hsl(36_20%_92%)]">
               <svg viewBox="0 0 460 520" width="100%" role="img" aria-label="A synthetic one-page supplier invoice with eight highlighted fields: supplier, invoice number, issue date, due date, PO number, subtotal, tax and total." style={{ display: 'block', aspectRatio: '460 / 520' }}>

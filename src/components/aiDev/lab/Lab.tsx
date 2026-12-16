@@ -4,15 +4,21 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import { ForecastLab } from './ForecastLab'
 import { VisionLab } from './VisionLab'
 import { DocumentLab } from './DocumentLab'
+import { RecommendLab } from './RecommendLab'
+import { GenerateLab } from './GenerateLab'
+import { ReleaseLab } from './ReleaseLab'
 
 const TABS = [
   { id: 'forecast', n: '01', short: 'Forecasting', title: 'Predictive analytics and forecasting', sub: 'Demand, intervals and anomaly alerts' },
   { id: 'vision', n: '02', short: 'Vision', title: 'Computer vision and object detection', sub: 'Boxes, confidence and defect review' },
   { id: 'documents', n: '03', short: 'Documents', title: 'Intelligent document processing', sub: 'Fields, validation and approval' },
+  { id: 'recommend', n: '04', short: 'Recommend', title: 'Recommendation and personalisation', sub: 'Signals, ranking and held-out score' },
+  { id: 'generate', n: '05', short: 'Generative', title: 'Generative and multimodal AI', sub: 'Image, documents and cited copy' },
+  { id: 'release', n: '06', short: 'MLOps', title: 'Evaluation, inference and MLOps', sub: 'Gates, latency, drift and canary' },
 ] as const
 type TabId = (typeof TABS)[number]['id']
 
-/* The lab frame: an experiment switcher over three self-contained
+/* The lab frame: an experiment switcher over six self-contained
    experiments. All stay mounted so each keeps its state when you switch. */
 export default function Lab() {
   const [tab, setTab] = useState<TabId>('forecast')
@@ -27,7 +33,7 @@ export default function Lab() {
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-6">
-        <div role="tablist" aria-label="Lab experiments" className="grid w-full grid-cols-3 gap-1 md:flex md:w-auto md:gap-2">
+        <div role="tablist" aria-label="Lab experiments" className="grid w-full grid-cols-3 gap-1 lg:grid-cols-6 lg:gap-2">
           {TABS.map((t, i) => (
             <button
               key={t.id}
@@ -46,8 +52,8 @@ export default function Lab() {
             >
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">EXP-{t.n}</span>
               <span className={`block text-[13px] font-semibold leading-tight ${tab === t.id ? 'text-ink' : ''}`}>
-                <span className="md:hidden">{t.short}</span>
-                <span className="hidden md:inline">{t.title}</span>
+                <span className="xl:hidden">{t.short}</span>
+                <span className="hidden xl:inline">{t.title}</span>
               </span>
               <span className="mt-0.5 hidden text-[11px] font-normal text-muted xl:block">{t.sub}</span>
             </button>
@@ -60,6 +66,9 @@ export default function Lab() {
           {t.id === 'forecast' && <ForecastLab />}
           {t.id === 'vision' && <VisionLab />}
           {t.id === 'documents' && <DocumentLab />}
+          {t.id === 'recommend' && <RecommendLab />}
+          {t.id === 'generate' && <GenerateLab />}
+          {t.id === 'release' && <ReleaseLab />}
         </div>
       ))}
     </div>
