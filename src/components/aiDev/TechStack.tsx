@@ -15,6 +15,8 @@ type Filter = 'all' | Basis
 const ALL = ECOSYSTEM.stages.flatMap((s) => s.items)
 /* The OpenAI file pads its symbol; scale it to match the others optically. */
 const OPTICAL: Record<string, string> = { openai: 'h-7 w-7 scale-[1.9]' }
+/* Symbols their owners ask to have marked beside the logo and the name. */
+const MARK: Record<string, [logo: string, name: string]> = { python: ['™', '®'], jupyter: ['®', '®'] }
 
 const Dot = ({ basis }: { basis: Basis }) => (
   <span aria-hidden="true" className={`inline-block size-2 shrink-0 rounded-full ${basis === 'portfolio' ? 'bg-accent' : basis === 'infrastructure' ? 'bg-ink/80' : 'border border-ink/60'}`} />
@@ -24,12 +26,13 @@ function Tile({ t, dim }: { t: Tech; dim: boolean }) {
   return (
     <li data-tech={t.name} data-basis={t.basis} data-brand={t.brand} className={`relative flex min-h-[4.25rem] items-center gap-3 rounded-xl border px-3.5 py-3 transition-opacity ${t.basis === 'portfolio' ? 'border-accent/35 bg-accent/[0.06]' : t.basis === 'infrastructure' ? 'border-ink/25 bg-ink/[0.04]' : 'border-line'} ${dim ? 'opacity-30' : ''}`}>
       {t.brand && (
-        <span className="grid size-9 shrink-0 place-items-center">
+        <span className="relative grid size-9 shrink-0 place-items-center">
+          {MARK[t.brand] && <span aria-hidden="true" className="absolute -bottom-0.5 -right-1 text-[8px] leading-none text-muted">{MARK[t.brand][0]}</span>}
           <BrandMark brand={t.brand} size={28} className={OPTICAL[t.brand] ?? 'h-7 w-7'} />
         </span>
       )}
       <span className="min-w-0 pr-3">
-        <span className={`block font-semibold leading-tight tracking-tight ${t.brand ? 'text-[14.5px]' : 'text-[15.5px]'}`}>{t.name}</span>
+        <span className={`block font-semibold leading-tight tracking-tight ${t.brand ? 'text-[14.5px]' : 'text-[15.5px]'}`}>{t.name}{t.brand && MARK[t.brand] ? MARK[t.brand][1] : ''}</span>
         <span className="mt-1 block font-mono text-[10px] uppercase leading-snug tracking-[0.12em] text-muted">{t.role}</span>
         <span className="sr-only">{`, ${ECOSYSTEM.basis[t.basis].label}`}</span>
       </span>

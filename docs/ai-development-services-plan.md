@@ -455,3 +455,9 @@ No volumes are claimed (section 3).
 3. Portfolio confirmations in section 10, especially SQUANT and MERIDIAN model ownership and FactoryOS vision scope.
 4. Whether the hub card copy in `site.ts` may drop the agent items (recommended to stop cannibalisation).
 5. Experiment names and synthetic scenarios as proposed, or substitutions.
+
+---
+
+## Design freeze (2026-12-17)
+
+Approved and frozen with the Python and Jupyter logos added. OpenCV stays a text tile: its media kit refused automated access, so its terms are unverified. Do not change this page without a new request.

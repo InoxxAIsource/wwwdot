@@ -30,7 +30,7 @@ export const ECOSYSTEM = {
       id: 'data',
       name: 'Data',
       does: 'Store, shape and explore.',
-      items: [p('Python', 'Data and model code'), p('PostgreSQL', 'Primary store'), p('Supabase', 'Database and auth', 'supabase'), o('NumPy', 'Numerical arrays'), o('pandas', 'Tabular data'), o('Jupyter', 'Exploration'), o('Vector databases', 'Retrieval')],
+      items: [p('Python', 'Data and model code', 'python'), p('PostgreSQL', 'Primary store'), p('Supabase', 'Database and auth', 'supabase'), o('NumPy', 'Numerical arrays'), o('pandas', 'Tabular data'), o('Jupyter', 'Exploration', 'jupyter'), o('Vector databases', 'Retrieval')],
     },
     {
       id: 'model',

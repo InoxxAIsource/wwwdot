@@ -71,6 +71,36 @@ export const BRAND_ASSETS: Record<string, BrandAsset> = {
       'Page states: "Download the official Hugging Face brand assets to use in your projects." No further restriction stated. Used unmodified, descriptively.',
     verified: VERIFIED,
   },
+  python: {
+    key: 'python',
+    name: 'Python',
+    file: 'python-logo-only.png',
+    width: 269,
+    height: 326,
+    source: 'https://www.python.org/community/logos/ (symbol only); terms at https://www.python.org/psf/trademarks/',
+    original: 'python-logo-only.png',
+    variant: 'Two-snakes symbol, official colours. PNG used because the published SVG has no viewBox and cannot scale unmodified.',
+    conditions:
+      'PSF trademark policy: unaltered logos may be used without prior approval to indicate accurately that work uses or is compatible with Python, commercially or not; no implied sponsorship; accompany the logo with TM.',
+    attribution: 'Python and the Python logos are trademarks or registered trademarks of the Python Software Foundation.',
+    sha256: '4008a934b415c152bfa513be3e9b05de4212ae41549a27f2c6c8d41b3a24a4da',
+    verified: '2026-12-17',
+  },
+  jupyter: {
+    key: 'jupyter',
+    name: 'Jupyter',
+    file: 'jupyter-logomark.svg',
+    width: 39,
+    height: 51,
+    source: 'https://github.com/jupyter/design (logos/Logo Mark); terms at https://jupyter.org/governance/trademarks/',
+    original: 'logomark-orangebody-whitemoons.svg',
+    variant: 'Logo mark, orange body and white moons (for dark backgrounds)',
+    conditions:
+      'Project Jupyter trademark policy: unaltered logos may be used to state accurately that an activity uses, integrates or is compatible with Jupyter; no implied endorsement; accompany with the registered symbol.',
+    attribution: 'Jupyter and the Jupyter logos are trademarks or registered trademarks of LF Charities.',
+    sha256: 'eb4162779b2b6a285059ba65352320d85a2ac2dec7db17cfe5e06a080498d9d3',
+    verified: '2026-12-17',
+  },
   openrouter: {
     key: 'openrouter',
     name: 'OpenRouter',
@@ -217,6 +247,7 @@ export const TEXT_TILE_REASONS: Record<string, string> = {
     'Public brand page with downloads, but it states no terms for third-party use. A silent policy and a remove-on-request arrangement do not establish permission.',
   'Fireworks AI': 'No official brand page or asset kit found.',
   Ollama: 'No official brand page or asset kit found.',
+  OpenCV: 'The official media kit refused automated access (HTTP 403, 2026-12-17), so its terms could not be verified. Can be added after they are read and the official file is supplied.',
   /* Mobile App Development technology ecosystem (checked 2026-12-07) */
   'Node.js':
     'OpenJS Foundation Trademark Policy: do not use a logo on websites or other marketing materials to promote your products or services without written permission. Name used as text only.',
