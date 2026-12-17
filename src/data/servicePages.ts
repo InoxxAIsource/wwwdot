@@ -14,6 +14,7 @@
   Routes render at /services/<slug>, with /services as the hub.
 */
 
+import { COVERAGE as CUSTOM_COVERAGE, FAQ_ITEMS as CUSTOM_FAQS, HERO as CUSTOM_HERO, PAGE as CUSTOM_PAGE, PROCESS as CUSTOM_PROCESS } from './customSoftware/content'
 import { FAQ_ITEMS, HERO, PAGE } from './agentDev/content'
 import { FAQ_ITEMS as AI_FAQ, HERO as AI_HERO, PAGE as AI_PAGE } from './aiDev/content'
 import { FAQ_ITEMS as MOBILE_FAQ, HERO as MOBILE_HERO, PAGE as MOBILE_PAGE } from './mobileDev/content'
@@ -291,6 +292,19 @@ export const servicePages: ServicePage[] = [
       },
     ],
     related: ['ai-agent-development', 'ai-development', 'mvp-development'],
+  },
+  {
+    slug: 'custom-software-development',
+    h1: 'Custom Software Development',
+    title: CUSTOM_PAGE.title,
+    description: CUSTOM_PAGE.description,
+    intent: 'Find a company to build business software around the way your organisation works.',
+    lede: CUSTOM_HERO.sub,
+    capabilities: CUSTOM_COVERAGE.items.map((i) => i.name),
+    approach: CUSTOM_PROCESS.steps.slice(0, 3).map((s) => ({ title: s.name, body: s.we })),
+    evidence: ['factoryos', 'geoiq', 'quantos'],
+    faqs: CUSTOM_FAQS.slice(0, 3),
+    related: ['full-stack-development', 'ai-saas-development', 'mobile-app-development'],
   },
   {
     slug: 'full-stack-development',
