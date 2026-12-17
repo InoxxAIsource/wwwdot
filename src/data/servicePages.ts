@@ -13,6 +13,7 @@
 
   Routes render at /services/<slug>, with /services as the hub.
 */
+import { FAQ_ITEMS as FULL_FAQS, HERO as FULL_HERO, PAGE as FULL_PAGE, PROCESS as FULL_PROCESS, SERVICES as FULL_SERVICES } from './fullStack/content'
 
 import { COVERAGE as CUSTOM_COVERAGE, FAQ_ITEMS as CUSTOM_FAQS, HERO as CUSTOM_HERO, PAGE as CUSTOM_PAGE, PROCESS as CUSTOM_PROCESS } from './customSoftware/content'
 import { FAQ_ITEMS, HERO, PAGE } from './agentDev/content'
@@ -309,49 +310,14 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'full-stack-development',
     h1: 'Full-Stack Development',
-    title: 'Full-Stack Development Company',
-    description:
-      'Complete products, not pages. SaaS platforms, dashboards, CRM and ERP systems built end to end in Next.js, React, Node and Python.',
+    title: FULL_PAGE.title,
+    description: FULL_PAGE.description,
     intent: 'Find a company to build a complete web product end to end.',
-    lede: 'Handoffs are where products lose their shape. wwwdot.dev takes a product from data model to deployed interface without passing it between a design agency, a frontend contractor and a backend team, so the decisions stay coherent.',
-    capabilities: [
-      'Web applications and SaaS platforms',
-      'CRM and ERP systems',
-      'Admin and analytics dashboards',
-      'Custom API design and integration',
-      'Authentication, roles and permissions',
-      'Mobile-friendly progressive web apps',
-      'Production deployment and monitoring',
-    ],
-    approach: [
-      {
-        title: 'The data model comes first',
-        body: 'Most expensive rewrites trace back to a schema decided in week one to unblock a screen. The data model is designed against the actual domain before interface work begins, because it is the hardest thing to change later.',
-      },
-      {
-        title: 'One team, no handoff',
-        body: 'The engineers who design the architecture build the interface. Nothing is lost translating a design file into a system, and edge cases surface during design rather than during QA.',
-      },
-      {
-        title: 'Interfaces built for real data',
-        body: 'Screens are built against realistic volume and failure states from the start: empty, loading, partial, error, and far more rows than the mockup showed. FactoryOS renders live telemetry from every station on a factory floor.',
-      },
-    ],
-    evidence: ['factoryos', 'auren', 'vivid', 'aura'],
-    faqs: [
-      {
-        q: 'What does full-stack development include?',
-        a: 'Data modelling, backend and API design, frontend interface, authentication, deployment and monitoring. At wwwdot.dev one team owns all of it, so there is no handoff between the people who design the system and the people who ship it.',
-      },
-      {
-        q: 'Which technologies does wwwdot.dev use?',
-        a: 'Next.js, React and TypeScript on the frontend, Node.js and Python on the backend, PostgreSQL for data, deployed on modern edge and serverless infrastructure. Stack choices are made per project rather than applied by default.',
-      },
-      {
-        q: 'Can you work with our existing codebase?',
-        a: 'Yes. Engagements include extending existing platforms as well as greenfield builds. The first step is a review of the current architecture so scope is based on what is really there.',
-      },
-    ],
+    lede: FULL_HERO.sub,
+    capabilities: FULL_SERVICES.layers.flatMap((l) => l.items.map((i) => i.k)),
+    approach: FULL_PROCESS.commits.slice(0, 3).map((c) => ({ title: c.name, body: c.v })),
+    evidence: ['factoryos', 'geoiq', 'yap', 'vivid'],
+    faqs: FULL_FAQS.slice(0, 3),
     related: ['ai-saas-development', 'mvp-development', 'ai-development'],
   },
 
