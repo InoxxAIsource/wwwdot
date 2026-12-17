@@ -62,6 +62,11 @@ const LANDING_FORMS: Record<string, { type: string; subject: string; messageErro
     subject: 'AI agent development enquiry',
     messageError: 'Please tell us what you want the agent to do.',
   },
+  'ai-saas-development': {
+    type: 'AI SaaS development',
+    subject: 'AI SaaS development enquiry',
+    messageError: 'Please tell us about the SaaS product you want to build.',
+  },
   'ai-development': {
     type: 'AI development',
     subject: 'AI development enquiry',
