@@ -18,7 +18,7 @@ As of 2026-12-18, branch `feat/paid-traffic-foundations`. Production (`main`, c7
 | `/services/ai-saas-development` | AI SaaS Development | b4f7165 |
 | `/services/custom-software-development` | Custom Software Development (new route) | 8f30101 |
 | `/services/full-stack-development` | Full-Stack Development | 56e0a71 |
-| `/services/mvp-development` | MVP Development for Startups (dedicated page replaces the template) | the commit that adds `src/components/mvp` |
+| `/services/mvp-development` | MVP Development for Startups (dedicated page replaces the template) | d029fa6 |
 
 Freeze each only after the owner's visual approval.
 
