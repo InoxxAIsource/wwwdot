@@ -19,6 +19,10 @@ Items to settle before the dedicated service pages go to production. Nothing her
 - [ ] The blockchain, DeFi and tokenization pages describe engagement, custody ("we do not hold keys or funds") and legal limits ("no legal or investment advice, no regulator approval") in wording drafted for the pages. Have counsel review them, especially the tokenization page, before launch.
 - [ ] The older directory text for these three routes ("2 to 4 months", audited-before-mainnet wording) was replaced by the new page copy in `src/data/servicePages.ts`; confirm nothing else on the site repeats the old timelines.
 
+- [ ] The P2P, payments, marketplace and DAO pages say we do not hold funds or keys, give no legal or compliance advice and promise no approval rates, fraud prevention or participation. Have counsel and your finance adviser review that wording. The studios use made-up figures (for example a 1.5% demo fee, a 10% commission, risk scores); confirm none could be read as a recommendation.
+- [ ] Provider names on the payments page (Stripe, Razorpay, PayPal, bank APIs) are text only. Confirm you are comfortable naming them.
+- [ ] The four related-work sections for these pages say we have no public case study of that kind and show only existing projects in the site's own wording. P2PxBT is not used.
+
 ## Legal and consent
 
 - [ ] Privacy policy legal details are still pending. Do not publish it as legally approved until finalised.

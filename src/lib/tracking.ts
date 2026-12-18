@@ -7,7 +7,7 @@ import { gtag } from './gtag'
 
 import type { BudgetBand } from './budget'
 
-export type LeadForm = 'home' | 'ai-automation' | 'ai-agent-development' | 'mobile-app-development' | 'ai-development' | 'ai-saas-development' | 'custom-software-development' | 'full-stack-development' | 'mvp-development' | 'blockchain-development' | 'defi-protocol-development' | 'tokenization-rwa'
+export type LeadForm = 'home' | 'ai-automation' | 'ai-agent-development' | 'mobile-app-development' | 'ai-development' | 'ai-saas-development' | 'custom-software-development' | 'full-stack-development' | 'mvp-development' | 'blockchain-development' | 'defi-protocol-development' | 'tokenization-rwa' | 'p2p-platforms' | 'payments-finance-automation' | 'marketplace-development' | 'dao-governance'
 export type { BudgetBand }
 export type WhatsAppPlacement = 'hero' | 'cta' | 'form' | 'floating'
 

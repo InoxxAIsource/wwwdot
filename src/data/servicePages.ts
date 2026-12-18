@@ -13,6 +13,10 @@
 
   Routes render at /services/<slug>, with /services as the hub.
 */
+import { CONTENT as DAO_C, HERO as DAO_H } from './dao/content'
+import { CONTENT as MKT_C, HERO as MKT_H } from './market/content'
+import { CONTENT as PAY_C, HERO as PAY_H } from './pay/content'
+import { CONTENT as P2P_C, HERO as P2P_H } from './p2p/content'
 import { CONTENT as RWA_C, HERO as RWA_H } from './rwa/content'
 import { CONTENT as DEFI_C, HERO as DEFI_H } from './defi/content'
 import { CONTENT as CHAIN_C, HERO as CHAIN_H } from './chain/content'
@@ -286,196 +290,56 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'p2p-platforms',
     h1: 'P2P Platform Development',
-    title: 'P2P Exchange Development Company',
-    description:
-      'Peer-to-peer exchange platforms where escrow, verification tiers and dispute resolution are the product, not an afterthought.',
+    title: P2P_C.page.title,
+    description: P2P_C.page.description,
     intent: 'Hire a company to build a peer-to-peer crypto exchange platform.',
-    lede: 'In a P2P exchange the product is not matching, it is trust. wwwdot.dev builds the escrow, the verification tiers and the dispute path first, because those are what make strangers willing to trade with each other.',
-    capabilities: [
-      'Crypto P2P exchange platforms',
-      'Escrow-based trade settlement',
-      'Stablecoin P2P desks',
-      'KYC and verification tiers',
-      'Automated dispute resolution',
-      'Reputation and rating systems',
-      'Multi-currency payment methods',
-    ],
-    approach: [
-      {
-        title: 'Escrow holds the middle',
-        body: 'Funds are locked before either side commits and released only when both conditions are met. The platform never takes a position, so it can arbitrate honestly when something goes wrong.',
-      },
-      {
-        title: 'Disputes are designed, not improvised',
-        body: 'The dispute path is built as a first-class flow with evidence submission, time limits and defined outcomes. A dispute process invented after launch is what turns a trust product into a support burden.',
-      },
-      {
-        title: 'Verification in tiers',
-        body: 'Limits scale with verification level so new users can transact at low value immediately while high-value trades require stronger identity checks. P2PxBT uses exactly this pattern.',
-      },
-    ],
-    evidence: ['p2pxbt'],
-    faqs: [
-      {
-        q: 'How does escrow work in a P2P exchange?',
-        a: 'The seller’s funds are locked in escrow before the buyer sends payment, and released only once payment is confirmed. Neither party can withdraw unilaterally, which is what makes trading with a stranger viable.',
-      },
-      {
-        q: 'How are disputes resolved?',
-        a: 'Through a defined flow with evidence submission, time limits and set outcomes, built as a core feature rather than handled ad hoc through support. Automated rules cover common cases; the rest escalate to human review.',
-      },
-      {
-        q: 'Can a P2P platform support multiple payment methods?',
-        a: 'Yes. Bank transfer, mobile money, card rails and stablecoin settlement can all be supported, with per-method limits and verification requirements set independently.',
-      },
-    ],
+    lede: P2P_H.sub,
+    capabilities: P2P_C.coverage.groups.flatMap((g) => g.items.map((i) => i.k)),
+    approach: P2P_C.method.steps.slice(0, 3).map((c) => ({ title: c.k, body: c.we })),
+    evidence: ['hype-terminal', 'predikt'],
+    faqs: P2P_C.faq.slice(0, 3),
     related: ['blockchain-development', 'payments-finance-automation', 'defi-protocol-development'],
   },
 
   {
     slug: 'payments-finance-automation',
     h1: 'Payments & Finance Automation',
-    title: 'Payments Integration & Finance Automation',
-    description:
-      'Stripe, Razorpay and PayPal integration, fiat-to-crypto flows, subscription billing and usage-based credit systems.',
+    title: PAY_C.page.title,
+    description: PAY_C.page.description,
     intent: 'Find a company to build payments and billing infrastructure.',
-    lede: 'Billing is where products quietly lose money: failed renewals nobody chases, usage nobody meters, refunds nobody reconciles. wwwdot.dev builds payment flows that account for the unhappy paths, because that is where the revenue leaks.',
-    capabilities: [
-      'Stripe, Razorpay and PayPal integration',
-      'Subscription and recurring billing',
-      'Usage-based and metered pricing',
-      'Pay-per-use credit wallets',
-      'Fiat-to-crypto payment flows',
-      'Micro-payment handling',
-      'Invoicing and reconciliation',
-    ],
-    approach: [
-      {
-        title: 'Idempotency is not optional',
-        body: 'Payment endpoints are built idempotent from the start. Network retries, duplicate webhooks and double-clicks are normal traffic, and a billing system that double-charges once loses more trust than it earns in a year.',
-      },
-      {
-        title: 'Webhooks as the source of truth',
-        body: 'Payment state is driven by verified provider webhooks rather than client callbacks, which can be lost, replayed or forged. Reconciliation runs against the provider so the ledger cannot silently drift.',
-      },
-      {
-        title: 'Failure paths built first',
-        body: 'Declined cards, expired methods, partial refunds, chargebacks and mid-cycle plan changes are designed at the outset. They are the majority of real billing traffic and the usual source of unbilled revenue.',
-      },
-    ],
-    evidence: [],
-    faqs: [
-      {
-        q: 'Which payment providers do you integrate?',
-        a: 'Stripe, Razorpay and PayPal for card and local rails, plus on-chain settlement where crypto payment is required. Provider choice follows your market and currency needs rather than a default.',
-      },
-      {
-        q: 'Can you build usage-based billing?',
-        a: 'Yes. Metered usage, credit wallets and pay-per-use pricing are all supported, including per-customer cost tracking so pricing can be set against real unit economics rather than estimates.',
-      },
-      {
-        q: 'How do you prevent double charging?',
-        a: 'Payment endpoints are idempotent and state is driven by verified provider webhooks rather than client callbacks. Reconciliation runs against the provider so the internal ledger cannot drift unnoticed.',
-      },
-    ],
+    lede: PAY_H.sub,
+    capabilities: PAY_C.coverage.groups.flatMap((g) => g.items.map((i) => i.k)),
+    approach: PAY_C.method.steps.slice(0, 3).map((c) => ({ title: c.k, body: c.we })),
+    evidence: ['orchestra-console', 'factoryos'],
+    faqs: PAY_C.faq.slice(0, 3),
     related: ['ai-saas-development', 'marketplace-development', 'p2p-platforms'],
   },
 
   {
     slug: 'marketplace-development',
     h1: 'Marketplace Development',
-    title: 'Marketplace Development Company',
-    description:
-      'Two-sided marketplaces that actually transact: matching, escrow, payouts, ratings and the supply-side tooling sellers need.',
+    title: MKT_C.page.title,
+    description: MKT_C.page.description,
     intent: 'Hire a company to build a two-sided marketplace platform.',
-    lede: 'Marketplaces fail on the supply side long before demand is the problem. wwwdot.dev builds the seller tooling, payout rails and trust mechanics that make a marketplace worth listing on, not just browsing.',
-    capabilities: [
-      'Two-sided marketplace platforms',
-      'NFT and tokenized asset marketplaces',
-      'Service and task marketplaces',
-      'Escrow and split payouts',
-      'Ratings and reputation systems',
-      'Search, filtering and matching',
-      'Seller dashboards and analytics',
-    ],
-    approach: [
-      {
-        title: 'Build for the seller first',
-        body: 'A marketplace with no supply has nothing to sell. Listing, inventory, pricing and payout tooling are treated as primary product surface rather than an admin afterthought.',
-      },
-      {
-        title: 'Money movement is the hard part',
-        body: 'Split payouts, holds, refunds and platform fees are designed up front with the payment provider, because retrofitting marketplace payouts onto simple checkout is close to a rewrite.',
-      },
-      {
-        title: 'Trust before scale',
-        body: 'Ratings, verification and dispute handling are built in early. They cost far more to add once a marketplace already has users whose history predates the system.',
-      },
-    ],
-    evidence: [],
-    faqs: [
-      {
-        q: 'What makes a two-sided marketplace different from an ecommerce site?',
-        a: 'An ecommerce site sells its own inventory. A marketplace connects independent sellers with buyers, which adds seller onboarding, split payouts, platform fees, ratings and dispute resolution. Those systems, not the storefront, are the real build.',
-      },
-      {
-        q: 'How are payouts to sellers handled?',
-        a: 'Through provider-level split payments with holds, platform fees and refund handling designed in from the start. Retrofitting marketplace payouts onto standard checkout is close to a rewrite, so it is settled during architecture.',
-      },
-      {
-        q: 'Can you build an NFT or tokenized asset marketplace?',
-        a: 'Yes. On-chain marketplaces with custom contracts, royalties and wallet integration are supported, as are conventional service and product marketplaces settled in fiat.',
-      },
-    ],
+    lede: MKT_H.sub,
+    capabilities: MKT_C.coverage.groups.flatMap((g) => g.items.map((i) => i.k)),
+    approach: MKT_C.method.steps.slice(0, 3).map((c) => ({ title: c.k, body: c.we })),
+    evidence: ['vivid', 'predikt'],
+    faqs: MKT_C.faq.slice(0, 3),
     related: ['payments-finance-automation', 'full-stack-development', 'tokenization-rwa'],
   },
 
   {
     slug: 'dao-governance',
     h1: 'DAO & Governance Development',
-    title: 'DAO Development & Governance Systems',
-    description:
-      'Governance tokens, on-chain proposals, voting dashboards and treasury systems built so decisions are legible and verifiable.',
+    title: DAO_C.page.title,
+    description: DAO_C.page.description,
     intent: 'Find a company to build DAO governance and treasury systems.',
-    lede: 'Most DAO tooling makes voting possible but not legible. wwwdot.dev builds governance systems where a member can see what is being decided, who decided it, and what happened to the treasury as a result.',
-    capabilities: [
-      'Governance token design',
-      'On-chain proposal systems',
-      'Voting dashboards and delegation',
-      'Treasury management and reporting',
-      'Timelock and execution controls',
-      'Multi-signature integration',
-      'Member and contributor tooling',
-    ],
-    approach: [
-      {
-        title: 'Execution is the risky part',
-        body: 'Passing a proposal is straightforward. Executing it safely needs timelocks, guardrails and a clear path to cancel, so a passed vote cannot immediately drain a treasury before anyone can react.',
-      },
-      {
-        title: 'Turnout is a design problem',
-        body: 'Low participation is usually an interface failure rather than apathy. Proposals are presented so a member can understand the decision and its treasury impact without reading a contract.',
-      },
-      {
-        title: 'Treasury visible by default',
-        body: 'Holdings, flows and spend against approved proposals are shown continuously rather than compiled on request, because governance without visible finances is theatre.',
-      },
-    ],
-    evidence: [],
-    faqs: [
-      {
-        q: 'What does a DAO governance system need?',
-        a: 'A governance token or membership rule, a proposal system, a voting mechanism with delegation, timelocked execution with the ability to cancel, and treasury reporting. Execution controls matter most, because that is where a passed proposal becomes irreversible action.',
-      },
-      {
-        q: 'How do you protect the treasury?',
-        a: 'Through timelocks between a vote passing and executing, multi-signature control on high-value actions, and spending limits enforced in contract rather than by policy. The delay is what gives members time to react to a malicious proposal.',
-      },
-      {
-        q: 'Can governance work without a token?',
-        a: 'Yes. Membership can be based on NFTs, allowlists or contribution records rather than a tradeable token, which avoids governance weight simply following whoever has the most capital.',
-      },
-    ],
+    lede: DAO_H.sub,
+    capabilities: DAO_C.coverage.groups.flatMap((g) => g.items.map((i) => i.k)),
+    approach: DAO_C.method.steps.slice(0, 3).map((c) => ({ title: c.k, body: c.we })),
+    evidence: ['predikt', 'l1-chain'],
+    faqs: DAO_C.faq.slice(0, 3),
     related: ['blockchain-development', 'defi-protocol-development', 'tokenization-rwa'],
   },
 ]

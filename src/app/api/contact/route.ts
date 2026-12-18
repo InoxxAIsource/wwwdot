@@ -72,6 +72,26 @@ const LANDING_FORMS: Record<string, { type: string; subject: string; messageErro
     subject: 'DeFi protocol development enquiry',
     messageError: 'Please tell us about the protocol you want to build.',
   },
+  'p2p-platforms': {
+    type: 'P2P platform development',
+    subject: 'P2P platform development enquiry',
+    messageError: 'Please tell us about the platform you want to build.',
+  },
+  'payments-finance-automation': {
+    type: 'Payment solutions',
+    subject: 'Payment solutions enquiry',
+    messageError: 'Please tell us about the payment system you want to build.',
+  },
+  'marketplace-development': {
+    type: 'Marketplace development',
+    subject: 'Marketplace development enquiry',
+    messageError: 'Please tell us about the marketplace you want to build.',
+  },
+  'dao-governance': {
+    type: 'DAO development',
+    subject: 'DAO development enquiry',
+    messageError: 'Please tell us about the DAO you want to build.',
+  },
   'tokenization-rwa': {
     type: 'Tokenization and RWA',
     subject: 'Tokenization and RWA enquiry',
