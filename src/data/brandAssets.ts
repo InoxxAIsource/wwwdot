@@ -43,6 +43,7 @@ export type BrandAsset = {
 
 const VERIFIED = '2026-12-06'
 const VERIFIED_MOBILE = '2026-12-07'
+const VERIFIED_NEXT = '2026-12-18'
 
 export const BRAND_ASSETS: Record<string, BrandAsset> = {
   openai: {
@@ -219,6 +220,20 @@ export const BRAND_ASSETS: Record<string, BrandAsset> = {
     attribution: 'Figma is a trademark of Figma, Inc.',
     sha256: '9798b710e015c7f3fa6101779e323568d6a5a022651d427021262ce850467b07',
     verified: VERIFIED_MOBILE,
+  },
+  typescript: {
+    key: 'typescript',
+    name: 'TypeScript',
+    file: 'typescript-logo-128.svg',
+    width: 128,
+    height: 128,
+    source: 'https://www.typescriptlang.org/branding/ (typescript-design-assets.zip)',
+    original: 'ts-logo-128.svg',
+    variant: 'Blue TypeScript mark, the primary logo (white letters on blue; not transparent by default)',
+    conditions:
+      'TypeScript branding page: encouraged for general marketing for yourself; do not use it for your application or product, modify its shape, build it into your own logo or name a product so as to imply endorsement. No attribution text is required by the page.',
+    sha256: '25e995fa85ae9ff6b5749f4ffeb21b2fe71d74e9b8d8db8eac4b9732cd9ef287',
+    verified: VERIFIED_NEXT,
   },
 }
 

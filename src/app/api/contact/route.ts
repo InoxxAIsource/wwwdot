@@ -62,6 +62,11 @@ const LANDING_FORMS: Record<string, { type: string; subject: string; messageErro
     subject: 'AI agent development enquiry',
     messageError: 'Please tell us what you want the agent to do.',
   },
+  'mvp-development': {
+    type: 'MVP development',
+    subject: 'MVP development enquiry',
+    messageError: 'Please tell us about the product you want to build.',
+  },
   'full-stack-development': {
     type: 'Full-stack development',
     subject: 'Full-stack development enquiry',

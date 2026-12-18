@@ -1,6 +1,6 @@
 # Service route inventory
 
-As of 2026-12-17, branch `feat/paid-traffic-foundations`. Production (`main`, c786307) has only `/services` and the shared `/services/[slug]` template; none of the dedicated pages below is live yet.
+As of 2026-12-18, branch `feat/paid-traffic-foundations`. Production (`main`, c786307) has only `/services` and the shared `/services/[slug]` template; none of the dedicated pages below is live yet.
 
 ## Frozen (approved; do not modify)
 
@@ -17,7 +17,8 @@ As of 2026-12-17, branch `feat/paid-traffic-foundations`. Production (`main`, c7
 | --- | --- | --- |
 | `/services/ai-saas-development` | AI SaaS Development | b4f7165 |
 | `/services/custom-software-development` | Custom Software Development (new route) | 8f30101 |
-| `/services/full-stack-development` | Full-Stack Development | the commit that adds `src/components/fullStack` |
+| `/services/full-stack-development` | Full-Stack Development | 56e0a71 |
+| `/services/mvp-development` | MVP Development for Startups (dedicated page replaces the template) | the commit that adds `src/components/mvp` |
 
 Freeze each only after the owner's visual approval.
 
@@ -25,7 +26,6 @@ Freeze each only after the owner's visual approval.
 
 | Route | Page |
 | --- | --- |
-| `/services/mvp-development` | MVP Development for Startups |
 | `/services/blockchain-development` | Blockchain & DeFi Development |
 | `/services/defi-protocol-development` | DeFi Protocol Development |
 | `/services/tokenization-rwa` | Tokenization & RWA Systems |

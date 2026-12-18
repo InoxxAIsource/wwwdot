@@ -13,6 +13,7 @@
 
   Routes render at /services/<slug>, with /services as the hub.
 */
+import { FAQ_ITEMS as MVP_FAQS, HERO as MVP_HERO, METHOD as MVP_METHOD, PAGE as MVP_PAGE, SERVICES as MVP_SERVICES } from './mvp/content'
 import { FAQ_ITEMS as FULL_FAQS, HERO as FULL_HERO, PAGE as FULL_PAGE, PROCESS as FULL_PROCESS, SERVICES as FULL_SERVICES } from './fullStack/content'
 
 import { COVERAGE as CUSTOM_COVERAGE, FAQ_ITEMS as CUSTOM_FAQS, HERO as CUSTOM_HERO, PAGE as CUSTOM_PAGE, PROCESS as CUSTOM_PROCESS } from './customSoftware/content'
@@ -166,49 +167,14 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'mvp-development',
     h1: 'MVP Development for Startups',
-    title: 'MVP Development Company for Startups',
-    description:
-      'MVP development in 4 to 8 weeks. We build the smallest product that proves the thesis, on architecture that survives if it works.',
+    title: MVP_PAGE.title,
+    description: MVP_PAGE.description,
     intent: 'Find a company to build a startup MVP quickly without wasting the code.',
-    lede: 'Most MVPs fail in one of two ways: they take so long the market moves, or they are built so disposably that success forces a rewrite. wwwdot.dev aims at the narrow path between — the smallest product that proves the thesis, on foundations that hold if it does.',
-    capabilities: [
-      'Scope definition and thesis framing',
-      'Web and mobile-ready product builds',
-      'AI features integrated from day one',
-      'Authentication, payments and onboarding',
-      'Analytics and instrumentation',
-      'Production deployment and monitoring',
-      'Investor-ready demo environments',
-    ],
-    approach: [
-      {
-        title: 'Cut scope, not quality',
-        body: 'Speed comes from building fewer things, not from building things badly. Features are argued down before the timeline is, because a shipped MVP with three solid flows outperforms a delayed one with ten shaky ones.',
-      },
-      {
-        title: 'Weekly working software',
-        body: 'Progress is demonstrated as software you can use, every week, from week one. Slippage becomes visible in the first fortnight rather than the last, when there is still time to change scope.',
-      },
-      {
-        title: 'Built to survive success',
-        body: 'Architecture is chosen so that traction does not trigger a rewrite. Nothing is gold-plated, but the data model, auth and deployment path are ones you can still be using at ten times the load.',
-      },
-    ],
-    evidence: ['yap', 'geoiq', 'predikt', 'p2pxbt'],
-    faqs: [
-      {
-        q: 'How long does it take to build an MVP?',
-        a: 'An MVP typically takes 4 to 8 weeks depending on scope. A landing experience runs 1 to 2 weeks. A concrete timeline is committed after the discovery call, with working software demonstrated every week against it.',
-      },
-      {
-        q: 'What should be in an MVP and what should be cut?',
-        a: 'An MVP should contain only what is needed to test the central assumption. Everything that can be done manually, faked, or postponed without invalidating the test should be cut. wwwdot.dev argues scope down during discovery, before the timeline is set.',
-      },
-      {
-        q: 'Will the MVP need rewriting if it succeeds?',
-        a: 'It should not. Speed comes from building fewer features rather than lower-quality ones, and the data model, authentication and deployment path are chosen so they remain viable at significantly higher load.',
-      },
-    ],
+    lede: MVP_HERO.sub,
+    capabilities: MVP_SERVICES.groups.flatMap((g) => g.items.map((i) => i.k)),
+    approach: MVP_METHOD.steps.slice(0, 3).map((c) => ({ title: c.k, body: c.we })),
+    evidence: ['yap', 'geoiq', 'predikt', 'vivid'],
+    faqs: MVP_FAQS.slice(0, 3),
     related: ['ai-saas-development', 'ai-development', 'ai-agent-development'],
   },
 

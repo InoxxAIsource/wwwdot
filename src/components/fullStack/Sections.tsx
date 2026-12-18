@@ -119,7 +119,7 @@ export function Shape() {
 /* Technology as a project manifest. Logos only from the approved registry. */
 type Part = [name: string, brand?: string]
 const MANIFEST: { key: string; parts: Part[] }[] = [
-  { key: 'interface', parts: [['React'], ['Next.js'], ['TypeScript'], ['Figma', 'figma']] },
+  { key: 'interface', parts: [['React'], ['Next.js'], ['TypeScript', 'typescript'], ['Figma', 'figma']] },
   { key: 'server', parts: [['Node.js'], ['Python', 'python'], ['REST'], ['WebSocket']] },
   { key: 'data', parts: [['PostgreSQL'], ['Supabase', 'supabase'], ['Redis']] },
   { key: 'platform', parts: [['AWS'], ['Vercel', 'vercel'], ['Docker']] },
