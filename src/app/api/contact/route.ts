@@ -4,6 +4,7 @@ import { Resend } from 'resend'
 import { createRateLimiter } from '@/lib/rateLimit'
 import { ATTRIBUTION_KEYS } from '@/lib/attribution'
 import { budgetLabel } from '@/lib/budget'
+import { timelineLabel } from '@/lib/timeline'
 
 /*
   Server-side delivery for the contact form.
@@ -184,18 +185,30 @@ export async function POST(req: Request) {
       ? LANDING_FORMS[body.form]
       : null
   const landing = landingForm !== null
+  /* The homepage form: only an email and a short description are required.
+     Name, company, budget and timeline are optional, and an uncertain budget or
+     timeline is a valid answer. It posts form: 'home'; a request with no form
+     key is the older homepage payload and keeps its original rules. */
+  const home = body.form === 'home'
   const type = landingForm ? landingForm.type : line(body.type, 100)
-  const budget = landing ? budgetLabel(line(body.budget, 20)) : null
+  const budget = landing
+    ? budgetLabel(line(body.budget, 20))
+    : home
+      ? budgetLabel(line(body.budget, 20))
+      : null
+  const timeline = home ? timelineLabel(line(body.timeline, 20)) : null
 
   const errors: Record<string, string> = {}
-  if (!name) errors.name = 'Please add your name.'
+  if (!name && !home) errors.name = 'Please add your name.'
   if (!EMAIL_RE.test(email)) errors.email = 'Please use a valid email.'
   if (landing && !company) errors.company = 'Please add your company.'
   if (landing && !budget) errors.budget = 'Please choose a budget range.'
   if (!message) {
     errors.message = landingForm
       ? landingForm.messageError
-      : 'A sentence or two about the project helps.'
+      : home
+        ? 'Please tell us a little about what you need.'
+        : 'A sentence or two about the project helps.'
   }
   if (Object.keys(errors).length) {
     return NextResponse.json({ errors }, { status: 400 })
@@ -230,12 +243,14 @@ export async function POST(req: Request) {
     .filter(([, value]) => value)
     .map(([key, value]) => `${key}: ${value}`)
 
+  const sender = name || 'Name not given'
   const details = [
-    `From: ${name} <${email}>`,
+    `From: ${sender} <${email}>`,
     company && `Company: ${company}`,
     `Project type: ${type || 'Not specified'}`,
     budget && `Budget range: ${budget}`,
-    landing && `Source form: ${body.form}`,
+    timeline && `Timeline: ${timeline}`,
+    (landing || home) && `Source form: ${body.form}`,
     `Lead ID: ${leadId}`,
     ...campaign,
   ].filter(Boolean)
@@ -249,7 +264,7 @@ export async function POST(req: Request) {
       replyTo: email,
       subject: landingForm
         ? `${landingForm.subject} — ${name} — ${budget}`
-        : `Project inquiry: ${type || 'General'} — ${name}`,
+        : `Project inquiry: ${type || 'General'} — ${name || email}`,
       text: `${message}\n\n—\n${details.join('\n')}`,
     })
 

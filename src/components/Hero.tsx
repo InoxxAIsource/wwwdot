@@ -1,21 +1,44 @@
 'use client'
 
-import { useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { featured } from '@/data/featured'
 
-const LINES = ['Engineering AI Products', 'That Scale.']
+/*
+  Hero concepts considered (clarity / differentiation / conversion, 1-5):
+    A  "Turn your business problem into working AI software."          5 / 4 / 5
+    B  "AI products, automation and software, engineered to production." 4 / 2 / 3
+    C  "The AI engineering studio founders hire to ship."               3 / 4 / 3
+  A names the visitor's starting point and the end state in plain words, so a
+  non-technical owner understands it, and it points straight at a first step.
+*/
+const LINES = ['Turn your business problem', 'into working AI software.']
 
+/* Each item restates something the site already says elsewhere. */
 const TRUST = [
-  'AI Products',
-  'SaaS Platforms',
-  'AI Agents',
-  'Full-Stack Engineering',
-  'Cloud Infrastructure',
+  `${featured.length} shipped projects with walkthroughs`,
+  'Full codebase handed over',
+  'NDA on request',
+  'One engineering lead per account',
 ]
 
 export function Hero() {
   const root = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
+
+  /* The 2 MB loop starts after the page has loaded. The poster carries the
+     first frame until then, so the hero looks the same while the text, styles
+     and scripts get the connection to themselves. */
+  const [playVideo, setPlayVideo] = useState(false)
+  useEffect(() => {
+    const go = () => setPlayVideo(true)
+    if (document.readyState === 'complete') {
+      const id = window.setTimeout(go, 200)
+      return () => window.clearTimeout(id)
+    }
+    window.addEventListener('load', go, { once: true })
+    return () => window.removeEventListener('load', go)
+  }, [])
 
   /* Ambient drift only — the hero never pins or hijacks the scroll. */
   const { scrollYProgress } = useScroll({
@@ -42,13 +65,13 @@ export function Hero() {
         className="absolute inset-0 will-change-transform"
       >
         <video
-          src="/hero.mp4"
+          src={playVideo ? '/hero.mp4' : undefined}
           poster="/posters/hero.jpg"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           className="h-full w-full object-cover object-[center_20%]"
         />
         {/* Grade the footage into the amber shell, then sink it back so the
@@ -75,11 +98,11 @@ export function Hero() {
             WE WRITE WORKFLOWS™
           </p>
 
-          <h1 className="max-w-[16ch] text-[clamp(2.9rem,8.2vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
+          <h1 className="max-w-[18ch] text-[clamp(2.5rem,5.6vw,6.2rem)] md:max-w-none font-semibold leading-[0.92] tracking-[-0.045em]">
             {LINES.map((line, i) => (
               <span
                 key={line}
-                className="hero-rise block pb-[0.06em]"
+                className="hero-rise block pb-[0.06em] md:whitespace-nowrap"
                 style={{ '--rise-delay': `${i * 80}ms` } as CSSProperties}
               >
                 {i === LINES.length - 1 ? <span className="text-accent">{line}</span> : line}
@@ -95,9 +118,9 @@ export function Hero() {
               ch units on an element that is itself animating is not re-resolved
               when the web font arrives, and would keep the fallback font's width. */}
             <p className="max-w-[62ch] text-base leading-relaxed text-muted md:text-xl">
-              We partner with startups and enterprises to design, engineer and launch AI products,
-              SaaS platforms, automation systems and interactive digital experiences that are built
-              for performance, scalability and long-term growth.
+              wwwdot.dev is an AI engineering studio. We help startup founders, growing companies
+              and enterprise teams automate work, launch products and build custom software, from
+              the first scoping call to production.
             </p>
           </div>
 
@@ -110,7 +133,7 @@ export function Hero() {
               data-cursor="hover"
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm md:gap-3 md:px-7 md:py-4 md:text-[15px] font-semibold text-bg transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_hsl(28_100%_55%/0.5)] active:translate-y-0"
             >
-              Work With Us
+              Start a conversation
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path
                   d="M3 11L11 3M11 3H5M11 3V9"
@@ -126,7 +149,7 @@ export function Hero() {
               data-cursor="hover"
               className="inline-flex items-center gap-2 rounded-full border border-line bg-raised/70 px-5 py-3.5 text-sm md:gap-3 md:px-7 md:py-4 md:text-[15px] font-semibold text-ink backdrop-blur-sm transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-accent/50 active:translate-y-0"
             >
-              Explore Our Work
+              See our work
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path
                   d="M3 11L11 3M11 3H5M11 3V9"
@@ -160,7 +183,7 @@ export function Hero() {
 
       {/* Scroll cue */}
       <div className="relative mx-auto mt-auto w-full max-w-[1600px] px-6 pb-8 md:mt-0 md:px-12">
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
+        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">
           <span className="h-px w-10 bg-line" />
           Scroll
         </div>

@@ -22,10 +22,17 @@ export const org = {
   name: 'wwwdot.dev',
   slogan: 'WE WRITE WORKFLOWS™',
   kind: 'AI Engineering Studio',
-  /* Public address. Route it wherever you read mail. */
-  email: 'tauheed0608@gmail.com',
+  /* Public address, standardised to the business domain. Pending the owner's
+     confirmation that the mailbox is operational — see
+     docs/pre-launch-checklist.md. */
+  email: 'contact@wwwdot.dev',
   description:
     'AI engineering studio. We partner with startups and enterprises to design, engineer and launch AI products, SaaS platforms, automation systems and interactive digital experiences.',
+  /* Search-result and social description for the homepage and other pages that
+     set none. Kept under 160 characters. The longer `description` above feeds
+     the structured data and is left as it was. */
+  metaDescription:
+    'AI engineering studio. We help startups and enterprises automate work, launch AI products and build custom software, from first scoping call to production.',
   /*
     The sentence an answer engine is most likely to quote when asked what
     wwwdot.dev is. Written to stand alone, with no surrounding context.
@@ -238,11 +245,11 @@ export const faqs = [
   },
   {
     q: 'How much does it cost to build an AI product or SaaS platform?',
-    a: 'Cost tracks scope rather than a fixed price list. A landing experience is the smallest engagement, an MVP is the most common, and a full AI platform or DeFi protocol is the largest. wwwdot.dev gives a fixed scope and figure after a discovery call, before any work begins, so the number is not a moving estimate.',
+    a: 'Cost tracks scope rather than a fixed price list. A landing experience is the smallest engagement and a full AI platform or DeFi protocol is the largest. After a discovery call, wwwdot.dev proposes a written scope and a figure for it before any work begins. If you do not know your budget yet, that is fine: tell us what you need and we will help you scope it.',
   },
   {
     q: 'How long does it take to build an AI SaaS MVP?',
-    a: 'A landing experience runs 1 to 2 weeks, an MVP 4 to 8 weeks, and a full AI platform or DeFi protocol 2 to 4 months. wwwdot.dev commits to a concrete timeline after the discovery call and runs weekly demos against it, so slippage is visible in the first week rather than the last.',
+    a: 'Timelines depend on scope, so any figure is an estimate rather than a guarantee. As a rough guide, a landing experience takes 1 to 2 weeks, an MVP 4 to 8 weeks, and a full AI platform or protocol 2 to 4 months. After a discovery call we give a scoped estimate in writing and show progress as working software in weekly demos, so any slippage is visible early.',
   },
   {
     q: 'How do you choose an AI development company?',

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Wordmark } from './Wordmark'
+import { serviceGroups } from '@/data/serviceGroups'
 
 /* Every entry renders as a plain <a>, which is what lets an in-page anchor and
    a real route sit in the same list. /aiagent is served by a separate
@@ -17,6 +18,11 @@ const links = [
   { label: 'Contact', href: '#contact' },
 ]
 
+/* The default bar turns "Services" into a grouped menu listing all 15 pages.
+   Pages that pass their own links keep a plain bar, so their layout is
+   untouched. */
+const SERVICES_LABEL = 'Services'
+
 const TAGLINE = 'AI Engineering Studio • WE WRITE WORKFLOWS™'
 
 /* `base` prefixes the in-page anchors, so another page can pass "/" and have
@@ -24,7 +30,7 @@ const TAGLINE = 'AI Engineering Studio • WE WRITE WORKFLOWS™'
 export function Nav({
   base = '',
   navLinks = links,
-  cta = { label: 'Work With Us', href: '#contact' },
+  cta = { label: 'Start a conversation', href: '#contact' },
 }: {
   base?: string
   navLinks?: Array<{ label: string; href: string }>
@@ -35,6 +41,29 @@ export function Nav({
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   const [onLight, setOnLight] = useState(false)
+  const hasMenu = navLinks === links
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const menuBtn = useRef<HTMLButtonElement>(null)
+
+  /* Escape or a click outside closes the services menu. */
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      menuBtn.current?.focus()
+    }
+    const onDown = (e: MouseEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('mousedown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('mousedown', onDown)
+    }
+  }, [menuOpen])
 
   useEffect(() => {
     const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting), {
@@ -139,7 +168,63 @@ export function Nav({
 
         {/* Links */}
         <nav className="ml-auto hidden items-center gap-8 md:flex">
-          {navLinks.map((l) => (
+          {navLinks.map((l) =>
+            hasMenu && l.label === SERVICES_LABEL ? (
+              <div key={l.href} ref={menuRef}>
+                <button
+                  ref={menuBtn}
+                  type="button"
+                  aria-expanded={menuOpen}
+                  aria-controls="services-menu"
+                  onClick={() => setMenuOpen((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 text-sm transition-colors duration-300 hover:text-accent ${
+                    onLight ? 'text-black/70' : 'text-muted'
+                  }`}
+                >
+                  {l.label}
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                    <path d="M2 3.5l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </button>
+                {menuOpen && (
+                  <div
+                    id="services-menu"
+                    className="absolute left-1/2 top-full mt-2 w-[min(92vw,980px)] -translate-x-1/2 rounded-2xl border border-line bg-raised/95 p-6 shadow-[0_20px_60px_hsl(20_10%_2%/0.6)] backdrop-blur-md"
+                  >
+                    <div className="grid grid-cols-4 gap-6">
+                      {serviceGroups.map((g) => (
+                        <div key={g.id}>
+                          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+                            {g.title}
+                          </p>
+                          <ul className="mt-3 grid gap-2">
+                            {g.items.map((s) => (
+                              <li key={s.href}>
+                                <a
+                                  href={s.href}
+                                  onClick={() => setMenuOpen(false)}
+                                  className="text-sm text-ink transition-colors hover:text-accent"
+                                >
+                                  {s.title}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-sm">
+                      <a href="/services" className="text-accent hover:underline">
+                        All services
+                      </a>
+                      <a href={to('#contact')} onClick={() => setMenuOpen(false)} className="text-muted hover:text-ink">
+                        Not sure which one you need? Start a conversation
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
             <a
               key={l.href}
               href={to(l.href)}
@@ -149,7 +234,8 @@ export function Nav({
             >
               {l.label}
             </a>
-          ))}
+            ),
+          )}
         </nav>
 
         <div className="ml-auto flex items-center gap-3 md:ml-0">
@@ -223,7 +309,35 @@ export function Nav({
             open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
           }`}
         >
-          {navLinks.map((l) => (
+          {navLinks.map((l) =>
+            hasMenu && l.label === SERVICES_LABEL ? (
+              <details key={l.href} className="group rounded-xl">
+                <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 text-base text-muted transition-colors hover:bg-accent-soft hover:text-ink [&::-webkit-details-marker]:hidden">
+                  {l.label}
+                  <span aria-hidden="true" className="text-accent transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <div className="max-h-[52svh] overflow-y-auto px-4 pb-3">
+                  {serviceGroups.map((g) => (
+                    <div key={g.id} className="mt-3">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">{g.title}</p>
+                      {g.items.map((s) => (
+                        <a
+                          key={s.href}
+                          href={s.href}
+                          onClick={() => setOpen(false)}
+                          className="block py-2 text-[15px] text-ink"
+                        >
+                          {s.title}
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                  <a href="/services" onClick={() => setOpen(false)} className="mt-3 block py-2 text-[15px] text-accent">
+                    All services
+                  </a>
+                </div>
+              </details>
+            ) : (
             <a
               key={l.href}
               href={to(l.href)}
@@ -232,7 +346,8 @@ export function Nav({
             >
               {l.label}
             </a>
-          ))}
+            ),
+          )}
           <a
             href={to(cta.href)}
             onClick={() => setOpen(false)}

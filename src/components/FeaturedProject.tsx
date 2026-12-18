@@ -25,6 +25,31 @@ function themeVars(p: Featured): CSSProperties {
   } as CSSProperties
 }
 
+/* Natural size of each poster (width / height). The video reserves this space
+   before its poster loads, so deferring the poster causes no layout shift. */
+const POSTER_RATIO: Record<string, number> = {
+  'ai-orchestra': 960 / 464,
+  'ai-trading-terminal': 960 / 478,
+  aura: 960 / 554,
+  auren: 960 / 472,
+  axiom: 960 / 560,
+  'factory-os': 960 / 474,
+  geoiq: 960 / 482,
+  l1: 960 / 462,
+  orchestr: 960 / 480,
+  p2p: 960 / 464,
+  predikt: 960 / 532,
+  quantos: 960 / 470,
+  'quat-ai': 960 / 468,
+  terminal: 960 / 468,
+  vivid: 960 / 542,
+  yap: 960 / 538,
+}
+function posterRatio(poster: string) {
+  const key = poster.split('/').pop()?.replace(/\.jpg$/, '') ?? ''
+  return POSTER_RATIO[key] ?? 16 / 9
+}
+
 export function FeaturedProject({
   project,
   flip,
@@ -77,6 +102,26 @@ export function FeaturedProject({
   */
   const videoRef = useRef<HTMLVideoElement>(null)
   const [armed, setArmed] = useState(false)
+  /* The poster is requested only when the project is within a few screens of
+     the viewport. Sixteen posters used to load at once on arrival, which
+     competed with the page's own scripts and styles on a slow connection. */
+  const [posterOn, setPosterOn] = useState(false)
+
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPosterOn(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '900px 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     const el = videoRef.current
@@ -149,13 +194,14 @@ export function FeaturedProject({
             <video
               ref={videoRef}
               src={armed ? project.media : undefined}
-              poster={project.poster}
+              poster={posterOn ? project.poster : undefined}
+              style={{ aspectRatio: posterRatio(project.poster) }}
               muted
               loop
               playsInline
               autoPlay
               preload="none"
-              className="block h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+              className="block h-full w-full bg-[color:var(--p-line)] object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
             />
           </motion.div>
         </motion.div>

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     default: title,
     template: `%s | ${org.name}`,
   },
-  description: org.description,
+  description: org.metaDescription,
   authors: [{ name: org.name, url: SITE_URL }],
   creator: org.name,
   publisher: org.name,
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: org.name,
     title,
-    description: org.description,
+    description: org.metaDescription,
     url: '/',
     locale: 'en_US',
     images: [
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title,
-    description: org.description,
+    description: org.metaDescription,
     images: [org.ogImage],
   },
   icons: { icon: '/logo.png', apple: '/logo.png' },

@@ -1,7 +1,7 @@
 import { BrandIcon, socials } from './socials'
 import { Wordmark } from './Wordmark'
 import { CookieSettingsButton } from './CookieSettingsButton'
-import { servicePages } from '../data/servicePages'
+import { serviceGroups } from '../data/serviceGroups'
 import { businessContact } from '../data/site'
 
 /* The compact footer used by the paid landing page: no service tree and no
@@ -60,22 +60,24 @@ export function Footer({ variant = 'full' }: { variant?: 'full' | 'compact' }) {
               carried only on-page anchors, so no crawlable route was reachable
               from anywhere except the services section. */}
           <nav className="flex flex-wrap gap-12 text-sm">
+            {serviceGroups.map((g) => (
+              <div key={g.id} className="grid content-start gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
+                  {g.title}
+                </span>
+                {g.items.map((s) => (
+                  <a
+                    key={s.href}
+                    href={s.href}
+                    className="text-muted transition-colors hover:text-ink"
+                  >
+                    {s.title}
+                  </a>
+                ))}
+              </div>
+            ))}
             <div className="grid gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-faint">
-                Services
-              </span>
-              {servicePages.map((s) => (
-                <a
-                  key={s.slug}
-                  href={`/services/${s.slug}`}
-                  className="text-muted transition-colors hover:text-ink"
-                >
-                  {s.h1}
-                </a>
-              ))}
-            </div>
-            <div className="grid gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-faint">
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
                 Studio
               </span>
               <a href="/work" className="text-muted transition-colors hover:text-ink">
@@ -111,9 +113,9 @@ export function Footer({ variant = 'full' }: { variant?: 'full' | 'compact' }) {
           </div>
         </div>
 
-        <p className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-6 font-mono text-xs text-faint">
+        <p className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-6 font-mono text-xs text-muted">
           <span>© 2026 wwwdot.dev</span>
-          <span aria-hidden="true" className="text-line">•</span>
+          <span aria-hidden="true" className="text-muted">•</span>
           <span>WE WRITE WORKFLOWS™</span>
         </p>
       </div>

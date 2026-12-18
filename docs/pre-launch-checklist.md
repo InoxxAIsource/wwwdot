@@ -12,8 +12,14 @@ Items to settle before the dedicated service pages go to production. Nothing her
 
 ## Claims already on the site
 
-- [ ] The home page FAQ (`src/data/site.ts`) states "an MVP 4 to 8 weeks". The new MVP page gives no timeline. Decide whether the home FAQ should still say this.
-- [ ] The testimonial in `src/components/Testimonials.tsx` says "They shipped our MVP in six weeks…". Confirm it is a real, attributable quote with the speaker's permission.
+- [x] The home page FAQ now presents timelines as scope-dependent estimates, not guarantees (2026-12-18). The ranges (1 to 2 weeks, 4 to 8 weeks, 2 to 4 months) are still the owner's own earlier figures; confirm you are comfortable with them as rough guides.
+- [x] The unused `Testimonials.tsx` with three unattributed quotes was deleted on 2026-12-18. Add real testimonials only with the speaker's written permission.
+- [x] The "50+ products shipped" and "24/7 direct team access" statistics were removed on 2026-12-18. The homepage now shows only counts taken from the site's own data (16 shipped projects, 15 service areas).
+- [ ] **Public email.** The site now shows contact@wwwdot.dev everywhere (including structured data and llms.txt). Confirm the mailbox exists and is monitored, and that Resend has verified the sending domain.
+- [ ] **"We reply within one business day"** is softened to "We reply by email"; decide whether to state a response time.
+- [ ] The homepage says "Full codebase handed over", "NDA on request" and "One engineering lead per account". These repeat existing site wording; confirm they match how you contract.
+- [ ] Lead storage: see `docs/lead-storage-proposal.md`. Leads still exist only as emails until a store is approved and built.
+- [ ] The consent banner still names Apollo in its wording (version 2). Apollo stays disabled; decide whether to keep the wording while it is off.
 - [ ] The MVP page's engagement models (fixed-scope, staged, ongoing) and ownership statements were drafted from the site's existing wording. Confirm they match how you actually contract.
 
 - [ ] The blockchain, DeFi and tokenization pages describe engagement, custody ("we do not hold keys or funds") and legal limits ("no legal or investment advice, no regulator approval") in wording drafted for the pages. Have counsel review them, especially the tokenization page, before launch.

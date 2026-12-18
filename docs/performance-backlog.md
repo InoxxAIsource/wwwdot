@@ -24,3 +24,30 @@ Lighthouse 12 against a local production build, 2026-12-17. Mobile is the median
 
 - Measure every service page the same way, including the older frozen ones.
 - Changes to frozen pages need the owner's approval first.
+
+## Homepage mobile LCP investigation (2026-12-18)
+
+Before: mobile median 79, LCP 5.3 to 5.4 s (Lighthouse 12, simulated throttling, local production build). The LCP element is the hero paragraph, so the cost is what loads *before* it can render, not the element itself.
+
+Experiments (single runs, one request class blocked at a time):
+
+| Blocked | Perf | LCP |
+| --- | --- | --- |
+| nothing | 79 | 5.4 s |
+| `hero.mp4` (2 MB) | 78 | 5.4 s |
+| Fontshare font stylesheet | 79 | 5.3 s |
+| the 14 below-the-fold poster images | 87 | 3.9 s |
+| all three | 86 | 4.0 s |
+
+Conclusion: the video and the web font are not the bottleneck. The sixteen poster images were all requested on arrival and competed with the page's CSS and scripts. Fixes applied: posters load only when a project is within about 1,800 px of the viewport (each video reserves its poster's aspect ratio, so there is no layout shift), the hero video starts after the load event, and smooth scrolling starts when the browser is idle.
+
+After (same method, local production build):
+
+| Page | Mobile perf (median of 5) | Mobile LCP | TBT | CLS | Desktop perf |
+| --- | --- | --- | --- | --- | --- |
+| Homepage, before | 79 | 5.3 s | 77 to 106 ms | 0.000 | 99 |
+| Homepage, after | 91 (range 84 to 91) | 3.4 s | 127 ms | 0.000 | 100 |
+
+The LCP target of 2.5 s was **not** reached. A static text page (`/privacy`) measures 2.7 s in the same lab profile, and the homepage with JavaScript blocked measures 2.1 s, so the remaining time is the shared React, Next.js and framer-motion JavaScript every page loads, not homepage content. Getting below 2.5 s would need a site-wide change (for example replacing framer-motion with a lighter animation approach), which was out of scope.
+
+Also changed: the homepage no longer loads GSAP (it was used only as an animation-frame ticker for Lenis), saving about 70 KB of script on that page. Other pages keep the original behaviour.

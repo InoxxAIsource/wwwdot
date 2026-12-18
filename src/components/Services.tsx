@@ -1,29 +1,77 @@
-import {
-  Globe,
-  Blocks,
-  CandlestickChart,
-  Building2,
-  ArrowLeftRight,
-  Sparkles,
-  CreditCard,
-  Store,
-  Landmark,
-  type LucideIcon,
-} from 'lucide-react'
 import { Reveal } from '../lib/Reveal'
-/* shared with the ProfessionalService OfferCatalog and llms.txt */
-import { services } from '../data/site'
+import { serviceGroups, type ServiceGroup, type ServiceLink } from '../data/serviceGroups'
 
-const icons: Record<string, LucideIcon> = {
-  Globe,
-  Blocks,
-  CandlestickChart,
-  Building2,
-  ArrowLeftRight,
-  Sparkles,
-  CreditCard,
-  Store,
-  Landmark,
+/*
+  All 15 completed service pages, in four groups. The six areas the studio
+  leads with are given a heavier card; the rest sit in a lighter one. Blockchain
+  and Web3 is its own category and is styled apart.
+
+  The OfferCatalog structured data and llms.txt still come from `services` in
+  data/site.ts. This component is presentation only.
+*/
+const arrow = (
+  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path
+      d="M3 11L11 3M11 3H5M11 3V9"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+)
+
+function Card({ s, distinct }: { s: ServiceLink; distinct?: boolean }) {
+  return (
+    <a
+      href={s.href}
+      data-service-card
+      className={`group flex h-full flex-col justify-between gap-6 rounded-2xl border bg-bg p-6 transition-colors hover:border-accent/40 md:p-7 ${
+        s.primary ? 'border-accent/30' : 'border-line'
+      } ${distinct ? 'bg-raised/60' : ''}`}
+    >
+      <div>
+        <h4 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
+          {s.title}
+        </h4>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{s.line}</p>
+      </div>
+      <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+        Explore {arrow}
+      </span>
+    </a>
+  )
+}
+
+function Group({ g }: { g: ServiceGroup }) {
+  return (
+    <div
+      id={`services-${g.id}`}
+      data-service-group={g.id}
+      className={g.distinct ? 'rounded-3xl border border-line bg-raised/30 p-6 md:p-10' : ''}
+    >
+      <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
+        <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">
+          {g.title}
+          {g.distinct && (
+            <span className="ml-3 align-middle font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
+              Separate discipline
+            </span>
+          )}
+        </h3>
+        <p className="max-w-[52ch] text-sm leading-relaxed text-muted md:text-right">{g.intro}</p>
+      </div>
+      <div
+        className={`mt-6 grid gap-4 sm:grid-cols-2 ${
+          g.items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+        }`}
+      >
+        {g.items.map((s) => (
+          <Card key={s.href} s={s} distinct={g.distinct} />
+        ))}
+      </div>
+    </div>
+  )
 }
 
 export function Services() {
@@ -31,75 +79,31 @@ export function Services() {
     <section id="services" className="border-t border-line bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         <Reveal>
-          <h2 className="max-w-2xl text-4xl font-semibold tracking-tighter md:text-5xl">
-            AI engineering services
-          </h2>
-          <p className="mt-4 max-w-lg text-muted">
-            Nine engineering disciplines under one roof. Scoped, architected and shipped
-            without a middle layer.
+          <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
+            What we build
           </p>
-          {/* Entry point into the /services tree. Without this the service pages
-              have no internal link from the highest-authority page on the site. */}
+          <h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tighter md:text-5xl">
+            Start with the problem. We will point you to the right service.
+          </h2>
+          <p className="mt-4 max-w-xl text-muted">
+            Fifteen service areas in four groups, each with its own page, an interactive demo
+            built on made-up data, and an enquiry form.
+          </p>
           <a
             href="/services"
             className="mt-7 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-accent transition-opacity hover:opacity-70"
           >
-            Explore all services
-            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path
-                d="M3 11L11 3M11 3H5M11 3V9"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            See the full services overview
+            {arrow}
           </a>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {services.map((s, i) => {
-            const Icon = icons[s.icon] ?? Globe
-            return (
-              /* the first card runs full width so the remaining eight pair up
-                 evenly instead of leaving an orphan on the last row */
-              <Reveal
-                key={s.slug}
-                delay={(i % 2) * 100}
-                className={i === 0 ? 'md:col-span-2' : ''}
-              >
-                {/* Each card routes to its own service page. Previously these
-                    were inert divs, so nine commercial topics had no crawlable
-                    destination and no conversion path. */}
-                <a
-                  href={`/services/${s.pageSlug ?? s.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-line bg-bg p-7 transition-colors hover:border-accent/35 md:p-9"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
-                      <Icon size={22} strokeWidth={1.75} />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">{s.title}</h3>
-                      <p className="text-sm text-faint">{s.blurb}</p>
-                    </div>
-                  </div>
-                  <ul
-                    className={`mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2 ${
-                      i === 0 ? 'lg:grid-cols-3' : ''
-                    }`}
-                  >
-                    {s.items.map((item) => (
-                      <li key={item} className="flex items-baseline gap-2.5 text-sm text-muted">
-                        <span className="font-mono text-[10px] text-accent">＋</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </a>
-              </Reveal>
-            )
-          })}
+        <div className="mt-16 grid gap-16">
+          {serviceGroups.map((g) => (
+            <Reveal key={g.id}>
+              <Group g={g} />
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

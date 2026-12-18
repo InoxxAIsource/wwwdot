@@ -32,3 +32,7 @@ Freeze each only after the owner's explicit visual approval. None of these eleve
 ## Remaining on the shared template
 
 None. `/services` is the directory page, not a service page.
+
+## Homepage (2026-12-18)
+
+The homepage now groups all 15 completed pages in four sections (AI and automation, Products and software, Platforms and payments, Blockchain and Web3), in a services menu in the navigation and in the footer. The grouping lives in `src/data/serviceGroups.ts`. `/ai-automation` is a paid landing page and stays `noindex`. No service page was edited.

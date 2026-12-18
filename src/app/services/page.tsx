@@ -65,7 +65,7 @@ export default function ServicesHub() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
       />
       <div id="top-sentinel" className="absolute top-0 h-24 w-px" aria-hidden="true" />
-      <Nav />
+      <Nav base="/" />
 
       <main className="mx-auto max-w-[1200px] px-6 pb-24 pt-36 md:px-12 md:pt-44">
         <nav aria-label="Breadcrumb" className="mb-10">

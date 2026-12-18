@@ -1,5 +1,7 @@
 'use client'
 
+import { featured } from '@/data/featured'
+import { allServiceLinks } from '@/data/serviceGroups'
 import { motion } from 'framer-motion'
 import { rise, stagger, maskLine } from '@/lib/motion'
 import { useEnhancedReveal } from '@/lib/useEnhancedReveal'
@@ -61,12 +63,12 @@ export function StudioIntro() {
           className="grid shrink-0 grid-cols-2 gap-x-14 gap-y-10 lg:grid-cols-1 lg:gap-y-12"
         >
           {[
-            ['50+', 'Products shipped'],
-            ['9', 'Engineering disciplines'],
-            ['24/7', 'Direct team access'],
+            [String(featured.length), 'Shipped projects with walkthroughs'],
+            [String(allServiceLinks.length), 'Service areas, each with its own page'],
+            ['1', 'Engineering lead owns your account'],
           ].map(([value, label]) => (
             <div key={label}>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-faint">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted">
                 {label}
               </dt>
               <dd className="mt-2 text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-none tracking-[-0.03em]">

@@ -2,6 +2,7 @@ import { Nav } from '@/components/Nav'
 import { SiteJsonLd } from '@/components/SiteJsonLd'
 import { Hero } from '@/components/Hero'
 import { StudioIntro } from '@/components/StudioIntro'
+import { WhoWeHelp } from '@/components/WhoWeHelp'
 import { FeaturedWork } from '@/components/FeaturedWork'
 import { Process } from '@/components/Process'
 import { Services } from '@/components/Services'
@@ -12,8 +13,8 @@ import { Cursor } from '@/components/Cursor'
 
 /*
   Scroll story:
-    Hero -> Studio intro -> 14 project worlds -> Process
-    -> Services -> FAQ -> Contact
+    Hero -> Studio intro -> Who we help -> project worlds -> Services (4 groups)
+    -> Process -> FAQ -> Contact
 
   Services and FAQ sit after the narrative rather than inside it: they carry
   the OfferCatalog and FAQPage structured data, so removing them from the page
@@ -30,9 +31,10 @@ export default function Home() {
       <main>
         <Hero />
         <StudioIntro />
+        <WhoWeHelp />
         <FeaturedWork />
-        <Process />
         <Services />
+        <Process />
         <Faq />
         <Contact />
       </main>
