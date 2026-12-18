@@ -62,6 +62,21 @@ const LANDING_FORMS: Record<string, { type: string; subject: string; messageErro
     subject: 'AI agent development enquiry',
     messageError: 'Please tell us what you want the agent to do.',
   },
+  'blockchain-development': {
+    type: 'Blockchain development',
+    subject: 'Blockchain development enquiry',
+    messageError: 'Please tell us about the blockchain project you want to build.',
+  },
+  'defi-protocol-development': {
+    type: 'DeFi protocol development',
+    subject: 'DeFi protocol development enquiry',
+    messageError: 'Please tell us about the protocol you want to build.',
+  },
+  'tokenization-rwa': {
+    type: 'Tokenization and RWA',
+    subject: 'Tokenization and RWA enquiry',
+    messageError: 'Please tell us about the platform you want to build.',
+  },
   'mvp-development': {
     type: 'MVP development',
     subject: 'MVP development enquiry',

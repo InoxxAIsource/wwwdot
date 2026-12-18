@@ -13,6 +13,9 @@
 
   Routes render at /services/<slug>, with /services as the hub.
 */
+import { CONTENT as RWA_C, HERO as RWA_H } from './rwa/content'
+import { CONTENT as DEFI_C, HERO as DEFI_H } from './defi/content'
+import { CONTENT as CHAIN_C, HERO as CHAIN_H } from './chain/content'
 import { FAQ_ITEMS as MVP_FAQS, HERO as MVP_HERO, METHOD as MVP_METHOD, PAGE as MVP_PAGE, SERVICES as MVP_SERVICES } from './mvp/content'
 import { FAQ_ITEMS as FULL_FAQS, HERO as FULL_HERO, PAGE as FULL_PAGE, PROCESS as FULL_PROCESS, SERVICES as FULL_SERVICES } from './fullStack/content'
 
@@ -215,49 +218,14 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'blockchain-development',
     h1: 'Blockchain & DeFi Development',
-    title: 'Blockchain & DeFi Development Company',
-    description:
-      'Smart contracts, DeFi protocols and Layer 1 chains built against audited patterns, with full test coverage and third-party audits before mainnet.',
+    title: CHAIN_C.page.title,
+    description: CHAIN_C.page.description,
     intent: 'Hire a company to build smart contracts or a DeFi protocol safely.',
-    lede: 'On-chain code is public, immutable and holds real money. wwwdot.dev builds against audited patterns, proves behaviour with full test coverage, and coordinates third-party audits before anything holding value reaches mainnet.',
-    capabilities: [
-      'Token contracts (ERC20, BEP20)',
-      'DEX, AMM and orderbook protocols',
-      'Lending, borrowing and yield systems',
-      'Staking, vesting and lock-up contracts',
-      'Layer 1 and rollup chain setup',
-      'Escrow-based P2P exchange platforms',
-      'Trading terminals and protocol dashboards',
-    ],
-    approach: [
-      {
-        title: 'Audited patterns, not clever code',
-        body: 'Contracts are built on established implementations such as OpenZeppelin. Novelty in a contract holding funds is a liability, so invention is reserved for the parts of the protocol that genuinely require it.',
-      },
-      {
-        title: 'Tested to the edges',
-        body: 'Full test coverage plus static analysis, with adversarial cases written deliberately: reentrancy, rounding, oracle failure and access-control paths. The tests are part of what is handed over.',
-      },
-      {
-        title: 'Audited before value',
-        body: 'Third-party audits are coordinated for any contract that will hold real value, before mainnet. Audit findings are resolved and re-verified rather than acknowledged.',
-      },
-    ],
-    evidence: ['l1-chain', 'hype-terminal', 'p2pxbt', 'predikt'],
-    faqs: [
-      {
-        q: 'Are the smart contracts audited?',
-        a: 'wwwdot.dev builds against audited patterns such as OpenZeppelin, runs static analysis and full test coverage, and coordinates third-party audits for any contract holding real value before it reaches mainnet. Audits are arranged with independent firms rather than performed in-house.',
-      },
-      {
-        q: 'Which chains do you build on?',
-        a: 'EVM-compatible chains primarily, including Layer 2 rollups, plus custom Layer 1 work. L1 Chain is a custom Layer 1 with proof-of-stake consensus and EVM compatibility, so existing contracts deploy unchanged.',
-      },
-      {
-        q: 'How long does a DeFi protocol take to build?',
-        a: 'A full DeFi protocol typically runs 2 to 4 months including testing and audit coordination. Simpler contract work such as tokens, staking or vesting is considerably shorter.',
-      },
-    ],
+    lede: CHAIN_H.sub,
+    capabilities: CHAIN_C.coverage.groups.flatMap((g) => g.items.map((i) => i.k)),
+    approach: CHAIN_C.method.steps.slice(0, 3).map((c) => ({ title: c.k, body: c.we })),
+    evidence: ['l1-chain', 'predikt', 'hype-terminal'],
+    faqs: CHAIN_C.faq.slice(0, 3),
     related: ['ai-agent-development', 'ai-development', 'mvp-development'],
   },
   {
@@ -290,98 +258,28 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'defi-protocol-development',
     h1: 'DeFi Protocol Development',
-    title: 'DeFi Protocol Development Company',
-    description:
-      'DEX, perpetuals, lending and yield protocols built against audited patterns, with the trading interfaces traders actually use.',
+    title: DEFI_C.page.title,
+    description: DEFI_C.page.description,
     intent: 'Hire a company to build a DeFi protocol and its trading interface.',
-    lede: 'A DeFi protocol is judged on two things that rarely come from the same team: whether the contracts hold under adversarial conditions, and whether a trader can read the interface at speed. wwwdot.dev builds both sides.',
-    capabilities: [
-      'DEX with AMM or orderbook',
-      'Perpetual and derivatives exchanges',
-      'Lending and borrowing protocols',
-      'Yield farming and liquidity mining',
-      'Stablecoin modules',
-      'Opinion and prediction markets',
-      'Professional trading terminals',
-    ],
-    approach: [
-      {
-        title: 'Adversarial from the first test',
-        body: 'Protocol tests are written as attacks: reentrancy, oracle manipulation, rounding, liquidation cascades and access-control paths. Coverage that only proves the happy path proves very little about money.',
-      },
-      {
-        title: 'The interface is part of the protocol',
-        body: 'Depth, funding, liquidation distance and open positions belong on one screen without a reload. HYPE Terminal and MERIDIAN are built for traders who hold a dozen numbers in their head and want every one of them visible.',
-      },
-      {
-        title: 'Audited before value',
-        body: 'Third-party audits are coordinated for any contract that will hold real funds, before mainnet, and findings are resolved and re-verified rather than acknowledged.',
-      },
-    ],
-    evidence: ['hype-terminal', 'quantos', 'squant', 'meridian'],
-    faqs: [
-      {
-        q: 'How long does it take to build a DeFi protocol?',
-        a: 'A full DeFi protocol typically runs 2 to 4 months including testing and audit coordination. Simpler contract work such as staking, vesting or token launches is considerably shorter.',
-      },
-      {
-        q: 'Do you build the trading interface as well as the contracts?',
-        a: 'Yes. wwwdot.dev builds the protocol and the interface traders use against it, including live orderbooks, depth, funding and position management streaming without a reload.',
-      },
-      {
-        q: 'How are the contracts secured?',
-        a: 'Contracts are built on audited implementations such as OpenZeppelin, tested with adversarial cases, checked with static analysis, and submitted to independent third-party audit before any contract holds real value.',
-      },
-    ],
+    lede: DEFI_H.sub,
+    capabilities: DEFI_C.coverage.groups.flatMap((g) => g.items.map((i) => i.k)),
+    approach: DEFI_C.method.steps.slice(0, 3).map((c) => ({ title: c.k, body: c.we })),
+    evidence: ['hype-terminal', 'predikt', 'l1-chain'],
+    faqs: DEFI_C.faq.slice(0, 3),
     related: ['blockchain-development', 'p2p-platforms', 'ai-development'],
   },
 
   {
     slug: 'tokenization-rwa',
     h1: 'Tokenization & RWA Systems',
-    title: 'RWA Tokenization Development Company',
-    description:
-      'Real-world asset tokenization: fractional ownership, KYC-gated access, rent distribution and the SPV logic that makes it defensible.',
+    title: RWA_C.page.title,
+    description: RWA_C.page.description,
     intent: 'Find a company to build a real-world asset tokenization platform.',
-    lede: 'Tokenizing an asset is the easy part. The hard part is everything around it: who is allowed to hold it, how income reaches holders, and what the token actually represents in law. wwwdot.dev builds the whole apparatus, not just the contract.',
-    capabilities: [
-      'Real estate and asset tokenization',
-      'Fractional ownership engines',
-      'KYC-gated transfer restrictions',
-      'Rent and income distribution automation',
-      'SPV and trust deed logic',
-      'Investor onboarding dashboards',
-      'Tokenized asset marketplaces',
-    ],
-    approach: [
-      {
-        title: 'Transfer restrictions are the design',
-        body: 'An RWA token that anyone can hold is usually a compliance problem. Eligibility, lock-ups and jurisdiction rules are enforced in the contract itself rather than assumed at the interface layer, where they can be bypassed.',
-      },
-      {
-        title: 'Distribution has to be boring',
-        body: 'Income reaching holders is the part that must never surprise anyone. Distribution logic is built to be auditable, repeatable and independently verifiable against on-chain records.',
-      },
-      {
-        title: 'Built alongside your counsel',
-        body: 'The on-chain structure is designed to mirror the legal structure your lawyers define. wwwdot.dev builds the system; it does not provide legal or investment advice, and the two are kept clearly separate.',
-      },
-    ],
-    evidence: [],
-    faqs: [
-      {
-        q: 'What is real-world asset tokenization?',
-        a: 'Representing ownership of a physical or off-chain asset, such as property, as transferable on-chain tokens. The system typically needs fractional ownership, restricted transfers limited to verified holders, and automated distribution of income to those holders.',
-      },
-      {
-        q: 'How is compliance handled in an RWA platform?',
-        a: 'Eligibility rules are enforced in the token contract rather than only in the interface, so restricted transfers cannot be bypassed. wwwdot.dev builds to the legal structure defined by your counsel and does not provide legal advice.',
-      },
-      {
-        q: 'Can token holders receive rental income automatically?',
-        a: 'Yes. Distribution can be automated so income is allocated to holders on-chain, with records that can be verified independently rather than taken on trust.',
-      },
-    ],
+    lede: RWA_H.sub,
+    capabilities: RWA_C.coverage.groups.flatMap((g) => g.items.map((i) => i.k)),
+    approach: RWA_C.method.steps.slice(0, 3).map((c) => ({ title: c.k, body: c.we })),
+    evidence: ['l1-chain', 'predikt'],
+    faqs: RWA_C.faq.slice(0, 3),
     related: ['blockchain-development', 'defi-protocol-development', 'marketplace-development'],
   },
 

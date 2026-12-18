@@ -19,6 +19,9 @@ As of 2026-12-18, branch `feat/paid-traffic-foundations`. Production (`main`, c7
 | `/services/custom-software-development` | Custom Software Development (new route) | 8f30101 |
 | `/services/full-stack-development` | Full-Stack Development | 56e0a71 |
 | `/services/mvp-development` | MVP Development for Startups (dedicated page replaces the template) | d029fa6 |
+| `/services/blockchain-development` | Blockchain Development (Transaction Studio) | Batch 1 |
+| `/services/defi-protocol-development` | DeFi Protocol Development (Protocol Simulator) | Batch 1 |
+| `/services/tokenization-rwa` | Tokenization & RWA Systems (Lifecycle Studio) | Batch 1 |
 
 Freeze each only after the owner's visual approval.
 
@@ -26,9 +29,6 @@ Freeze each only after the owner's visual approval.
 
 | Route | Page |
 | --- | --- |
-| `/services/blockchain-development` | Blockchain & DeFi Development |
-| `/services/defi-protocol-development` | DeFi Protocol Development |
-| `/services/tokenization-rwa` | Tokenization & RWA Systems |
 | `/services/p2p-platforms` | P2P Platform Development |
 | `/services/payments-finance-automation` | Payments & Finance Automation |
 | `/services/marketplace-development` | Marketplace Development |
