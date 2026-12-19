@@ -37,3 +37,11 @@ Items to settle before the dedicated service pages go to production. Nothing her
 ## Performance
 
 - [ ] Mobile performance work is deferred to one consolidated phase. See `docs/performance-backlog.md`.
+
+## Positioning update (2026-12-19)
+
+- [ ] Verify production delivery of the portfolio projects before using "shipped" again (the site now says "showcased").
+- [ ] Confirm, or keep removed: full codebase handover, NDA, single engineering lead, weekly demos, support window. Frozen and unapproved service pages may still state some of these.
+- [ ] CRM and ERP is offered as a core service but has no dedicated page and no showcased CRM or ERP project; it links to the custom software page.
+- [ ] Shared structured data, llms summary and service-page footers still say "AI engineering studio" (left unchanged to keep frozen pages intact).
+- [ ] `RESEND_API_KEY` exists only for Production in Vercel, so Preview forms cannot send.

@@ -7,7 +7,7 @@
   withdrawing consent removes what it stored here and reloads the page without
   it. See docs/consent.md, including what that cannot undo.
 */
-import { ANALYTICS_HOSTS, APOLLO_CONSENT_VERSION, type ConsentRecord } from './consent'
+import { ANALYTICS_HOSTS, APOLLO_CONSENT_VERSION, APOLLO_ENABLED, type ConsentRecord } from './consent'
 
 export const APOLLO_APP_ID = '6ae06ba612363b001045782e'
 const APOLLO_SRC = 'https://assets.apollo.io/micro/website-tracker/tracker.iife.js'
@@ -26,7 +26,7 @@ declare global {
 }
 
 export function shouldLoadApollo(hostname: string, record: ConsentRecord | null, globalPrivacyControl = false) {
-  return !globalPrivacyControl && record?.choice === 'granted' && record.version >= APOLLO_CONSENT_VERSION && ANALYTICS_HOSTS.includes(hostname)
+  return APOLLO_ENABLED && !globalPrivacyControl && record?.choice === 'granted' && record.version >= APOLLO_CONSENT_VERSION && ANALYTICS_HOSTS.includes(hostname)
 }
 
 let started = false

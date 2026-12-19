@@ -10,7 +10,7 @@ import { Footer } from '@/components/Footer'
 export const metadata: Metadata = {
   title: 'Work — AI Products, SaaS Platforms & Protocols',
   description:
-    'Sixteen shipped products: AI orchestration, quant trading platforms, DeFi protocols, luxury commerce and consumer AI. Each with a full walkthrough.',
+    'Sixteen showcased projects: AI orchestration, quant trading platforms, DeFi protocols, luxury commerce and consumer AI. Each with a full walkthrough.',
   alternates: { canonical: '/work' },
   openGraph: {
     title: `Work | ${org.name}`,
@@ -45,7 +45,7 @@ const graph = {
     {
       '@type': 'ItemList',
       '@id': `${SITE_URL}/work#list`,
-      name: 'Shipped work',
+      name: 'Showcased work',
       numberOfItems: featured.length,
       itemListElement: featured.map((p, i) => ({
         '@type': 'ListItem',
@@ -83,7 +83,7 @@ export default function WorkHub() {
 
         <header className="max-w-[46rem]">
           <h1 className="text-[clamp(2.4rem,5.6vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-            Shipped work
+            Showcased work
           </h1>
           <p className="mt-7 text-lg leading-relaxed text-muted md:text-xl">
             {featured.length} products already built and running. Each has a full walkthrough

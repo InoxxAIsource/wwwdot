@@ -3,7 +3,7 @@
   the footer. One list feeds all three, so a page cannot be discoverable in one
   place and missing from another.
 
-  `primary` marks the six areas the studio leads with. It is a presentation
+  `primary` marks the four core offerings the company leads with. It is a presentation
   choice about emphasis, not a claim about demand.
 
   Lines describe what the service is, in plain words. They carry no outcome,
@@ -27,57 +27,60 @@ export type ServiceGroup = {
 
 export const serviceGroups: ServiceGroup[] = [
   {
-    id: 'ai',
-    title: 'AI and automation',
-    intro: 'Put AI to work on the repetitive, data-heavy parts of your business.',
+    id: 'core',
+    title: 'Core offerings',
+    intro: 'AI-first engineering for the products and systems your business runs on.',
+    items: [
+      {
+        href: '/services/ai-agent-development',
+        title: 'AI agent development and business automation',
+        line: 'Agents and automated workflows that act on your tools and data.',
+        primary: true,
+      },
+      {
+        href: '/services/ai-saas-development',
+        title: 'AI SaaS and product development',
+        line: 'Products with AI built in, from first version to subscription platform.',
+        primary: true,
+      },
+      {
+        href: '/services/custom-software-development',
+        title: 'AI-powered enterprise CRM and ERP',
+        line: 'CRM and ERP systems built around your processes, with AI where it helps.',
+        primary: true,
+      },
+      {
+        href: '/services/mobile-app-development',
+        title: 'AI-powered Android and iOS applications',
+        line: 'Mobile apps with AI features, and the backend behind them.',
+        primary: true,
+      },
+    ],
+  },
+  {
+    id: 'software',
+    title: 'More AI and software development',
+    intro: 'Automation, machine learning and conventional software development.',
     items: [
       {
         href: '/ai-automation',
         title: 'AI automation',
         line: 'Automate repetitive business workflows with AI.',
-        primary: true,
-      },
-      {
-        href: '/services/ai-agent-development',
-        title: 'AI agent development',
-        line: 'Custom agents that act on your tools and data.',
-        primary: true,
-      },
-      {
-        href: '/services/ai-saas-development',
-        title: 'AI SaaS development',
-        line: 'Subscription software with AI built into the product.',
-        primary: true,
       },
       {
         href: '/services/ai-development',
         title: 'AI development',
         line: 'Machine learning, vision and generative AI in production.',
       },
-    ],
-  },
-  {
-    id: 'products',
-    title: 'Products and software',
-    intro: 'Get a first version live, or replace the tools that no longer fit.',
-    items: [
       {
-        href: '/services/mobile-app-development',
-        title: 'Mobile app development',
-        line: 'Android and iOS apps, and the business around them.',
-        primary: true,
+        href: '/services/mvp-development',
+        title: 'MVP development',
+        line: 'A first working product to test, demo and launch.',
       },
       {
         href: '/services/custom-software-development',
         title: 'Custom software development',
         line: 'Systems built around how your business actually works.',
-        primary: true,
-      },
-      {
-        href: '/services/mvp-development',
-        title: 'MVP development',
-        line: 'A first working product to test, demo and launch.',
-        primary: true,
       },
       {
         href: '/services/full-stack-development',
@@ -139,4 +142,7 @@ export const serviceGroups: ServiceGroup[] = [
   },
 ]
 
-export const allServiceLinks: ServiceLink[] = serviceGroups.flatMap((g) => g.items)
+/* One entry per page: the CRM/ERP offering and custom software share a page. */
+export const allServiceLinks: ServiceLink[] = serviceGroups
+  .flatMap((g) => g.items)
+  .filter((s, i, all) => all.findIndex((o) => o.href === s.href) === i)

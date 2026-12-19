@@ -163,7 +163,7 @@ export function Nav({
         <p
           className={`hidden min-w-0 truncate font-mono text-[11px] uppercase tracking-[0.24em] xl:block ${dim}`}
         >
-          {TAGLINE}
+          {hasMenu ? 'AI-first software engineering • WE WRITE WORKFLOWS™' : TAGLINE}
         </p>
 
         {/* Links */}

@@ -131,7 +131,7 @@ export function Contact() {
             </h2>
             <p className="mt-5 max-w-md text-muted">
               A few lines is enough. Early ideas, rough requirements and an unknown budget are all
-              welcome. We can sign an NDA before you share details.
+              welcome.
             </p>
 
             <ol data-next-steps className="mt-10 grid max-w-md gap-5">

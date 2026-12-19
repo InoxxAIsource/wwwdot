@@ -19,34 +19,34 @@ const audiences = [
     who: 'Growing businesses',
     need: 'Manual work, spreadsheets and disconnected tools slow your team down. We automate the workflows and build the software that replaces them.',
     links: [
-      { label: 'AI automation', href: '/ai-automation' },
-      { label: 'Custom software', href: '/services/custom-software-development' },
+      { label: 'AI agents and automation', href: '/services/ai-agent-development' },
+      { label: 'CRM and ERP', href: '/services/custom-software-development' },
     ],
   },
   {
     who: 'Enterprise and product teams',
-    need: 'You have a roadmap and need senior engineering for AI, platform or blockchain work, without an agency layer in between.',
+    need: 'You have a roadmap and need engineering for AI agents, AI-powered business systems, mobile apps or platform work.',
     links: [
-      { label: 'AI agents', href: '/services/ai-agent-development' },
       { label: 'AI development', href: '/services/ai-development' },
+      { label: 'Mobile apps', href: '/services/mobile-app-development' },
     ],
   },
 ]
 
 const problems = [
-  ['Repetitive manual work eating your team’s time', 'AI automation and agents', '/ai-automation'],
+  ['Repetitive manual work eating your team’s time', 'AI agents and automation', '/services/ai-agent-development'],
+  ['A product that should use AI', 'AI SaaS and product development', '/services/ai-saas-development'],
+  ['Sales, stock and operations spread across tools', 'AI-powered CRM and ERP', '/services/custom-software-development'],
+  ['Customers who expect an app', 'AI-powered mobile apps', '/services/mobile-app-development'],
   ['An idea that needs a first working product', 'MVP development', '/services/mvp-development'],
-  ['Tools that do not fit the way you work', 'Custom software', '/services/custom-software-development'],
-  ['Customers who expect an app', 'Mobile app development', '/services/mobile-app-development'],
-  ['A product that should use AI', 'AI SaaS and AI development', '/services/ai-saas-development'],
   ['A system that moves value on-chain', 'Blockchain and Web3', '/services/blockchain-development'],
 ] as const
 
 const trust = [
-  ['Work you can inspect', 'Sixteen shipped projects, each with a recorded walkthrough, on the work pages.', '/work'],
-  ['You own what we build', 'Clients receive the full codebase with documentation.', null],
-  ['Confidential if you prefer', 'We can sign an NDA before any technical discussion.', null],
-  ['Estimates, not promises', 'Scope comes first. Timelines are estimates based on that scope, with weekly demos.', null],
+  ['Work you can inspect', 'Sixteen showcased projects, each with a recorded walkthrough, on the work pages.', '/work'],
+  ['Try before you ask', 'Service pages carry interactive demos built on made-up data.', '/services'],
+  ['Written scope first', 'After a discovery call we propose a written scope and a figure before any build starts.', null],
+  ['Estimates, not promises', 'Timelines are estimates based on the agreed scope, not guarantees.', null],
 ] as const
 
 export function WhoWeHelp() {

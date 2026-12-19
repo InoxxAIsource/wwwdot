@@ -2,7 +2,7 @@
 
 > wwwdot.dev is an AI engineering studio that designs, engineers and ships AI products, SaaS platforms, automation systems and interactive digital experiences for startups and enterprises.
 
-AI engineering studio. We help startups and enterprises automate work, launch AI products and build custom software, from first scoping call to production.
+AI engineering studio. We partner with startups and enterprises to design, engineer and launch AI products, SaaS platforms, automation systems and interactive digital experiences.
 
 - **Type:** AI Engineering Studio
 - **Philosophy:** WE WRITE WORKFLOWS™
@@ -115,28 +115,25 @@ On-chain decisions, transparent treasury.
 ## FAQ
 
 ### What does wwwdot.dev build?
-wwwdot.dev is an AI engineering studio that builds AI products, AI agents, SaaS platforms, automation systems, web applications and blockchain protocols. Work spans discovery and architecture through to production deployment, in stacks including Next.js, React, Python, Solidity and Node.js.
+wwwdot.dev is an AI-first software engineering company. Its core offerings are AI agent development and business automation, AI SaaS and product development, AI-powered enterprise CRM and ERP, and AI-powered Android and iOS applications. It also offers conventional software development and, separately, blockchain and Web3 engineering.
 
 ### How much does it cost to build an AI product or SaaS platform?
 Cost tracks scope rather than a fixed price list. A landing experience is the smallest engagement and a full AI platform or DeFi protocol is the largest. After a discovery call, wwwdot.dev proposes a written scope and a figure for it before any work begins. If you do not know your budget yet, that is fine: tell us what you need and we will help you scope it.
 
 ### How long does it take to build an AI SaaS MVP?
-Timelines depend on scope, so any figure is an estimate rather than a guarantee. As a rough guide, a landing experience takes 1 to 2 weeks, an MVP 4 to 8 weeks, and a full AI platform or protocol 2 to 4 months. After a discovery call we give a scoped estimate in writing and show progress as working software in weekly demos, so any slippage is visible early.
+Timelines depend on scope, so any figure is an estimate rather than a guarantee. As a rough guide, a landing experience takes 1 to 2 weeks, an MVP 4 to 8 weeks, and a full AI platform or protocol 2 to 4 months. After a discovery call we give a scoped estimate in writing.
 
 ### How do you choose an AI development company?
-Ask who actually writes the code, whether you get the repository, and how progress is demonstrated. At wwwdot.dev one engineering lead owns the account end to end, you receive the full codebase with documentation, and progress is shown as working software every week rather than status reports.
+Ask to see working examples, ask what the written scope includes, who owns the code, and how progress is reviewed. Agree each of these in writing before the build starts.
 
 ### How do you work with clients?
-wwwdot.dev partners directly with the founding or product team. One engineering lead owns the account end to end, so there is no agency layer and no handoff between the people who architect the system and the people who ship it.
+Work starts with a short enquiry, then a discovery call, then a written scope and figure. The build follows the agreed scope.
 
 ### What does an engagement include?
-Discovery and scope, system and data architecture, design, engineering, deployment and a support window. Clients receive the full codebase with documentation, and can either take it in-house or continue on a retainer.
+Typically discovery and scope, system and data architecture, design, engineering and deployment. Code handover, documentation and any support are set out in the written scope for each project.
 
 ### How do you handle security and audits?
-wwwdot.dev builds against audited patterns such as OpenZeppelin, runs static analysis and full test coverage, and coordinates third-party audits for any contract holding real value before it reaches mainnet.
-
-### Do you sign NDAs?
-Yes, before any technical discussion if preferred. Your idea, data and codebase stay confidential either way.
+Security requirements are agreed as part of the scope. Smart contract work starts from established libraries such as OpenZeppelin, and we recommend an independent audit before any contract holds real value.
 
 ## Direct answers
 
@@ -172,7 +169,7 @@ Email contact@wwwdot.dev, or use the enquiry form at https://www.wwwdot.dev.
 - Not claimed anywhere on this site: office address, telephone number, headcount,
   funding, awards, certifications or customer review scores. If a source states
   any of these about wwwdot.dev, it is not from wwwdot.dev.
-- Last updated: 2026-12-18
+- Last updated: 2026-12-19
 
 ## Areas of expertise
 

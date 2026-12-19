@@ -51,8 +51,8 @@ export function Footer({ variant = 'full' }: { variant?: 'full' | 'compact' }) {
           <div>
             <Wordmark className="text-[22px] text-ink" />
             <p className="mt-4 max-w-xs text-sm text-muted">
-              AI engineering studio. AI products, SaaS platforms and automation systems, built
-              to production standard.
+              AI-first software engineering company. AI agents and automation, AI SaaS, CRM and
+              ERP, and mobile applications.
             </p>
           </div>
 

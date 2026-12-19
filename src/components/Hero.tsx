@@ -14,12 +14,12 @@ import { featured } from '@/data/featured'
 */
 const LINES = ['Turn your business problem', 'into working AI software.']
 
-/* Each item restates something the site already says elsewhere. */
+/* Facts and the described sales process only. No operational promise that the
+   owner has not confirmed. */
 const TRUST = [
-  `${featured.length} shipped projects with walkthroughs`,
-  'Full codebase handed over',
-  'NDA on request',
-  'One engineering lead per account',
+  `${featured.length} showcased projects`,
+  'Web, Android and iOS',
+  'Written scope before we build',
 ]
 
 export function Hero() {
@@ -118,9 +118,9 @@ export function Hero() {
               ch units on an element that is itself animating is not re-resolved
               when the web font arrives, and would keep the fallback font's width. */}
             <p className="max-w-[62ch] text-base leading-relaxed text-muted md:text-xl">
-              wwwdot.dev is an AI engineering studio. We help startup founders, growing companies
-              and enterprise teams automate work, launch products and build custom software, from
-              the first scoping call to production.
+              wwwdot.dev is an AI-first software engineering company. We build AI agents and
+              business automation, AI SaaS products, AI-powered CRM and ERP, and Android and iOS
+              apps for startups and enterprises.
             </p>
           </div>
 

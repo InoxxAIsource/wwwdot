@@ -51,3 +51,11 @@ After (same method, local production build):
 The LCP target of 2.5 s was **not** reached. A static text page (`/privacy`) measures 2.7 s in the same lab profile, and the homepage with JavaScript blocked measures 2.1 s, so the remaining time is the shared React, Next.js and framer-motion JavaScript every page loads, not homepage content. Getting below 2.5 s would need a site-wide change (for example replacing framer-motion with a lighter animation approach), which was out of scope.
 
 Also changed: the homepage no longer loads GSAP (it was used only as an animation-frame ticker for Lenis), saving about 70 KB of script on that page. Other pages keep the original behaviour.
+
+## Accepted limitation (owner decision, 2026-12-19)
+
+The homepage conversion upgrade is accepted technically with these mobile limitations open. **No site-wide animation refactor will be undertaken.**
+
+- Homepage mobile LCP about 3.4 s (target 2.5 s not met). Lighthouse mobile median 91, with runs from 84 to 91.
+- `/work` mobile: Lighthouse 85, LCP 4.3 s, accessibility 96.
+- Revisit only with targeted, page-level changes, and measure with real-visitor data before spending more on lab scores.

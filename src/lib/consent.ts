@@ -37,9 +37,16 @@ export function consentSignals(value: ConsentChoice) {
   }
 }
 
-/* Version of the banner wording a choice was made against. 2 names Apollo, so
-   an earlier Accept does not cover it and the banner is shown again. */
+/* Master switch. While false the Apollo script is never loaded, and neither the
+   banner nor the privacy page offers it. Turning it on needs the owner's
+   approval and legal review. */
+export const APOLLO_ENABLED: boolean = false
+
+/* Version of the banner wording a choice was made against. 1 names Google
+   Analytics only; 2 also names Apollo. An Accept recorded against 1 does not
+   cover Apollo, so the banner is shown again if Apollo is ever enabled. */
 export const APOLLO_CONSENT_VERSION = 2
+export const CONSENT_VERSION = APOLLO_ENABLED ? APOLLO_CONSENT_VERSION : 1
 
 export type ConsentRecord = { choice: ConsentChoice; version: number }
 
@@ -84,7 +91,7 @@ export function applyChoice(choice: ConsentChoice) {
   try {
     window.localStorage.setItem(
       CONSENT_STORAGE_KEY,
-      JSON.stringify({ choice, savedAt: Date.now(), version: APOLLO_CONSENT_VERSION }),
+      JSON.stringify({ choice, savedAt: Date.now(), version: CONSENT_VERSION }),
     )
   } catch {
     /* Storage blocked: the choice still applies to this page view. */

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { APOLLO_CONSENT_VERSION, CONSENT_OPEN_EVENT, applyChoice, readChoice, readRecord, type ConsentChoice } from '@/lib/consent'
+import { APOLLO_ENABLED, CONSENT_VERSION, CONSENT_OPEN_EVENT, applyChoice, readChoice, readRecord, type ConsentChoice } from '@/lib/consent'
 import { apolloStarted } from '@/lib/apollo'
 
 /* Accept and Reject share one style, so neither is favoured. */
@@ -27,8 +27,8 @@ export function ConsentBanner() {
   useEffect(() => {
     const saved = readChoice()
     setCurrent(saved)
-    /* Ask again where an Accept predates the wording that names Apollo. */
-    if (!saved || (saved === 'granted' && (readRecord()?.version ?? 1) < APOLLO_CONSENT_VERSION)) setOpen(true)
+    /* Ask again where an Accept predates the current wording. */
+    if (!saved || (saved === 'granted' && (readRecord()?.version ?? 1) < CONSENT_VERSION)) setOpen(true)
 
     const reopen = () => {
       setCurrent(readChoice())
@@ -103,7 +103,9 @@ export function ConsentBanner() {
         Cookies
       </p>
       <p className="text-xs leading-snug text-muted sm:mt-3 sm:text-sm sm:leading-relaxed">
-        Google Analytics measures visits and enquiries. If you accept, Apollo also identifies visiting companies and may match hashed email identifiers.{' '}
+        {APOLLO_ENABLED
+          ? 'Google Analytics measures visits and enquiries. If you accept, Apollo also identifies visiting companies and may match hashed email identifiers.'
+          : 'Google Analytics measures visits and enquiries. Choose whether it may use cookies.'}{' '}
         <a href="/privacy" className="text-ink underline underline-offset-2 hover:text-accent">
           Privacy policy
         </a>

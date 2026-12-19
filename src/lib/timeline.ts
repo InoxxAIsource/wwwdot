@@ -21,11 +21,10 @@ export function timelineLabel(value: string): string | null {
    yet know the right category still send an enquiry. */
 export const PROJECT_TYPES = [
   'Not sure yet',
-  'AI automation',
-  'AI agent',
-  'AI SaaS product',
-  'MVP or new product',
-  'Mobile app',
+  'AI agent or business automation',
+  'AI SaaS or new product',
+  'AI-powered CRM or ERP',
+  'Android or iOS app',
   'Custom software or internal tool',
   'Web platform or full-stack build',
   'Marketplace, payments or P2P platform',

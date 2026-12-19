@@ -51,10 +51,9 @@ export function StudioIntro() {
             variants={rise}
             className="mt-12 max-w-[46ch] text-lg leading-relaxed text-muted md:text-xl"
           >
-            We are an AI engineering studio. We partner directly with product and founding
-            teams. No agency layer, no account manager, no handoff between the people who
-            architect a system and the people who ship it. Discovery to production, owned end
-            to end.
+            We are an AI-first software engineering company. We build AI agents and automation,
+            AI SaaS products, AI-powered CRM and ERP systems and mobile applications, alongside
+            conventional software development.
           </motion.p>
         </div>
 
@@ -63,9 +62,9 @@ export function StudioIntro() {
           className="grid shrink-0 grid-cols-2 gap-x-14 gap-y-10 lg:grid-cols-1 lg:gap-y-12"
         >
           {[
-            [String(featured.length), 'Shipped projects with walkthroughs'],
+            [String(featured.length), 'Showcased projects with walkthroughs'],
             [String(allServiceLinks.length), 'Service areas, each with its own page'],
-            ['1', 'Engineering lead owns your account'],
+            ['4', 'Core AI-first offerings'],
           ].map(([value, label]) => (
             <div key={label}>
               <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted">

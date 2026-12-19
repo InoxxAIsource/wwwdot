@@ -241,7 +241,7 @@ export const services = [
 export const faqs = [
   {
     q: 'What does wwwdot.dev build?',
-    a: 'wwwdot.dev is an AI engineering studio that builds AI products, AI agents, SaaS platforms, automation systems, web applications and blockchain protocols. Work spans discovery and architecture through to production deployment, in stacks including Next.js, React, Python, Solidity and Node.js.',
+    a: 'wwwdot.dev is an AI-first software engineering company. Its core offerings are AI agent development and business automation, AI SaaS and product development, AI-powered enterprise CRM and ERP, and AI-powered Android and iOS applications. It also offers conventional software development and, separately, blockchain and Web3 engineering.',
   },
   {
     q: 'How much does it cost to build an AI product or SaaS platform?',
@@ -249,27 +249,23 @@ export const faqs = [
   },
   {
     q: 'How long does it take to build an AI SaaS MVP?',
-    a: 'Timelines depend on scope, so any figure is an estimate rather than a guarantee. As a rough guide, a landing experience takes 1 to 2 weeks, an MVP 4 to 8 weeks, and a full AI platform or protocol 2 to 4 months. After a discovery call we give a scoped estimate in writing and show progress as working software in weekly demos, so any slippage is visible early.',
+    a: 'Timelines depend on scope, so any figure is an estimate rather than a guarantee. As a rough guide, a landing experience takes 1 to 2 weeks, an MVP 4 to 8 weeks, and a full AI platform or protocol 2 to 4 months. After a discovery call we give a scoped estimate in writing.',
   },
   {
     q: 'How do you choose an AI development company?',
-    a: 'Ask who actually writes the code, whether you get the repository, and how progress is demonstrated. At wwwdot.dev one engineering lead owns the account end to end, you receive the full codebase with documentation, and progress is shown as working software every week rather than status reports.',
+    a: 'Ask to see working examples, ask what the written scope includes, who owns the code, and how progress is reviewed. Agree each of these in writing before the build starts.',
   },
   {
     q: 'How do you work with clients?',
-    a: 'wwwdot.dev partners directly with the founding or product team. One engineering lead owns the account end to end, so there is no agency layer and no handoff between the people who architect the system and the people who ship it.',
+    a: 'Work starts with a short enquiry, then a discovery call, then a written scope and figure. The build follows the agreed scope.',
   },
   {
     q: 'What does an engagement include?',
-    a: 'Discovery and scope, system and data architecture, design, engineering, deployment and a support window. Clients receive the full codebase with documentation, and can either take it in-house or continue on a retainer.',
+    a: 'Typically discovery and scope, system and data architecture, design, engineering and deployment. Code handover, documentation and any support are set out in the written scope for each project.',
   },
   {
     q: 'How do you handle security and audits?',
-    a: 'wwwdot.dev builds against audited patterns such as OpenZeppelin, runs static analysis and full test coverage, and coordinates third-party audits for any contract holding real value before it reaches mainnet.',
-  },
-  {
-    q: 'Do you sign NDAs?',
-    a: 'Yes, before any technical discussion if preferred. Your idea, data and codebase stay confidential either way.',
+    a: 'Security requirements are agreed as part of the scope. Smart contract work starts from established libraries such as OpenZeppelin, and we recommend an independent audit before any contract holds real value.',
   },
 ]
 

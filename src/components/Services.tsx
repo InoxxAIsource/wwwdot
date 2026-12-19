@@ -2,8 +2,8 @@ import { Reveal } from '../lib/Reveal'
 import { serviceGroups, type ServiceGroup, type ServiceLink } from '../data/serviceGroups'
 
 /*
-  All 15 completed service pages, in four groups. The six areas the studio
-  leads with are given a heavier card; the rest sit in a lighter one. Blockchain
+  All 15 completed service pages, in four groups. The four core offerings
+  come first with a heavier card; the rest sit in a lighter one. Blockchain
   and Web3 is its own category and is styled apart.
 
   The OfferCatalog structured data and llms.txt still come from `services` in
@@ -63,7 +63,7 @@ function Group({ g }: { g: ServiceGroup }) {
       </div>
       <div
         className={`mt-6 grid gap-4 sm:grid-cols-2 ${
-          g.items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+          g.items.length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
         }`}
       >
         {g.items.map((s) => (
@@ -86,8 +86,8 @@ export function Services() {
             Start with the problem. We will point you to the right service.
           </h2>
           <p className="mt-4 max-w-xl text-muted">
-            Fifteen service areas in four groups, each with its own page, an interactive demo
-            built on made-up data, and an enquiry form.
+            Four core offerings, with the rest of our services below. Service pages include an
+            interactive demo built on made-up data and an enquiry form.
           </p>
           <a
             href="/services"

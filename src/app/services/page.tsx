@@ -9,7 +9,7 @@ import { Footer } from '@/components/Footer'
 export const metadata: Metadata = {
   title: 'AI Engineering Services',
   description:
-    'AI development, AI agents, AI SaaS, MVP and blockchain engineering. Production software built by the team that designs it, with shipped work behind every service.',
+    'AI development, AI agents, AI SaaS, MVP and blockchain engineering. See the showcased work and interactive demos.',
   alternates: { canonical: '/services' },
   openGraph: {
     title: `AI Engineering Services | ${org.name}`,

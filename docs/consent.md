@@ -94,3 +94,7 @@ Limits: data already sent stays with Apollo and LiveIntent; cookies on LiveInten
 ### Before it goes live
 
 Legal review of the privacy text, Apollo's role and retention, and a decision on the LiveIntent matching.
+
+## Apollo is disabled (2026-12-19)
+
+`APOLLO_ENABLED` in `src/lib/consent.ts` is `false`. The script is never loaded, on any host, whatever the saved choice. The banner and privacy page name only Google Analytics, and choices are stored as version 1. The section below describes the behaviour if the switch is turned on again; visitors who accepted version 1 would be asked again. Turning it on needs the owner's approval and legal review.
