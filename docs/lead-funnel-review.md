@@ -44,7 +44,8 @@ update public.leads set delivery_status = 'failed', delivery_attempts = 0, claim
 
 | Risk | Severity | Action |
 | --- | --- | --- |
-| Next.js 16.2.12 has published security advisories, one rated critical; production's `package.json` asks for the same range | High | Upgrade and retest; needs your approval to download packages |
+| Next.js: the branch is on 16.5.3 (patched). Production still runs the older code until this branch is deployed | High until deployed | Deploy after approval, or ship the upgrade to production on its own |
+| `npm audit` still lists 3 build-tool advisories (nanoid, source-map-js, baseline-browser-mapping) | Low | `npm audit fix` in a later pass |
 | Rate limits are per server instance, so a distributed flood is only partly limited | Medium | Database caps limit acknowledgements to 3 per address and 40 a day; add Upstash or a Vercel firewall rule if abused |
 | The acknowledgement goes to whatever address is typed | Low | Fixed wording, no typed text repeated, capped |
 | A flood can use up Resend's 100 emails a day on the free plan | Medium | Leads stay stored and are retried; use Pro if volume grows |
