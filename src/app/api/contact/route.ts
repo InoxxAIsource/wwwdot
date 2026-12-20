@@ -1,134 +1,31 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { NextResponse } from 'next/server'
-import { Resend } from 'resend'
 import { createRateLimiter } from '@/lib/rateLimit'
 import { ATTRIBUTION_KEYS } from '@/lib/attribution'
 import { budgetLabel } from '@/lib/budget'
 import { timelineLabel } from '@/lib/timeline'
+import { LANDING_FORMS } from '@/lib/landingForms'
+import { leadStore, type LeadRecord } from '@/lib/leadStore'
+import { sendLeadEmail, type SendResult } from '@/lib/leadEmail'
 
 /*
-  Server-side delivery for the contact form.
+  Server-side handling of every enquiry form. Store first, notify second.
 
-  The form previously built a mailto: link and redirected the browser to it —
-  no message ever reached the server, and delivery depended entirely on the
-  visitor having a default mail client configured. This route replaces that
-  with a real send: Resend, from a wwwdot.dev address, to the studio inbox.
-
-  CONTACT_TO defaults to contact@wwwdot.dev rather than reading org.email from
-  data/site.ts on purpose — that constant is the *publicly displayed* address
-  (shown in the footer, in mailto: links, in the Organization schema) and can
-  differ from where form submissions should land. Two separate concerns kept
-  separate; set CONTACT_TO explicitly if they should diverge further.
+  With storage configured, the lead is written to Supabase before the email is
+  sent, so a failed email never loses it (the retry job resends). If storage is
+  down or not configured, the email is the record, as before.
 
   Response contract:
-  - { ok: true, leadId }  a real enquiry was accepted by Resend
+  - { ok: true, leadId }  a real enquiry is safe: stored, or accepted by Resend
   - { ok: true }          spam trap hit: dropped, and without a leadId the
                           client records no conversion
 */
-/*
-  Constructed lazily, inside the handler. Resend's constructor throws
-  synchronously when no key is passed, and Next evaluates route modules at
-  build time to collect page data — an eager `new Resend(...)` at module scope
-  fails the production build itself on any machine without RESEND_API_KEY set,
-  which is every machine except the deployed one.
-*/
-let resend: Resend | null = null
-function client(): Resend {
-  if (!resend) resend = new Resend(process.env.RESEND_API_KEY)
-  return resend
-}
-
-const FROM = process.env.CONTACT_FROM || 'wwwdot.dev <contact@wwwdot.dev>'
-const TO = process.env.CONTACT_TO || 'contact@wwwdot.dev'
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /* See docs/rate-limiting.md: in-memory unless Redis is configured. */
 const limiter = createRateLimiter({ limit: 5, windowSeconds: 600 })
-
-/*
-  Dedicated landing-page forms. Each posts a form key and also supplies a
-  company and a budget range; everything else is the homepage form. Adding a
-  service page adds one entry here. The AI automation entry reproduces the
-  original behaviour exactly.
-*/
-const LANDING_FORMS: Record<string, { type: string; subject: string; messageError: string }> = {
-  'ai-automation': {
-    type: 'AI automation',
-    subject: 'AI automation enquiry',
-    messageError: 'Please tell us what you want to automate or build.',
-  },
-  'ai-agent-development': {
-    type: 'AI agent development',
-    subject: 'AI agent development enquiry',
-    messageError: 'Please tell us what you want the agent to do.',
-  },
-  'blockchain-development': {
-    type: 'Blockchain development',
-    subject: 'Blockchain development enquiry',
-    messageError: 'Please tell us about the blockchain project you want to build.',
-  },
-  'defi-protocol-development': {
-    type: 'DeFi protocol development',
-    subject: 'DeFi protocol development enquiry',
-    messageError: 'Please tell us about the protocol you want to build.',
-  },
-  'p2p-platforms': {
-    type: 'P2P platform development',
-    subject: 'P2P platform development enquiry',
-    messageError: 'Please tell us about the platform you want to build.',
-  },
-  'payments-finance-automation': {
-    type: 'Payment solutions',
-    subject: 'Payment solutions enquiry',
-    messageError: 'Please tell us about the payment system you want to build.',
-  },
-  'marketplace-development': {
-    type: 'Marketplace development',
-    subject: 'Marketplace development enquiry',
-    messageError: 'Please tell us about the marketplace you want to build.',
-  },
-  'dao-governance': {
-    type: 'DAO development',
-    subject: 'DAO development enquiry',
-    messageError: 'Please tell us about the DAO you want to build.',
-  },
-  'tokenization-rwa': {
-    type: 'Tokenization and RWA',
-    subject: 'Tokenization and RWA enquiry',
-    messageError: 'Please tell us about the platform you want to build.',
-  },
-  'mvp-development': {
-    type: 'MVP development',
-    subject: 'MVP development enquiry',
-    messageError: 'Please tell us about the product you want to build.',
-  },
-  'full-stack-development': {
-    type: 'Full-stack development',
-    subject: 'Full-stack development enquiry',
-    messageError: 'Please tell us what you need built or fixed.',
-  },
-  'custom-software-development': {
-    type: 'Custom software development',
-    subject: 'Custom software enquiry',
-    messageError: 'Please tell us about the system you want to build.',
-  },
-  'ai-saas-development': {
-    type: 'AI SaaS development',
-    subject: 'AI SaaS development enquiry',
-    messageError: 'Please tell us about the SaaS product you want to build.',
-  },
-  'ai-development': {
-    type: 'AI development',
-    subject: 'AI development enquiry',
-    messageError: 'Please tell us about the AI project you want to build.',
-  },
-  'mobile-app-development': {
-    type: 'Mobile app development',
-    subject: 'Mobile app development enquiry',
-    messageError: 'Please tell us about the app you want to build.',
-  },
-}
 
 /* Hidden field name. Deliberately meaningless, so browser autofill does not
    fill it and `company` stays free for a real field. */
@@ -159,6 +56,17 @@ function rateLimitKey(req: Request) {
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
     'unknown'
   return `contact:${createHash('sha256').update(ip).digest('hex')}`
+}
+
+/* The site the visitor came from. Our own pages are not a referrer. */
+function externalReferrer(value: unknown, req: Request) {
+  try {
+    const url = new URL(line(value, 500))
+    if (url.host === req.headers.get('host') || /(^|\.)wwwdot\.dev$/.test(url.hostname)) return null
+    return `${url.origin}${url.pathname}`.slice(0, 200)
+  } catch {
+    return null
+  }
 }
 
 export async function POST(req: Request) {
@@ -214,14 +122,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ errors }, { status: 400 })
   }
 
-  /* Checked after validation so the form's behaviour can be tested on
-     deployments that have no email key (Vercel Preview). */
-  if (!process.env.RESEND_API_KEY) {
-    console.error('[contact] RESEND_API_KEY is not set — message not sent')
-    return NextResponse.json(
-      { error: 'Email delivery is not configured yet.' },
-      { status: 500 },
-    )
+  /* Without storage or an email key there is nowhere to put the enquiry.
+     Checked after validation so forms can be tested on such deployments. */
+  const store = leadStore()
+  if (!store && !process.env.RESEND_API_KEY) {
+    console.error('[contact] neither storage nor email is configured')
+    return NextResponse.json({ error: 'Email delivery is not configured yet.' }, { status: 500 })
   }
 
   const limit = await limiter.check(rateLimitKey(req))
@@ -232,50 +138,70 @@ export async function POST(req: Request) {
     )
   }
 
-  const leadId = randomUUID()
-
   /* Campaign parameters from the page address. Only known keys are accepted. */
-  const attribution =
+  const raw =
     body.attribution && typeof body.attribution === 'object'
       ? (body.attribution as Record<string, unknown>)
       : {}
-  const campaign = ATTRIBUTION_KEYS.map((key) => [key, line(attribution[key], 200)])
-    .filter(([, value]) => value)
-    .map(([key, value]) => `${key}: ${value}`)
+  const attribution = Object.fromEntries(
+    ATTRIBUTION_KEYS.map((key) => [key, line(raw[key], 200)]).filter(([, value]) => value),
+  )
 
-  const sender = name || 'Name not given'
-  const details = [
-    `From: ${sender} <${email}>`,
-    company && `Company: ${company}`,
-    `Project type: ${type || 'Not specified'}`,
-    budget && `Budget range: ${budget}`,
-    timeline && `Timeline: ${timeline}`,
-    (landing || home) && `Source form: ${body.form}`,
-    `Lead ID: ${leadId}`,
-    ...campaign,
-  ].filter(Boolean)
-
-  try {
-    const { error } = await client().emails.send({
-      from: FROM,
-      to: TO,
-      /* Replying to the notification goes straight to the visitor, not back
-         through the studio's own sending address. */
-      replyTo: email,
-      subject: landingForm
-        ? `${landingForm.subject} — ${name} — ${budget}`
-        : `Project inquiry: ${type || 'General'} — ${name || email}`,
-      text: `${message}\n\n—\n${details.join('\n')}`,
-    })
-
-    if (error) {
-      console.error('[contact] Resend rejected the send:', error)
-      return NextResponse.json({ error: 'Could not send your message. Please try again.' }, { status: 502 })
-    }
-
-    return NextResponse.json({ ok: true, leadId })
-  } catch (err) {
-    console.error('[contact] Send failed:', err)
-    return NextResponse.json({ error: 'Could not send your message. Please try again.' }, { status: 500 })
+  const submission = line(body.submissionId, 36)
+  const form = landing || home ? String(body.form) : null
+  const record: LeadRecord = {
+    id: randomUUID(),
+    form,
+    name: name || null,
+    email,
+    company: company || null,
+    project_type: type || null,
+    requirement: message,
+    budget_band: budget ? line(body.budget, 20) : null,
+    timeline: timeline ? line(body.timeline, 20) : null,
+    attribution,
+    referrer: externalReferrer(body.referrer, req),
+    page: line(body.page, 200) || null,
+    submission_id: UUID_RE.test(submission) ? submission : null,
+    content_hash: createHash('sha256')
+      .update([email.toLowerCase(), form, message].join('\n'))
+      .digest('hex'),
   }
+
+  let stored = false
+  if (store) {
+    try {
+      const saved = await store.insert(record)
+      stored = true
+      /* A retry or double click: same lead, no second email. */
+      if (saved.duplicate) return NextResponse.json({ ok: true, leadId: saved.id })
+    } catch (err) {
+      console.error('[contact] could not store lead:', err instanceof Error ? err.message : 'unknown')
+    }
+  }
+
+  let sent: SendResult = await sendLeadEmail(record)
+  let attempts = 1
+  if (!sent.ok && sent.error !== 'not_configured') {
+    sent = await sendLeadEmail(record)
+    attempts = 2
+  }
+
+  if (stored) {
+    try {
+      await store!.setDelivery(record.id, {
+        delivery_status: sent.ok ? 'sent' : 'failed',
+        delivery_attempts: attempts,
+        delivery_error: sent.error,
+        provider_message_id: sent.messageId,
+      })
+    } catch (err) {
+      console.error('[contact] could not record delivery for', record.id, err instanceof Error ? err.message : '')
+    }
+  }
+
+  if (!stored && !sent.ok) {
+    return NextResponse.json({ error: 'Could not send your message. Please try again.' }, { status: 502 })
+  }
+  return NextResponse.json({ ok: true, leadId: record.id })
 }

@@ -1,24 +1,29 @@
 'use client'
 
 import { businessContact } from '@/data/site'
-import { buildWhatsAppUrl } from '@/lib/whatsapp'
+import { buildWhatsAppUrl, whatsAppMessage } from '@/lib/whatsapp'
 import { trackWhatsAppClick, type WhatsAppPlacement } from '@/lib/tracking'
 
 /*
   Secondary pill button in the site's style. Renders nothing until
-  businessContact.whatsappNumber holds a valid number. Not placed on any page
-  yet; the floating variant is a Phase 2 layout decision.
+  businessContact.whatsappNumber holds a valid number.
 */
 export function WhatsAppButton({
   placement,
   label = 'Chat on WhatsApp',
   className = '',
+  service,
 }: {
   placement: WhatsAppPlacement
   label?: string
   className?: string
+  /* Form key of the service page, to prefill a matching message. */
+  service?: string
 }) {
-  const href = buildWhatsAppUrl(businessContact.whatsappNumber, businessContact.whatsappMessage)
+  const href = buildWhatsAppUrl(
+    businessContact.whatsappNumber,
+    whatsAppMessage(service, businessContact.whatsappMessage),
+  )
   if (!href) return null
 
   return (

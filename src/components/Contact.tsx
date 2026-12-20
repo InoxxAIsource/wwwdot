@@ -1,12 +1,13 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Mail } from 'lucide-react'
 import { Reveal } from '../lib/Reveal'
 import { BrandIcon, socials } from './socials'
 import { WhatsAppButton } from './WhatsAppButton'
 import { org } from '../data/site'
 import { readAttribution } from '../lib/attribution'
+import { leadReference, submissionFor, type Submission } from '../lib/submission'
 import { trackLead, trackQualifiedLead } from '../lib/tracking'
 import { BUDGET_BANDS, type BudgetBand } from '../lib/budget'
 import { PROJECT_TYPES, TIMELINES } from '../lib/timeline'
@@ -40,6 +41,8 @@ export function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<Status>('idle')
   const [errorMessage, setErrorMessage] = useState('')
+  const [reference, setReference] = useState('')
+  const submission = useRef<Submission>(null)
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -64,6 +67,7 @@ export function Contact() {
 
     setStatus('sending')
     setErrorMessage('')
+    submission.current = submissionFor(submission.current, [...data.entries()])
 
     try {
       const res = await fetch('/api/contact', {
@@ -80,6 +84,9 @@ export function Contact() {
           message,
           hp_ref,
           attribution: readAttribution(window.location.search),
+          submissionId: submission.current?.id,
+          page: window.location.pathname,
+          referrer: document.referrer,
         }),
       })
       const json = await res.json().catch(() => ({}))
@@ -101,6 +108,8 @@ export function Contact() {
         trackQualifiedLead({ leadId: json.leadId, form: 'home', budgetBand: budget as BudgetBand })
       }
 
+      setReference(typeof json.leadId === 'string' ? leadReference(json.leadId) : '')
+      submission.current = null
       setStatus('sent')
       form.reset()
     } catch {
@@ -296,7 +305,7 @@ export function Contact() {
               {status === 'sent' && (
                 <p className="mt-4 text-center text-sm text-accent" role="status">
                   Thank you. Your enquiry has been sent. We will reply by email to arrange a
-                  discovery call.
+                  discovery call.{reference && ` Your reference is ${reference}.`}
                 </p>
               )}
               {status === 'error' && (

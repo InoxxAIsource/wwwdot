@@ -5,6 +5,7 @@ import { Mail } from 'lucide-react'
 import { Reveal } from '@/lib/Reveal'
 import { BUDGET_BANDS, type BudgetBand } from '@/lib/budget'
 import { readAttribution } from '@/lib/attribution'
+import { leadReference, submissionFor, type Submission } from '@/lib/submission'
 import { trackLead, trackQualifiedLead, type LeadForm as LeadFormKey } from '@/lib/tracking'
 import { businessContact } from '@/data/site'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
@@ -61,6 +62,8 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
   const [message, setMessage] = useState('')
+  const [reference, setReference] = useState('')
+  const submission = useRef<Submission>(null)
   const sentRef = useRef<HTMLDivElement>(null)
 
   /* After a successful send the form is replaced by a confirmation; move focus
@@ -128,6 +131,7 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
 
     setStatus('sending')
     setMessage('')
+    submission.current = submissionFor(submission.current, [...data.entries()])
 
     try {
       const res = await fetch('/api/contact', {
@@ -138,6 +142,9 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
           ...values,
           hp_ref: v('hp_ref'),
           attribution: readAttribution(window.location.search),
+          submissionId: submission.current?.id,
+          page: window.location.pathname,
+          referrer: document.referrer,
         }),
       })
       const json = await res.json().catch(() => ({}))
@@ -163,6 +170,8 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
         })
       }
 
+      setReference(typeof json.leadId === 'string' ? leadReference(json.leadId) : '')
+      submission.current = null
       form.reset()
       setStatus('sent')
     } catch {
@@ -216,7 +225,8 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
               >
                 <h3 className="text-2xl font-semibold tracking-tight">Thank you. We have your enquiry.</h3>
                 <p className="mt-3 max-w-[48ch] leading-relaxed text-muted">
-                  We aim to respond within one business day. If anything is urgent, email{' '}
+                  We will reply by email to arrange a discovery call, then propose a written scope.
+                  {reference && ` Your reference is ${reference}.`} If anything is urgent, email{' '}
                   <a className="text-ink underline underline-offset-2" href={`mailto:${businessContact.email}`}>
                     {businessContact.email}
                   </a>
@@ -304,7 +314,7 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
                   >
                     {status === 'sending' ? 'Sending…' : 'Send enquiry'}
                   </button>
-                  <WhatsAppButton placement="form" label="Prefer WhatsApp?" />
+                  <WhatsAppButton placement="form" label="Prefer WhatsApp?" service={config.form} />
                 </div>
 
                 <p className="mt-4 text-xs leading-relaxed text-muted">

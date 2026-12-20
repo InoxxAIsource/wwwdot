@@ -231,6 +231,11 @@ export default function PrivacyPage() {
             <li>
               <strong>Vercel</strong>: website hosting and server logs.
             </li>
+            {process.env.SUPABASE_URL && (
+              <li>
+                <strong>Supabase</strong>: storage of enquiries.
+              </li>
+            )}
             <li>
               <strong>Resend</strong>: delivery of enquiry emails.
             </li>
