@@ -277,7 +277,7 @@ export default async function ServicePage({
             Tell us what you are trying to ship.
           </h2>
           <p className="mt-4 max-w-xl text-muted">
-            We reply within one business day, usually with questions and a rough scope.
+            We will reply by email, usually with questions about your scope.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a

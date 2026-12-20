@@ -43,7 +43,7 @@ const FORM: LeadFormConfig = {
       Tell us about your <span className="text-accent">P2P platform.</span>
     </>
   ),
-  intro: 'A few sentences are enough: the assets, payment methods, countries and what exists so far. We aim to respond within one business day.',
+  intro: 'A few sentences are enough: the assets, payment methods, countries and what exists so far. We will reply by email to discuss next steps.',
   messageLabel: 'What do you want to build?',
   messagePlaceholder: 'The market, assets, payment methods, countries and any existing platform or code.',
   messageError: 'Please tell us about the platform you want to build.',

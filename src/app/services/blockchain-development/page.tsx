@@ -43,7 +43,7 @@ const FORM: LeadFormConfig = {
       Tell us about your <span className="text-accent">blockchain project.</span>
     </>
   ),
-  intro: 'A few sentences are enough: what the system should do, which networks you have in mind and what exists so far. We aim to respond within one business day.',
+  intro: 'A few sentences are enough: what the system should do, which networks you have in mind and what exists so far. We will reply by email to discuss next steps.',
   messageLabel: 'What do you want to build?',
   messagePlaceholder: 'The product, the network or networks, who will use it and any contracts or code that already exist.',
   messageError: 'Please tell us about the blockchain project you want to build.',

@@ -41,7 +41,7 @@ export const AUTOMATION_FORM: LeadFormConfig = {
     </>
   ),
   intro:
-    'A few sentences about the process is enough. We aim to respond within one business day, usually with questions.',
+    'A few sentences about the process is enough. We will reply by email, usually with questions.',
   messageLabel: 'What do you want to automate or build?',
   messagePlaceholder: 'The process, the tools involved, and what you would like to change.',
   messageError: 'Please tell us what you want to automate or build.',

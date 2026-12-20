@@ -43,7 +43,7 @@ const FORM: LeadFormConfig = {
       Tell us about your <span className="text-accent">payments.</span>
     </>
   ),
-  intro: 'A few sentences are enough: how you take money today, your providers and countries, and where it hurts. We aim to respond within one business day.',
+  intro: 'A few sentences are enough: how you take money today, your providers and countries, and where it hurts. We will reply by email to discuss next steps.',
   messageLabel: 'What do you want to build or fix?',
   messagePlaceholder: 'Your business model, payment providers, countries, billing and reconciliation pain points.',
   messageError: 'Please tell us about the payment system you want to build.',

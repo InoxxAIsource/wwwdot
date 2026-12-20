@@ -1,50 +1,118 @@
-# Lead funnel: setup steps for the owner
+# Lead funnel: configuration checklist and end-to-end test
 
-The code is built and tested against a mock database and mock email service. It does nothing new until these values exist: without them the form emails the enquiry, as before. The SQL has **not** been run against a real Postgres yet, so step 2 is also its first test.
+Do the TEST/DEV column first. Do not start Production until the Preview test passes and you approve it. Enter keys only in the Supabase, Resend and Vercel dashboards, never in chat.
 
-Enter keys only in the Supabase, Resend and Vercel dashboards, never in chat.
+## 1. Accounts and expected cost
 
-## 1. Email (Resend and DNS)
+Prices read from the providers' pages on 2026-12-20; check them again before paying.
 
-1. Confirm contact@wwwdot.dev receives mail.
-2. In Resend, add and verify wwwdot.dev (SPF, DKIM; add a DMARC record).
-3. In Vercel, add `RESEND_API_KEY` for **Preview**, and `CONTACT_TO` for Preview set to a test inbox.
+| Service | Minimum | Recommended for launch |
+| --- | --- | --- |
+| Vercel | **Pro, $20/month.** Hobby is for "personal or non-commercial use" only (Terms, section 4) | Pro |
+| Supabase | Free: 2 projects, 500 MB each, **pauses after a week of inactivity, no automatic backups** | Pro: from $25/month with daily backups kept 7 days; a second (test) project from $10/month, about $35 in total |
+| Resend | Free: 3,000 emails a month, **100 a day**, 3 domains | Free at first; Pro $20/month for 50,000 |
 
-## 2. Storage (Supabase)
+- Lowest: about **$20/month** (Vercel Pro only, if not already paid).
+- Recommended: about **$55/month** (Vercel Pro, Supabase Pro with two projects). A middle option is Supabase Free for test only and Pro for Production, about $45.
+- Each enquiry sends 2 emails, so the free Resend plan covers about 50 enquiries a day.
 
-1. Create two projects, one for Preview and one for Production, in your chosen region. Turn on two-factor sign-in.
-2. In each, open the SQL editor and run `supabase/migrations/0001_leads.sql`.
-3. In Vercel, add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `CRON_SECRET` (a long random string), separately for Preview and Production. Never prefix them with `NEXT_PUBLIC_`.
-4. Redeploy the Preview.
+I could not see your current Vercel plan.
 
-## 3. Test on Preview
+## 2. Resend verification checklist
 
-1. Send one enquiry from the homepage and one from a service page.
-2. Check: a row appears in `leads` with `delivery_status = sent`, the email arrives, and the reference on screen matches the start of the row ID.
-3. Set a wrong `RESEND_API_KEY`, redeploy, send again: the row shows `failed`. Restore the key, then run the retry job:
+- [ ] `contact@wwwdot.dev` exists and receives mail from an outside address. Name who reads it.
+- [ ] In Resend: Domains, Add domain, `wwwdot.dev`.
+- [ ] Copy the DKIM and SPF records exactly as Resend shows them into your DNS host (`TXT` and `MX` or `CNAME`; do not proxy CNAMEs). Do not replace the MX records your mailbox already uses.
+- [ ] Wait for "Verified" (usually minutes, up to 72 hours).
+- [ ] Add DMARC: `TXT` at `_dmarc`, start with `v=DMARC1; p=none; rua=mailto:contact@wwwdot.dev`.
+- [ ] Create two API keys with sending access only, limited to the domain: one Preview, one Production.
+- [ ] Send a test to Gmail and Outlook; both land in the inbox with SPF, DKIM and DMARC passing.
+- [ ] Turn on two-factor sign-in.
+
+## 3. Database schema
+
+The full script is `supabase/migrations/0001_leads.sql`. It creates one table and three functions.
+
+| Column | Purpose |
+| --- | --- |
+| `id`, `created_at` | Lead ID (reference is its first 8 characters) |
+| `form`, `name`, `email`, `company`, `project_type`, `requirement`, `budget_band`, `timeline` | The enquiry |
+| `attribution`, `referrer`, `page` | Campaign fields, external referrer, submitting page |
+| `submission_id`, `content_hash` | Duplicate protection |
+| `status` | Your follow-up state: new, contacted, qualified, proposal_sent, won, lost, spam |
+| `delivery_status`, `delivery_attempts`, `delivery_error`, `provider_message_id`, `claimed_at` | Notification delivery |
+| `ack_status` | Acknowledgement: sent, failed, skipped |
+| `delete_after` | 24 months, proposed; nothing deletes automatically |
+
+Functions: `insert_lead` (save and de-duplicate), `claim_undelivered` (retry job), `lead_health` (counts).
+
+## 4. Environment variables (Vercel, Settings, Environment Variables)
+
+| Variable | Preview | Production | Secret |
+| --- | --- | --- | --- |
+| `SUPABASE_URL` | test project URL | production project URL | No |
+| `SUPABASE_SERVICE_ROLE_KEY` | test `sb_secret_...` key | production `sb_secret_...` key | **Yes** |
+| `CRON_SECRET` | random, 32+ characters | a different one | **Yes** |
+| `RESEND_API_KEY` | preview key | already set; replace with the restricted key | **Yes** |
+| `CONTACT_TO` | a test inbox | unset (`contact@wwwdot.dev`) | No |
+| `CONTACT_FROM` | unset | unset | No |
+
+Mark secrets as Sensitive. Never prefix any with `NEXT_PUBLIC_`. To make a random secret:
 
 ```powershell
-curl.exe -H "Authorization: Bearer <CRON_SECRET>" https://<preview-host>/api/cron/retry-leads
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-## How it behaves
+## 5. Access controls
 
-| Situation | Result |
-| --- | --- |
-| Normal | Stored, then emailed |
-| Email fails | Retried once at once, then daily at 06:00 UTC, up to 5 attempts |
-| Storage fails | Email is still sent |
-| Both fail | Visitor sees an error and the email address |
-| Double click or retry | Same lead and reference, one email |
+- [ ] Two-factor sign-in on Supabase, Vercel, Resend, GitHub, DNS and the mailbox.
+- [ ] Only you (and named staff) are members of the Supabase organisation.
+- [ ] Row level security is on for `leads`, with no policies. The browser gets no key.
+- [ ] Separate projects and keys for test and production; test data never enters production.
+- [ ] Vercel Preview deployment protection stays on.
+- [ ] Rotate any key that was ever pasted into chat, a ticket or a log.
 
-Vercel runs scheduled jobs on **Production only**.
+## 6. TEST/DEV setup
 
-## Not yet done
+1. Create a Supabase project `wwwdot-leads-test` in your chosen region.
+2. SQL editor: paste and run `supabase/migrations/0001_leads.sql`. It should finish with no error.
+3. Settings, API keys: create a secret key. Copy it straight into Vercel.
+4. Add the Preview variables from section 4, then redeploy the Preview.
+5. Check permissions. With the **publishable** key this must be refused:
 
-- **Alerts:** a lead that exhausts its attempts is only logged. Choose an alert channel. Until then, filter `leads` on `delivery_status = failed`.
-- **WhatsApp:** set `whatsappNumber` in `src/data/site.ts`. The buttons then appear on the homepage and on every service page, including the frozen ones.
-- **Confirmation email to visitors:** not built; awaiting your decision.
-- **Retention:** rows carry a 24-month `delete_after` date, but nothing deletes them until you confirm the period. Delete on request in the Supabase table editor.
-- **GA4:** mark `generate_lead` and `qualified_lead` as key events.
-- **Privacy:** the Supabase entry appears on the privacy page once `SUPABASE_URL` is set at build time. Legal review is still pending.
-- **Attribution:** the referrer and page are those of the submitting page. A visitor's first landing page is not tracked, because that needs browser storage.
+```powershell
+curl.exe "https://<test-ref>.supabase.co/rest/v1/leads?select=id" -H "apikey: <publishable-key>"
+```
+
+## 7. End-to-end test (Preview)
+
+Sign in to Vercel first; the Preview is protected. Use your own addresses.
+
+- [ ] Homepage enquiry: success message with a reference; a row with `delivery_status = sent` and `ack_status = sent`; both emails arrive; the reference matches in all three.
+- [ ] A service page enquiry: same, with the right service named in the acknowledgement.
+- [ ] Press send twice quickly, then resend the same text: one row, one email of each kind.
+- [ ] Open the page with `?utm_source=test`: `attribution` shows it.
+- [ ] Failure: set a wrong Preview `RESEND_API_KEY`, redeploy, send. The row shows `failed`. The health check returns 200 while retries remain.
+- [ ] Recovery: restore the key, redeploy, run the retry job. The row turns `sent`. Vercel cron does not run on Preview, so run it by hand:
+
+```powershell
+curl.exe -H "Authorization: Bearer <CRON_SECRET>" -H "x-vercel-protection-bypass: <bypass-secret>" "https://<preview-host>/api/cron/retry-leads"
+```
+
+- [ ] Health: same command with `/api/cron/lead-health` returns 200. The bypass secret comes from Vercel, Deployment Protection, Protection Bypass for Automation.
+- [ ] Storage failure: set a wrong `SUPABASE_URL`, redeploy, send: the notification email still arrives. Restore it.
+- [ ] Delete the test rows.
+
+## 8. Production (only after your approval)
+
+1. Create `wwwdot-leads-prod` and run the same script.
+2. Add the Production variables.
+3. Merge and deploy (separate approval).
+4. Confirm the cron job appears in Vercel (daily, 06:00 UTC).
+5. Send one live enquiry, check the row and both emails, then delete it.
+
+Rollback: remove `SUPABASE_URL` and redeploy. Forms go back to email only, and stored rows stay.
+
+## Still open
+
+WhatsApp number (`whatsappNumber` in `src/data/site.ts`), retention period, legal details for the privacy policy, and GA4 key events (`generate_lead`, `qualified_lead`).

@@ -16,7 +16,7 @@ Items to settle before the dedicated service pages go to production. Nothing her
 - [x] The unused `Testimonials.tsx` with three unattributed quotes was deleted on 2026-12-18. Add real testimonials only with the speaker's written permission.
 - [x] The "50+ products shipped" and "24/7 direct team access" statistics were removed on 2026-12-18. The homepage now shows only counts taken from the site's own data (16 shipped projects, 15 service areas).
 - [ ] **Public email.** The site now shows contact@wwwdot.dev everywhere (including structured data and llms.txt). Confirm the mailbox exists and is monitored, and that Resend has verified the sending domain.
-- [ ] **"We reply within one business day"** is softened to "We reply by email"; decide whether to state a response time.
+- [x] Response-time promises removed from every page (owner approval, 2026-12-20).
 - [ ] The homepage says "Full codebase handed over", "NDA on request" and "One engineering lead per account". These repeat existing site wording; confirm they match how you contract.
 - [ ] Lead storage: see `docs/lead-storage-proposal.md`. Leads still exist only as emails until a store is approved and built.
 - [ ] The consent banner still names Apollo in its wording (version 2). Apollo stays disabled; decide whether to keep the wording while it is off.

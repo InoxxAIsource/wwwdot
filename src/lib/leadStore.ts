@@ -24,6 +24,10 @@ export type LeadRecord = {
 
 export type StoredLead = LeadRecord & { delivery_attempts: number }
 
+export type AckStatus = 'sent' | 'failed' | 'skipped'
+
+export type Health = { exhausted: number; retrying: number; stuck: number; last_lead_at: string | null }
+
 export type Delivery = {
   delivery_status: 'sent' | 'failed'
   delivery_attempts: number
@@ -43,7 +47,13 @@ export function leadStore() {
       ...init,
       cache: 'no-store',
       signal: AbortSignal.timeout(5000),
-      headers: { apikey: key!, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...init.headers },
+      headers: {
+        apikey: key!,
+        /* New sb_secret_ keys go in apikey only; a legacy JWT key needs both. */
+        ...(key!.startsWith('eyJ') ? { Authorization: `Bearer ${key}` } : {}),
+        'Content-Type': 'application/json',
+        ...init.headers,
+      },
     })
     /* Status only: a database error body can quote the row that caused it. */
     if (!res.ok) throw new Error(`lead store ${res.status}`)
@@ -51,27 +61,31 @@ export function leadStore() {
   }
 
   return {
-    async insert(record: LeadRecord): Promise<{ id: string; duplicate: boolean }> {
+    async insert(record: LeadRecord): Promise<{ id: string; duplicate: boolean; ack_allowed: boolean }> {
       const res = await call('rpc/insert_lead', { method: 'POST', body: JSON.stringify({ p: record }) })
-      const rows = (await res.json()) as { id: string; duplicate: boolean }[]
+      const rows = (await res.json()) as { id: string; duplicate: boolean; ack_allowed: boolean }[]
       if (!rows[0]?.id) throw new Error('lead store returned no row')
       return rows[0]
     },
-    async setDelivery(id: string, delivery: Delivery) {
-      await call(`leads?id=eq.${encodeURIComponent(id)}`, {
-        method: 'PATCH',
-        headers: { Prefer: 'return=minimal' },
-        body: JSON.stringify(delivery),
-      })
+    /* Tried twice: an unrecorded send would be sent again by the retry job. */
+    async update(id: string, patch: Partial<Delivery> & { ack_status?: AckStatus }) {
+      const send = () =>
+        call(`leads?id=eq.${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify(patch),
+        })
+      await send().catch(send)
     },
-    /* Failed sends, and sends left pending by a request that died. */
-    async undelivered(): Promise<StoredLead[]> {
-      const stale = new Date(Date.now() - 10 * 60 * 1000).toISOString()
-      const res = await call(
-        `leads?select=*&delivery_attempts=lt.${MAX_ATTEMPTS}&or=(delivery_status.eq.failed,and(delivery_status.eq.pending,created_at.lt.${stale}))&order=created_at.asc&limit=20`,
-        { method: 'GET' },
-      )
+    /* Failed sends, and sends left pending by a request that died. Rows are
+       locked to this run for 10 minutes, so two runs cannot both send one. */
+    async claimUndelivered(): Promise<StoredLead[]> {
+      const res = await call('rpc/claim_undelivered', { method: 'POST', body: JSON.stringify({ max_attempts: MAX_ATTEMPTS }) })
       return (await res.json()) as StoredLead[]
+    },
+    async health(): Promise<Health> {
+      const res = await call('rpc/lead_health', { method: 'POST', body: JSON.stringify({ max_attempts: MAX_ATTEMPTS }) })
+      return (await res.json()) as Health
     },
   }
 }

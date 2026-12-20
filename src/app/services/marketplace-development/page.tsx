@@ -43,7 +43,7 @@ const FORM: LeadFormConfig = {
       Tell us about your <span className="text-accent">marketplace.</span>
     </>
   ),
-  intro: 'A few sentences are enough: who sells, who buys, what changes hands and what exists so far. We aim to respond within one business day.',
+  intro: 'A few sentences are enough: who sells, who buys, what changes hands and what exists so far. We will reply by email to discuss next steps.',
   messageLabel: 'What do you want to build?',
   messagePlaceholder: 'Who sells, who buys, what they exchange, countries and any existing platform or catalogue.',
   messageError: 'Please tell us about the marketplace you want to build.',

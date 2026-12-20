@@ -59,7 +59,7 @@ const MOBILE_FORM: LeadFormConfig = {
     </>
   ),
   intro:
-    'A few sentences is enough: who uses the app, what it should do and which systems it connects to. We aim to respond within one business day.',
+    'A few sentences is enough: who uses the app, what it should do and which systems it connects to. We will reply by email to discuss next steps.',
   note: `${PRICE_LINE} ${PRICE_NOTE}`,
   messageLabel: 'What should the app do?',
   messagePlaceholder: 'Who uses it, the main things they do, and any backend, dashboard or integrations it needs.',

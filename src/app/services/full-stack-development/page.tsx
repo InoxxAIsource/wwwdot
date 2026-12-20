@@ -41,7 +41,7 @@ const FORM: LeadFormConfig = {
       Tell us what you need <span className="text-accent">engineered.</span>
     </>
   ),
-  intro: 'A new product, a feature set or a system to modernise. We aim to respond within one business day.',
+  intro: 'A new product, a feature set or a system to modernise. We will reply by email to discuss next steps.',
   messageLabel: 'What should we build or fix?',
   messagePlaceholder: 'The product, its users, the current stack if there is one and what is not working.',
   messageError: 'Please tell us what you need built or fixed.',

@@ -6,7 +6,7 @@ import { budgetLabel } from '@/lib/budget'
 import { timelineLabel } from '@/lib/timeline'
 import { LANDING_FORMS } from '@/lib/landingForms'
 import { leadStore, type LeadRecord } from '@/lib/leadStore'
-import { sendLeadEmail, type SendResult } from '@/lib/leadEmail'
+import { sendAcknowledgement, sendLeadEmail, type SendResult } from '@/lib/leadEmail'
 
 /*
   Server-side handling of every enquiry form. Store first, notify second.
@@ -21,11 +21,14 @@ import { sendLeadEmail, type SendResult } from '@/lib/leadEmail'
                           client records no conversion
 */
 
-const EMAIL_RE = /^\S+@\S+\.\S+$/
+/* One address only: no lists, display names or angle brackets, since the
+   acknowledgement is sent to it. */
+const EMAIL_RE = /^[^\s@<>(),;:"\[\]\\]+@[^\s@<>(),;:"\[\]\\]+\.[^\s@<>(),;:"\[\]\\]+$/
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /* See docs/rate-limiting.md: in-memory unless Redis is configured. */
 const limiter = createRateLimiter({ limit: 5, windowSeconds: 600 })
+const ackLimiter = createRateLimiter({ limit: 3, windowSeconds: 86400 })
 
 /* Hidden field name. Deliberately meaningless, so browser autofill does not
    fill it and `company` stays free for a real field. */
@@ -70,6 +73,11 @@ function externalReferrer(value: unknown, req: Request) {
 }
 
 export async function POST(req: Request) {
+  /* A cross-site HTML form cannot send this type without a preflight. */
+  if (!req.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 415 })
+  }
+
   let body: Record<string, unknown>
   try {
     const parsed: unknown = await req.json()
@@ -169,39 +177,52 @@ export async function POST(req: Request) {
   }
 
   let stored = false
+  let ackAllowed = true
   if (store) {
     try {
       const saved = await store.insert(record)
       stored = true
-      /* A retry or double click: same lead, no second email. */
+      /* A retry or double click: same lead, no second email of either kind. */
       if (saved.duplicate) return NextResponse.json({ ok: true, leadId: saved.id })
+      ackAllowed = saved.ack_allowed
     } catch (err) {
       console.error('[contact] could not store lead:', err instanceof Error ? err.message : 'unknown')
     }
   }
 
   let sent: SendResult = await sendLeadEmail(record)
-  let attempts = 1
-  if (!sent.ok && sent.error !== 'not_configured') {
+  let attempts = sent.error === 'not_configured' ? 0 : 1
+  if (!sent.ok && attempts) {
     sent = await sendLeadEmail(record)
     attempts = 2
   }
 
-  if (stored) {
+  /* Recorded even if the insert seemed to fail: a timed-out insert may still
+     have saved the row, and updating a row that is not there does nothing. */
+  const update = async (patch: Parameters<NonNullable<typeof store>['update']>[1]) => {
     try {
-      await store!.setDelivery(record.id, {
-        delivery_status: sent.ok ? 'sent' : 'failed',
-        delivery_attempts: attempts,
-        delivery_error: sent.error,
-        provider_message_id: sent.messageId,
-      })
+      await store?.update(record.id, patch)
     } catch (err) {
-      console.error('[contact] could not record delivery for', record.id, err instanceof Error ? err.message : '')
+      console.error('[contact] could not update lead', record.id, err instanceof Error ? err.message : '')
     }
   }
+  await update({
+    delivery_status: sent.ok ? 'sent' : 'failed',
+    delivery_attempts: attempts,
+    delivery_error: sent.error,
+    provider_message_id: sent.messageId,
+  })
 
   if (!stored && !sent.ok) {
     return NextResponse.json({ error: 'Could not send your message. Please try again.' }, { status: 502 })
+  }
+
+  /* Best effort and never retried later, so a visitor cannot get two. */
+  const recipient = createHash('sha256').update(email.toLowerCase()).digest('hex')
+  if (ackAllowed && (await ackLimiter.check(`ack:${recipient}`)).allowed) {
+    await update({ ack_status: (await sendAcknowledgement(record)) ? 'sent' : 'failed' })
+  } else {
+    await update({ ack_status: 'skipped' })
   }
   return NextResponse.json({ ok: true, leadId: record.id })
 }

@@ -305,7 +305,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             Building something like {p.name}?
           </h2>
           <p className="mt-4 max-w-xl text-muted">
-            We reply within one business day, usually with questions and a rough scope.
+            We will reply by email, usually with questions about your scope.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a

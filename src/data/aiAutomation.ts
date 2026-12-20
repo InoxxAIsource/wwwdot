@@ -21,7 +21,7 @@ export const HERO = {
   eyebrow: 'AI automation for business workflows',
   headline: ['Your business has workflows.', 'We engineer the intelligence.'],
   sub: 'Custom AI agents, intelligent automation and connected software systems engineered around the way your business operates.',
-  note: 'Custom projects typically start around $3,000. We aim to respond within one business day.',
+  note: 'Custom projects typically start around $3,000. We will reply by email to discuss next steps.',
 }
 
 /* The hero panel: a static illustration of one workflow run. */
@@ -191,7 +191,7 @@ export const NEXT = {
   title: 'From enquiry to a written scope',
   steps: [
     { title: 'You send the enquiry', text: 'Tell us what you want to automate. A few sentences is enough.' },
-    { title: 'We reply', text: 'We aim to respond within one business day, usually with questions.' },
+    { title: 'We reply', text: 'We will reply by email, usually with questions.' },
     { title: 'A short discovery call', text: 'We learn how the process runs today and what it touches.' },
     { title: 'A written scope and quote', text: 'A fixed scope and figure before any work begins.' },
   ],

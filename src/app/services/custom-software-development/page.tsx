@@ -37,7 +37,7 @@ const FORM: LeadFormConfig = {
       Tell us how your business <span className="text-accent">runs today.</span>
     </>
   ),
-  intro: 'The process that hurts most, the tools you use now and who needs access. We aim to respond within one business day.',
+  intro: 'The process that hurts most, the tools you use now and who needs access. We will reply by email to discuss next steps.',
   messageLabel: 'What should the system do?',
   messagePlaceholder: 'Your industry, the workflow to fix, current tools and rough number of users.',
   messageError: 'Please tell us about the system you want to build.',

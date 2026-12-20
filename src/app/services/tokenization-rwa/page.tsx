@@ -43,7 +43,7 @@ const FORM: LeadFormConfig = {
       Tell us about your <span className="text-accent">asset platform.</span>
     </>
   ),
-  intro: 'A few sentences are enough: the asset type, who the holders will be, the jurisdictions involved and whether counsel has defined the structure. We aim to respond within one business day.',
+  intro: 'A few sentences are enough: the asset type, who the holders will be, the jurisdictions involved and whether counsel has defined the structure. We will reply by email to discuss next steps.',
   messageLabel: 'What do you want to build?',
   messagePlaceholder: 'The asset type, intended holders, jurisdictions and the state of the legal structure.',
   messageError: 'Please tell us about the platform you want to build.',

@@ -43,7 +43,7 @@ const FORM: LeadFormConfig = {
       Tell us about your <span className="text-accent">DAO.</span>
     </>
   ),
-  intro: 'A few sentences are enough: who the members are, what they decide and how funds should be controlled. We aim to respond within one business day.',
+  intro: 'A few sentences are enough: who the members are, what they decide and how funds should be controlled. We will reply by email to discuss next steps.',
   messageLabel: 'What do you want to build?',
   messagePlaceholder: 'The community, what it decides, the network, the treasury and any existing contracts or tools.',
   messageError: 'Please tell us about the DAO you want to build.',

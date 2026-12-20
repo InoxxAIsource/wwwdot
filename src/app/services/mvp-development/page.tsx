@@ -41,7 +41,7 @@ const FORM: LeadFormConfig = {
       Tell us about your <span className="text-accent">product idea.</span>
     </>
   ),
-  intro: 'A few sentences are enough: who it is for, the problem and what exists so far, even a sketch. We aim to respond within one business day.',
+  intro: 'A few sentences are enough: who it is for, the problem and what exists so far, even a sketch. We will reply by email to discuss next steps.',
   messageLabel: 'What do you want to build?',
   messagePlaceholder: 'The idea, who it is for, what exists today and anything you are unsure about.',
   messageError: 'Please tell us about the product you want to build.',

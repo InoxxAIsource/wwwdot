@@ -58,7 +58,7 @@ const AI_FORM: LeadFormConfig = {
     </>
   ),
   intro:
-    'A few sentences is enough: the decision you want to improve, the data you have and where the result should be used. We aim to respond within one business day.',
+    'A few sentences is enough: the decision you want to improve, the data you have and where the result should be used. We will reply by email to discuss next steps.',
   messageLabel: 'What should the AI system do?',
   messagePlaceholder: 'The decision or task, the data you have, and where the result will be used.',
   messageError: 'Please tell us about the AI project you want to build.',

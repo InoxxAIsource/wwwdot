@@ -68,7 +68,7 @@ const AGENT_FORM: LeadFormConfig = {
     </>
   ),
   intro:
-    'A few sentences is enough: what the agent should do, which systems it touches, and who supervises it. We aim to respond within one business day.',
+    'A few sentences is enough: what the agent should do, which systems it touches, and who supervises it. We will reply by email to discuss next steps.',
   note: PRICE_LINE,
   messageLabel: 'What should the agent do?',
   messagePlaceholder: 'The task, the systems and data involved, and where a person should stay in control.',

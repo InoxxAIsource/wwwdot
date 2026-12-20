@@ -41,7 +41,7 @@ const SAAS_FORM: LeadFormConfig = {
       Tell us about the <span className="text-accent">product.</span>
     </>
   ),
-  intro: 'Who it is for, what they would pay for and what exists today. We aim to respond within one business day.',
+  intro: 'Who it is for, what they would pay for and what exists today. We will reply by email to discuss next steps.',
   messageLabel: 'What should your SaaS product do?',
   messagePlaceholder: 'The customer, the problem, how you expect to charge and anything already built.',
   messageError: 'Please tell us about the SaaS product you want to build.',

@@ -43,7 +43,7 @@ const FORM: LeadFormConfig = {
       Tell us about your <span className="text-accent">protocol.</span>
     </>
   ),
-  intro: 'A few sentences are enough: the mechanism, the assets involved, the network and what exists so far. We aim to respond within one business day.',
+  intro: 'A few sentences are enough: the mechanism, the assets involved, the network and what exists so far. We will reply by email to discuss next steps.',
   messageLabel: 'What do you want to build?',
   messagePlaceholder: 'The mechanism, assets, network and any contracts, models or interfaces that already exist.',
   messageError: 'Please tell us about the protocol you want to build.',
