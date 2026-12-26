@@ -48,7 +48,7 @@ export const ECOSYSTEM = {
       id: 'operate',
       name: 'Serve and operate',
       does: 'Deploy, watch and roll back.',
-      items: [i('AWS', 'Cloud hosting'), i('Vercel', 'Web delivery', 'vercel'), o('ONNX', 'Portable models'), o('MLflow', 'Experiment tracking'), o('GPU inference', 'Accelerated serving'), o('Redis', 'Caching and queues')],
+      items: [i('AWS', 'Cloud hosting'), i('Vercel', 'Web delivery'), o('ONNX', 'Portable models'), o('MLflow', 'Experiment tracking'), o('GPU inference', 'Accelerated serving'), o('Redis', 'Caching and queues')],
     },
   ],
   /* Required notices for marks named in text only. */

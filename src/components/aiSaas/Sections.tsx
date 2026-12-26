@@ -123,7 +123,7 @@ const STACK: { layer: string; does: string; parts: Part[] }[] = [
   { layer: 'Application', does: 'API, jobs and real-time events', parts: [['Node.js', 'portfolio'], ['Python', 'portfolio', 'python'], ['WebSocket', 'portfolio'], ['Docker', 'potential']] },
   { layer: 'Data', does: 'Records, sign-in and caching', parts: [['PostgreSQL', 'portfolio'], ['Supabase', 'portfolio', 'supabase'], ['Redis', 'potential']] },
   { layer: 'AI', does: 'Models behind one interface', parts: [['OpenAI', 'portfolio', 'openai'], ['Anthropic', 'portfolio'], ['Google Gemini', 'portfolio'], ['Hugging Face', 'potential', 'huggingface']] },
-  { layer: 'Money and delivery', does: 'Billing, hosting and release', parts: [['Stripe', 'potential'], ['Razorpay', 'potential'], ['Vercel', 'infrastructure', 'vercel'], ['AWS', 'infrastructure']] },
+  { layer: 'Money and delivery', does: 'Billing, hosting and release', parts: [['Stripe', 'potential'], ['Razorpay', 'potential'], ['Vercel', 'infrastructure'], ['AWS', 'infrastructure']] },
 ]
 const BASIS_TEXT: Record<Basis, string> = { portfolio: 'In our public work', infrastructure: 'Runs our own builds', potential: 'An option we propose' }
 const SCALE: Record<string, string> = { openai: 'scale-[1.9]', figma: 'scale-[2.05]' }

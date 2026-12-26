@@ -122,7 +122,7 @@ const MANIFEST: { key: string; parts: Part[] }[] = [
   { key: 'interface', parts: [['React'], ['Next.js'], ['TypeScript', 'typescript'], ['Figma', 'figma']] },
   { key: 'server', parts: [['Node.js'], ['Python', 'python'], ['REST'], ['WebSocket']] },
   { key: 'data', parts: [['PostgreSQL'], ['Supabase', 'supabase'], ['Redis']] },
-  { key: 'platform', parts: [['AWS'], ['Vercel', 'vercel'], ['Docker']] },
+  { key: 'platform', parts: [['AWS'], ['Vercel'], ['Docker']] },
   { key: 'delivery', parts: [['GitHub'], ['GitHub Actions']] },
   { key: 'services', parts: [['Stripe'], ['Razorpay'], ['OpenAI', 'openai'], ['Mapbox', 'mapbox']] },
 ]

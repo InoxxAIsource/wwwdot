@@ -109,7 +109,7 @@ const MANIFEST: { key: string; parts: Part[] }[] = [
   { key: 'mobile', parts: [['React Native'], ['Expo', 'expo']] },
   { key: 'server', parts: [['Node.js'], ['Python', 'python'], ['PostgreSQL'], ['Supabase', 'supabase']] },
   { key: 'ai', parts: [['OpenAI', 'openai']] },
-  { key: 'delivery', parts: [['GitHub'], ['Vercel', 'vercel'], ['Docker']] },
+  { key: 'delivery', parts: [['GitHub'], ['Vercel'], ['Docker']] },
   { key: 'services', parts: [['Stripe'], ['Razorpay'], ['Mapbox', 'mapbox']] },
 ]
 const SCALE: Record<string, string> = { openai: 'scale-[1.9]', figma: 'scale-[2.05]' }

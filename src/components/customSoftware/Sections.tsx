@@ -72,7 +72,7 @@ const LAYERS: { name: string; plain: string; parts: Part[] }[] = [
   { name: 'What applies your rules', plain: 'Workflows, approvals, permissions, background jobs', parts: [['Node.js'], ['Python', 'python'], ['TypeScript']] },
   { name: 'What connects other systems', plain: 'APIs, events, imports, telephony, payments, maps', parts: [['REST APIs'], ['Webhooks'], ['WebSocket'], ['Mapbox', 'mapbox']] },
   { name: 'Where records live', plain: 'One source of truth, backups, audit history', parts: [['PostgreSQL'], ['Supabase', 'supabase'], ['Redis']] },
-  { name: 'Where it runs', plain: 'Hosting, monitoring and releases, in the region you need', parts: [['AWS'], ['Vercel', 'vercel'], ['Docker']] },
+  { name: 'Where it runs', plain: 'Hosting, monitoring and releases, in the region you need', parts: [['AWS'], ['Vercel'], ['Docker']] },
   { name: 'Where AI helps', plain: 'Reading documents, drafting, search, forecasting, with review', parts: [['OpenAI', 'openai'], ['Anthropic'], ['Google Gemini']] },
 ]
 const SCALE: Record<string, string> = { openai: 'scale-[1.9]', figma: 'scale-[2.05]' }

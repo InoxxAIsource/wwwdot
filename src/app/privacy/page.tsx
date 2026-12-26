@@ -8,17 +8,14 @@ import { CookieSettingsButton } from '@/components/CookieSettingsButton'
 import { businessContact } from '@/data/site'
 
 /*
-  DRAFT. Several facts are still pending and are marked on the page; none may be
-  filled in without confirmation. While pending, the page is not indexed and is
-  left out of the sitemap. When finalised: resolve every <Pending>, remove the
-  draft notice and the `robots` entry, and add /privacy to `routes` in
-  data/site.ts.
+  Describes what the site does: keep it in step with the forms, the contact
+  route, lib/consent.ts and the providers in use. It has not had legal review.
+  The Apollo section is hidden while Apollo is off and still needs that review.
 */
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'How wwwdot.dev handles personal data, cookies and enquiries.',
   alternates: { canonical: '/privacy' },
-  robots: { index: false, follow: true },
 }
 
 function Pending({ children }: { children: ReactNode }) {
@@ -60,41 +57,14 @@ export default function PrivacyPage() {
           Privacy policy
         </h1>
 
-        <div className="mt-8 rounded-2xl border border-accent/40 bg-surface p-6 text-sm leading-relaxed text-muted">
-          <strong className="text-ink">Draft for factual and legal review.</strong> This policy is
-          incomplete and has not been legally approved. Items marked “Pending” are still to be
-          confirmed.
-        </div>
-
-        <p className="mt-8 mb-12">
-          Effective date: <Pending>the production release date, set when this policy goes live</Pending>
-        </p>
+        <p className="mt-8 mb-12">Last updated: 26 December 2026</p>
 
         <Section title="Who is responsible">
           <p>
-            This website, wwwdot.dev, is presented under the wwwdot.dev name and operates from
-            India. Privacy questions go to {mail}.
+            wwwdot is the business name under which this website, wwwdot.dev, is run from India.
+            wwwdot is responsible for the personal data described here. For any privacy question or
+            request, email {mail}.
           </p>
-          <ul>
-            <li>
-              Legal entity or data controller name: <Pending>legal name</Pending>
-            </li>
-            <li>
-              Registered or business postal address: <Pending>postal address</Pending>
-            </li>
-            <li>
-              Registration details, if any: <Pending>registration details</Pending>
-            </li>
-            <li>
-              Governing law: <Pending>governing law</Pending>
-            </li>
-            <li>
-              EU representative requirement: <Pending>to be determined</Pending>
-            </li>
-            <li>
-              UK representative requirement: <Pending>to be determined</Pending>
-            </li>
-          </ul>
         </Section>
 
         <Section title="What we collect">
@@ -143,7 +113,11 @@ export default function PrivacyPage() {
             <strong>If you contact us by email or WhatsApp:</strong> we receive what you send, along
             with your address or number. WhatsApp handles messages under its own terms.
           </p>
-          <p>Please do not send passwords, payment details or other sensitive information.</p>
+          <p>
+            You choose whether to send an enquiry. Without the required fields we cannot receive it
+            through the form, but you can email us instead. Please do not send passwords, payment
+            details or other sensitive information.
+          </p>
         </Section>
 
         <Section title="What happens to an enquiry">
@@ -171,9 +145,18 @@ export default function PrivacyPage() {
               described above and, for analytics, in line with your cookie choice.
             </li>
           </ul>
-          <p>
-            Legal basis for each purpose: <Pending>legal review</Pending>
-          </p>
+          <p>Where the law asks for a legal basis, we rely on:</p>
+          <ul>
+            <li>
+              for enquiries: taking steps you ask for before a possible agreement, and our legitimate
+              interest in answering business enquiries and keeping a record of them;
+            </li>
+            <li>for abuse protection and security: our legitimate interest in keeping the site safe;</li>
+            <li>
+              for analytics cookies: your consent where we ask before setting them, and elsewhere our
+              legitimate interest in understanding how the site is used, until you reject them.
+            </li>
+          </ul>
         </Section>
 
         <Section title="Cookies and analytics">
@@ -300,29 +283,31 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p>
-            The AI agent demonstrations under <code>/aiagent</code> are a separate application. Its
-            data handling: <Pending>review of that application</Pending>
+            The AI agent demonstrations under <code>/aiagent</code> are a separate application that
+            this policy does not cover. Please do not enter personal or confidential information
+            there.
           </p>
           <p>
-            Some of these providers process data outside India and outside your own country.
-            International transfer safeguards: <Pending>legal review</Pending>
+            These providers may process data in the United States and other countries, whose data
+            protection laws may differ from those where you live. You can ask us about this at {mail}.
           </p>
         </Section>
 
         <Section title="How long we keep it">
           <p>
-            Enquiry records and the related emails in our inbox:{' '}
+            We keep enquiry records and the related emails in our inbox for{' '}
             <strong>24 months from the last meaningful contact</strong> about the enquiry, meaning the
             last message or conversation between you and us. An automatic acknowledgement does not
-            count. <Pending>approval of this proposed period</Pending>
+            count. A different period applies where privacy or other law requires it.
           </p>
           <p>
-            Deletion is not automated yet. We review enquiries manually once a month and delete those
-            past the period. You can ask us to delete yours sooner. Copies in our providers’ logs and
+            Deletion is not automated. We review enquiries manually once a month and delete those past
+            the period. You can ask us to delete yours sooner. Copies in our providers’ logs and
             backups follow their own retention periods.
           </p>
           <p>
-            Analytics data retention: <Pending>confirm the Google Analytics setting</Pending>
+            Google Analytics keeps data linked to visitors and events for no more than 14 months.
+            Summarised reports may be kept longer.
           </p>
         </Section>
 

@@ -175,22 +175,6 @@ export const BRAND_ASSETS: Record<string, BrandAsset> = {
     sha256: 'eb9ffcd100ad26228a578100ba7cbfc5b383e4995338d122abdc6a3b4d210ed3',
     verified: VERIFIED_MOBILE,
   },
-  vercel: {
-    key: 'vercel',
-    name: 'Vercel',
-    file: 'vercel-symbol-white.svg',
-    width: 115,
-    height: 100,
-    source: 'https://vercel.com/geist/brands',
-    original: 'vercel-symbol-white.svg',
-    variant: 'Vercel symbol, white (for dark backgrounds; symbol is for places where several brands’ icons are shown)',
-    conditions:
-      'Vercel brand guidelines: unmodified; not more prominent than our own name; not in our business, product or domain name; attribution statement required.',
-    attribution:
-      'Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates in the US and other countries.',
-    sha256: 'b9d0609118db4332f29e69efae32a8992136e3396a556c24467222992d5b6ead',
-    verified: VERIFIED_MOBILE,
-  },
   mapbox: {
     key: 'mapbox',
     name: 'Mapbox',
@@ -243,6 +227,7 @@ export const TEXT_TILE_REASONS: Record<string, string> = {
     'Trademark guidelines: use only as specifically permitted and in materials Anthropic approves beforehand; assets are supplied on request. No public kit.',
   'Google (Gemini)':
     'Google brand rules reserve its logo for approved partners and restrict product icons used as a primary element. No Gemini kit open to third parties.',
+  Vercel: 'Logo permission is not confirmed. Name used as text only.',
   xAI: 'Brand guidelines page could not be read (blocked to automated access) and no public asset kit was found. Terms permit use only to refer accurately to the company.',
   DeepSeek: 'Terms of service require permission before using logos or prominent brand features. No public brand kit.',
   'Meta (Llama)':

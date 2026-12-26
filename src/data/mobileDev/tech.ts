@@ -85,7 +85,7 @@ export const TECH_LAYERS: TechLayer[] = [
           { name: 'PostgreSQL', role: 'Relational data', basis: 'portfolio' },
           { name: 'Supabase', role: 'Database and auth', basis: 'portfolio', brand: 'supabase' },
           { name: 'Redis®', role: 'Cache and queues', basis: 'infrastructure' },
-          { name: 'Vercel', role: 'Hosting', basis: 'infrastructure', brand: 'vercel' },
+          { name: 'Vercel', role: 'Hosting', basis: 'infrastructure' },
           { name: 'AWS', role: 'Cloud', basis: 'infrastructure' },
           { name: 'Firebase', role: 'Mobile backend', basis: 'potential' },
         ],

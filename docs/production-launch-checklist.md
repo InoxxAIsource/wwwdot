@@ -1,6 +1,6 @@
 # Production launch checklist
 
-Status 2026-12-26: **technically ready; waiting on the owner's decisions below.** Keys go only into provider dashboards or files outside this repository (it is public).
+Status 2026-12-26: **ready to merge; waiting on the owner’s final approval.** Keys go only into provider dashboards or files outside this repository (it is public).
 
 ## Completed
 
@@ -16,18 +16,25 @@ Status 2026-12-26: **technically ready; waiting on the owner's decisions below.*
 - [x] Production secret key rotated: new key saved in Vercel Production, old key revoked (owner). Vercel shows the variable updated before the latest redeploy. The stored value cannot be read, and `main` does not use Supabase, so the live enquiry after launch is its first real proof.
 - [x] 2026-12-26, after rotation: live site still `main` `bb719cf` (`dpl_8Moz8AaQu7EHRQEkjX4jQVpJDnXd`, READY); redesign on Preview only. No Production runtime errors. Production database read-only check: 0 leads, schema and permissions unchanged.
 
+## Owner decisions (2026-12-26)
+
+- Supabase stays on Free.
+- Enquiries are kept 24 months from the last meaningful contact, subject to privacy law. The owner reviews monthly and deletes by hand. Go by last contact, not the `delete_after` column (which counts from receipt).
+- Revised NDA, code ownership, support and custody wording approved.
+- Vercel logo replaced with a text tile; other verified logos kept.
+- All 15 service pages and Google Analytics kept. Apollo, advertising and new integrations stay disabled.
+
 ## Open before launch
 
-- [ ] Privacy policy (rewritten from the implemented funnel; draft, unindexed, not legally approved): supply the details below, approve 24-month retention from last meaningful contact, and complete factual and legal review.
-  - Legal entity or controller name; postal address; registration details; governing law.
-  - Whether EU and UK representatives are required, and who they are.
-  - Legal basis per purpose; international transfer safeguards; effective date.
-  - Google Analytics data retention setting (Admin, Data collection and modification, Data retention), and whether Google signals is on.
-  - Data handling of the separate `/aiagent` application.
-- [ ] Until deletion is automated: monthly manual retention review.
-- [ ] Final visual approval of the pages and go-ahead to merge.
-- [ ] Confirm the revised wording (no fixed scope, weekly demos, automatic support window, NDA or ownership commitments; these are now "as agreed in writing").
-- [ ] Logos: the Vercel symbol needs written permission or should become text only (recommended). Re-check TypeScript branding terms.
+- [ ] Final approval to merge and deploy.
+
+## Legal follow-ups (not verified by a lawyer)
+
+- State the legal name behind "wwwdot" in the privacy policy (a registered entity, or the individual who runs it). EU and UK law expects it.
+- Confirm the data processing terms of Supabase, Vercel, Resend and Google, which carry the international transfer safeguards.
+- Review the legal bases written in the policy.
+- India's DPDP Rules notice duties are reported to start in May 2027; review the policy and forms before then.
+- Check that Google Analytics is a standard property, and whether Google signals is on.
 
 ## Merge and deploy (after approval)
 
