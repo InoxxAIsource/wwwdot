@@ -26,15 +26,15 @@ Status 2026-12-26: **ready to merge; waiting on the owner’s final approval.** 
 
 ## Open before launch
 
-- [ ] Final approval to merge and deploy.
+- [x] Final approval to merge and deploy (owner, 2026-12-26).
 
 ## Legal follow-ups (not verified by a lawyer)
 
-- State the legal name behind "wwwdot" in the privacy policy (a registered entity, or the individual who runs it). EU and UK law expects it.
+- Done: the policy names M Tauheed as the individual operating under the wwwdot brand.
 - Confirm the data processing terms of Supabase, Vercel, Resend and Google, which carry the international transfer safeguards.
 - Review the legal bases written in the policy.
 - India's DPDP Rules notice duties are reported to start in May 2027; review the policy and forms before then.
-- Check that Google Analytics is a standard property, and whether Google signals is on.
+- Check the Google Analytics retention setting and whether Google signals is on.
 
 ## Merge and deploy (after approval)
 

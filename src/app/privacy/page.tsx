@@ -61,9 +61,9 @@ export default function PrivacyPage() {
 
         <Section title="Who is responsible">
           <p>
-            wwwdot is the business name under which this website, wwwdot.dev, is run from India.
-            wwwdot is responsible for the personal data described here. For any privacy question or
-            request, email {mail}.
+            This website, wwwdot.dev, is owned and operated by M Tauheed, an individual based in India
+            who operates under the wwwdot brand. M Tauheed is responsible for the personal data
+            described here. For any privacy question or request, email {mail}.
           </p>
         </Section>
 
@@ -306,8 +306,9 @@ export default function PrivacyPage() {
             backups follow their own retention periods.
           </p>
           <p>
-            Google Analytics keeps data linked to visitors and events for no more than 14 months.
-            Summarised reports may be kept longer.
+            How long Google Analytics keeps its data depends on the settings of our Analytics account
+            and on Google’s own terms. You can ask us about the current setting. The browser cookies
+            described above can last up to two years.
           </p>
         </Section>
 
