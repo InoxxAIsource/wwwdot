@@ -12,6 +12,9 @@ Status 2026-12-26: **technically ready; waiting on the owner's decisions below.*
 - [x] Vercel variables: Production has `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`, `RESEND_API_KEY`; Preview (feature branch only) has those four names plus `CONTACT_TO`. All sensitive; values not readable.
 - [x] Branch contains current `main`, the security updates, 15 dedicated service pages, the new homepage and the tested lead funnel. Dependency audit: 0 findings.
 - [x] Apollo disabled in code. No Google Ads tag. Google Analytics 4 is already live on the current site.
+- [x] Production Data API confirmed by the owner: HTTP 200, empty array.
+- [x] Production secret key rotated: new key saved in Vercel Production, old key revoked (owner). Vercel shows the variable updated before the latest redeploy. The stored value cannot be read, and `main` does not use Supabase, so the live enquiry after launch is its first real proof.
+- [x] 2026-12-26, after rotation: live site still `main` `bb719cf` (`dpl_8Moz8AaQu7EHRQEkjX4jQVpJDnXd`, READY); redesign on Preview only. No Production runtime errors. Production database read-only check: 0 leads, schema and permissions unchanged.
 
 ## Open before launch
 
@@ -22,7 +25,6 @@ Status 2026-12-26: **technically ready; waiting on the owner's decisions below.*
   - Google Analytics data retention setting (Admin, Data collection and modification, Data retention), and whether Google signals is on.
   - Data handling of the separate `/aiagent` application.
 - [ ] Until deletion is automated: monthly manual retention review.
-- [ ] Confirm the Production Data API is enabled with `public` exposed.
 - [ ] Final visual approval of the pages and go-ahead to merge.
 - [ ] Confirm the revised wording (no fixed scope, weekly demos, automatic support window, NDA or ownership commitments; these are now "as agreed in writing").
 - [ ] Logos: the Vercel symbol needs written permission or should become text only (recommended). Re-check TypeScript branding terms.
@@ -30,7 +32,7 @@ Status 2026-12-26: **technically ready; waiting on the owner's decisions below.*
 ## Merge and deploy (after approval)
 
 1. Confirm `main` is still at `bb719cf` and the branch is a fast-forward of it.
-2. Current Production deployment, the rollback target: `dpl_7GDWJWFuLJBymcZGC7cUyxjRvesn`. Re-check it before merging.
+2. Current Production deployment, the rollback target: `dpl_8Moz8AaQu7EHRQEkjX4jQVpJDnXd`. Re-check it before merging.
 3. `git push origin feat/paid-traffic-foundations:main` (fast-forward, no force). Vercel deploys automatically.
 4. Wait for READY; confirm the commit matches.
 
