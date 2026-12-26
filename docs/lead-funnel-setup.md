@@ -77,7 +77,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ## 6. TEST/DEV setup
 
 1. Create a Supabase project `wwwdot-leads-test` in your chosen region.
-2. SQL editor: paste and run `supabase/migrations/0001_leads.sql`. It should finish with no error.
+2. SQL editor: paste and run `supabase/migrations/0001_leads.sql`, then `0002_leads_revoke_truncate.sql`. Both should finish with no error.
 3. Settings, API keys: create a secret key. Copy it straight into Vercel.
 4. Add the Preview variables from section 4, then redeploy the Preview.
 5. Check permissions. With the **publishable** key this must be refused:
