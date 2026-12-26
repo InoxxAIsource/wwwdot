@@ -1,6 +1,6 @@
 # Production launch checklist
 
-Status 2026-12-26: **launched.** Open: owner confirms the two test emails, runs the health command and approves deleting the test lead. Keys go only into provider dashboards or files outside this repository (it is public).
+Status 2026-12-26: **launched; Production end-to-end PASS. Website development is frozen.** Keys go only into provider dashboards or files outside this repository (it is public).
 
 ## Completed
 
@@ -24,10 +24,6 @@ Status 2026-12-26: **launched.** Open: owner confirms the two test emails, runs 
 - Vercel logo replaced with a text tile; other verified logos kept.
 - All 15 service pages and Google Analytics kept. Apollo, advertising and new integrations stay disabled.
 
-## Open before launch
-
-- [x] Final approval to merge and deploy (owner, 2026-12-26).
-
 ## Legal follow-ups (not verified by a lawyer)
 
 - Done: the policy names M Tauheed as the individual operating under the wwwdot brand.
@@ -41,7 +37,16 @@ Status 2026-12-26: **launched.** Open: owner confirms the two test emails, runs 
 - `main` fast-forwarded from `bb719cf` to `f5b293c`; Production `dpl_DPfhdim47EuoXBQ6N4kBHk2eroXX` READY. Rollback target: `dpl_8Moz8AaQu7EHRQEkjX4jQVpJDnXd`.
 - 19 pages at 390 and 1280 px, 36 internal links and the mobile menu: passed.
 - One synthetic lead `68c72b40-7289-4e8d-bc62-d6fa4b6e653a` (reference 68C72B40): stored with attribution and referrer; notification and acknowledgement accepted by Resend.
-- Cron: 401 without or with a wrong secret; retry job run from Vercel returned 200. Health 200 not yet run. No runtime errors.
+- Cron: 401 without or with a wrong secret; retry job run from Vercel returned 200. Owner-run health check: HTTP 200, ok true, 0 exhausted, 0 retrying, 0 stuck. No runtime errors.
+- Owner confirmed both emails arrived. The test lead was verified and deleted (approved); 0 leads remain, database health counts zero, schema and permissions unchanged.
+
+**Production end-to-end: PASS**, with these limits:
+- Analytics traffic was blocked during testing, so live analytics events are unverified.
+- The retry job had nothing to retry in Production; failure and retry were tested on Preview and locally.
+- A live send failure and a storage outage were not forced in Production.
+- The retry job was run by hand; its 06:00 UTC schedule has not yet been observed.
+- Mobile was checked at an emulated width, not on a physical device.
+- Rejection of the revoked key rests on the owner's confirmation.
 
 ## Merge and deploy (after approval)
 
