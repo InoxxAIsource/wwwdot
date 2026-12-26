@@ -95,7 +95,7 @@ export const CONTENT: ServiceContent = {
     ],
   },
   engagement: { eyebrow: 'Engagement models', title: 'Three ways to work together, none with a price list.', intro: ENGAGEMENT_INTRO, models: modelsFor('Governance rules are already agreed.', 'The community is still settling its rules.', 'The DAO is live and evolving.') },
-  ownership: { eyebrow: 'Ownership and custody', title: 'Your DAO, your keys.', items: ownershipFor({ k: 'Keys and permissions', v: 'Signer, admin and upgrade permissions belong to your DAO or its multisig. We do not hold keys or treasury funds.' }) },
+  ownership: { eyebrow: 'Ownership and custody', title: 'Your DAO, your keys.', items: ownershipFor({ k: 'Keys and permissions', v: 'Signer, admin and upgrade permissions belong to your DAO or its multisig. Holding keys or treasury funds is not part of our service.' }) },
   work: {
     eyebrow: 'Related work',
     title: 'Public projects from our work page.',

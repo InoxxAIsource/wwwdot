@@ -94,7 +94,7 @@ export const CONTENT: ServiceContent = {
     ],
   },
   engagement: { eyebrow: 'Engagement models', title: 'Three ways to work together, none with a price list.', intro: ENGAGEMENT_INTRO, models: modelsFor('Providers, flows and reports are already defined.', 'You are replacing manual steps one flow at a time.', 'The system is live and needs steady improvement.') },
-  ownership: { eyebrow: 'Ownership', title: 'You own what we build.', items: ownershipFor({ k: 'Provider accounts and keys', v: 'Merchant accounts and API credentials are in your name. We never hold your funds or settle money through our accounts.' }) },
+  ownership: { eyebrow: 'Ownership', title: 'Ownership, set out in writing.', items: ownershipFor({ k: 'Provider accounts and keys', v: 'Merchant accounts and API credentials are in your name. Holding your funds or settling money through our accounts is not part of our service.' }) },
   work: {
     eyebrow: 'Related work',
     title: 'Public projects from our work page.',

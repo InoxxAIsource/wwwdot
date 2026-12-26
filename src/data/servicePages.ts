@@ -157,7 +157,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: 'How much does it cost to build an AI SaaS platform?',
-        a: 'Cost follows scope. An AI SaaS MVP is the most common engagement and typically runs 4 to 8 weeks; a full platform runs 2 to 4 months. wwwdot.dev fixes scope and figure after a discovery call, before work begins.',
+        a: 'Cost follows scope. An AI SaaS MVP is the most common engagement and is roughly 4 to 8 weeks, and a full platform 2 to 4 months, as estimates rather than guarantees. wwwdot.dev proposes a written scope and figure after a discovery call, before work begins.',
       },
       {
         q: 'How do you handle AI costs in a SaaS product?',
@@ -165,7 +165,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Do we own the code?',
-        a: 'Yes. Clients receive the full codebase with documentation, and can take it in-house or continue on a retainer.',
+        a: 'Code ownership, handover and documentation are set out in the written agreement for each project. Afterwards you can take it in-house or continue on a retainer.',
       },
     ],
     related: ['ai-development', 'mvp-development', 'ai-agent-development'],

@@ -61,8 +61,9 @@ export default function PrivacyPage() {
         </h1>
 
         <div className="mt-8 rounded-2xl border border-accent/40 bg-surface p-6 text-sm leading-relaxed text-muted">
-          <strong className="text-ink">Draft.</strong> This policy is incomplete and has not had
-          legal review. Items marked “Pending” are still to be confirmed.
+          <strong className="text-ink">Draft for factual and legal review.</strong> This policy is
+          incomplete and has not been legally approved. Items marked “Pending” are still to be
+          confirmed.
         </div>
 
         <p className="mt-8 mb-12">
@@ -98,17 +99,40 @@ export default function PrivacyPage() {
 
         <Section title="What we collect">
           <p>
-            <strong>When you send an enquiry:</strong> your name, work email address, company, the
-            project you want to discuss, a budget range and your message, where the form asks for
-            them. The homepage form currently asks for name, email, project type and message; the
-            company and budget fields apply to forms that ask for them. If your page address
-            contains campaign parameters (such as <code>utm_source</code>) or a Google click
-            identifier (such as <code>gclid</code>), they are sent with the enquiry. A random
-            reference number is created for each enquiry.
+            <strong>Homepage enquiry form.</strong> Your email address and a description of what you
+            need are required. Your name, company, project type, budget range and timeline are
+            optional.
           </p>
           <p>
-            <strong>To limit abuse:</strong> a one-way hash of your network address is held for
-            about 10 minutes to restrict repeated submissions.
+            <strong>Forms on service pages.</strong> Your name, work email address, company, budget
+            range and a description of your project are required.
+          </p>
+          <p>
+            <strong>Sent with an enquiry from either form:</strong>
+          </p>
+          <ul>
+            <li>the page of this site you submitted from;</li>
+            <li>
+              the referring website, if you arrived from another site: its address and path, without
+              any query parameters;
+            </li>
+            <li>
+              campaign values in the page address at the moment you send, if present:{' '}
+              <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>,{' '}
+              <code>utm_term</code>, <code>utm_content</code>, <code>gclid</code>, <code>gbraid</code>{' '}
+              and <code>wbraid</code>. These are not saved in cookies or browser storage.
+            </li>
+          </ul>
+          <p>
+            <strong>Created by us for each enquiry:</strong> a reference number, the time received, a
+            one-way fingerprint of your email, form and message used to spot a repeated submission,
+            and the status of the related emails.
+          </p>
+          <p>
+            <strong>To limit abuse:</strong> one-way hashes are held in server memory, of your network
+            address for about 10 minutes and of your email address for up to a day. Recent enquiries
+            are also counted to limit automated emails. The forms include a hidden field to catch
+            automated spam.
           </p>
           <p>
             <strong>When you browse:</strong> our hosting provider processes technical request data
@@ -116,19 +140,35 @@ export default function PrivacyPage() {
             described below.
           </p>
           <p>
-            <strong>If you contact us on WhatsApp or by email:</strong> we receive what you send,
-            along with your number or address. WhatsApp handles messages under its own terms.
+            <strong>If you contact us by email or WhatsApp:</strong> we receive what you send, along
+            with your address or number. WhatsApp handles messages under its own terms.
           </p>
+          <p>Please do not send passwords, payment details or other sensitive information.</p>
+        </Section>
+
+        <Section title="What happens to an enquiry">
+          <ul>
+            <li>It is saved in our database.</li>
+            <li>
+              A notification with the details you sent is emailed to our inbox. If sending fails, it
+              is tried again automatically.
+            </li>
+            <li>
+              We aim to send one automatic acknowledgement to the address you gave, with a reference
+              number, the service and next steps. It does not repeat your message, and it does not add
+              you to a mailing list. It may not be sent where sending limits apply or delivery fails.
+            </li>
+          </ul>
         </Section>
 
         <Section title="Why we use it">
           <ul>
             <li>To respond to your enquiry and hold project discussions with you.</li>
-            <li>To protect the form against spam and abuse.</li>
+            <li>To protect the forms against spam and abuse.</li>
             <li>To run and secure the website.</li>
             <li>
-              Analytics and attribution: to measure visits and enquiries, including which
-              campaigns they came from, in line with your cookie choice.
+              To understand which pages and campaigns lead to visits and enquiries, using the values
+              described above and, for analytics, in line with your cookie choice.
             </li>
           </ul>
           <p>
@@ -146,7 +186,9 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Accept:</strong> Google Analytics may set cookies such as <code>_ga</code> and{' '}
-              <code>_ga_*</code>, which can last up to two years, to recognise repeat visits.
+              <code>_ga_*</code>, which can last up to two years, to recognise repeat visits. Google’s
+              advertising consent signals are also set to granted, although this site does not
+              currently load a Google Ads tag.
             </li>
             <li>
               <strong>Reject:</strong> consent is set to denied and we remove Google cookies
@@ -162,8 +204,9 @@ export default function PrivacyPage() {
           </ul>
           <p>
             {APOLLO_ENABLED && 'Accept also allows the Apollo tracker described below. '}Your choice is saved in your
-            browser’s local storage for 12 months. We do not send your
-            name, email address, phone number or message to analytics.
+            browser’s local storage for 12 months. When an enquiry is sent, analytics receives an event
+            with its random reference number, the form used and the budget range. We do not send your
+            name, email address, company or message to analytics.
           </p>
           <p className="[&_button]:text-accent [&_button]:underline [&_button]:underline-offset-2">
             Change or withdraw your choice: <CookieSettingsButton />
@@ -229,18 +272,18 @@ export default function PrivacyPage() {
         <Section title="Who processes data for us">
           <ul>
             <li>
-              <strong>Vercel</strong>: website hosting and server logs.
-            </li>
-            {process.env.SUPABASE_URL && (
-              <li>
-                <strong>Supabase</strong>: storage of enquiries.
-              </li>
-            )}
-            <li>
-              <strong>Resend</strong>: delivery of enquiry emails.
+              <strong>Vercel</strong>: website hosting, the server code that handles enquiries, and
+              server logs.
             </li>
             <li>
-              <strong>Google</strong>: analytics and our email service.
+              <strong>Supabase</strong>: the database that stores enquiries, hosted in the United
+              States.
+            </li>
+            <li>
+              <strong>Resend</strong>: delivery of the notification and acknowledgement emails.
+            </li>
+            <li>
+              <strong>Google</strong>: Google Analytics, and the email service for our inbox.
             </li>
             {APOLLO_ENABLED && (
               <li>
@@ -261,14 +304,22 @@ export default function PrivacyPage() {
             data handling: <Pending>review of that application</Pending>
           </p>
           <p>
-            International transfers and safeguards: <Pending>legal review</Pending>
+            Some of these providers process data outside India and outside your own country.
+            International transfer safeguards: <Pending>legal review</Pending>
           </p>
         </Section>
 
         <Section title="How long we keep it">
           <p>
-            Enquiries and related emails: kept for 24 months.{' '}
-            <Pending>whether the 24 months run from receipt or from last contact</Pending>
+            Enquiry records and the related emails in our inbox:{' '}
+            <strong>24 months from the last meaningful contact</strong> about the enquiry, meaning the
+            last message or conversation between you and us. An automatic acknowledgement does not
+            count. <Pending>approval of this proposed period</Pending>
+          </p>
+          <p>
+            Deletion is not automated yet. We review enquiries manually once a month and delete those
+            past the period. You can ask us to delete yours sooner. Copies in our providers’ logs and
+            backups follow their own retention periods.
           </p>
           <p>
             Analytics data retention: <Pending>confirm the Google Analytics setting</Pending>

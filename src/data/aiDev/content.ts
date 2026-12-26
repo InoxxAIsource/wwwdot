@@ -167,7 +167,7 @@ export const LIFECYCLE = {
     { name: 'Feasibility', body: 'A simple baseline and a go or no-go.', get: 'A baseline result' },
     { name: 'Model selection', body: 'Integrate, adapt or build, chosen on evidence.', get: 'A recommended approach' },
     { name: 'Prototype', body: 'A working version on your own data.', get: 'A tested prototype' },
-    { name: 'Development', body: 'Pipelines, features, APIs and interfaces.', get: 'Working software, weekly' },
+    { name: 'Development', body: 'Pipelines, features, APIs and interfaces.', get: 'Working software to review' },
     { name: 'Evaluation', body: 'Held-out tests, failure cases and thresholds.', get: 'An evaluation report' },
     { name: 'Integration', body: 'Connected to your systems and review steps.', get: 'A system in your workflow' },
     { name: 'Deployment', body: 'Cloud, private or edge, with rollback rules.', get: 'A released service' },
@@ -253,7 +253,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'How long does an AI project take?',
-    a: 'It depends on the approach and the data. Integrating an existing model can reach a working prototype in weeks. Custom systems take longer because data preparation and evaluation dominate. We commit to a timeline after discovery and show working software as we go.',
+    a: 'It depends on the approach and the data. Integrating an existing model can reach a working prototype in weeks. Custom systems take longer because data preparation and evaluation dominate. We give a written estimate after discovery and show working software as we go.',
   },
 ]
 

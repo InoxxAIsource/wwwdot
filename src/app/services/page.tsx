@@ -85,8 +85,8 @@ export default function ServicesHub() {
             AI engineering services
           </h1>
           <p className="mt-7 text-lg leading-relaxed text-muted md:text-xl">
-            Five disciplines, each backed by products already running in production. The
-            engineers who architect the system are the ones who ship it.
+            AI, software and blockchain services. Scope, architecture and build are planned
+            together.
           </p>
         </header>
 

@@ -143,13 +143,13 @@ export const WORK = {
 
 export const FAQ_ITEMS = [
   { q: 'How much does it cost to build an AI SaaS platform?', a: 'Cost follows scope: the number of roles, integrations, billing rules and how much the AI features have to do. We fix scope and figure after a discovery call, before work begins.' },
-  { q: 'How long does an AI SaaS MVP take?', a: 'An AI SaaS MVP typically runs 4 to 8 weeks and a full platform 2 to 4 months. Regulated data, enterprise single sign-on or many integrations add time.' },
+  { q: 'How long does an AI SaaS MVP take?', a: 'As a rough guide, not a guarantee, an AI SaaS MVP runs 4 to 8 weeks and a full platform 2 to 4 months. Regulated data, enterprise single sign-on or many integrations add time.' },
   { q: 'What is multi-tenant architecture?', a: 'One running product serves many customers, each of whom sees only their own data. It can be done with shared tables, a schema per customer or a database per customer, and the choice affects cost, isolation and how you upgrade.' },
   { q: 'Which billing models can you implement?', a: 'Flat subscriptions, per-seat, tiered, usage or credit based, and combinations of these, with trials, proration, invoices, taxes handled by the payment provider and recovery of failed payments.' },
   { q: 'How do you handle AI costs in a SaaS product?', a: 'Model usage is metered per customer from the start. Plan limits, caching, shorter context and routing simple work to cheaper models keep cost within what each plan charges.' },
   { q: 'Can you add AI features to our existing SaaS?', a: 'Yes. We look at your data model, permissions and billing first, so a new AI feature respects tenant boundaries and has a cost limit.' },
   { q: 'Can you take over an existing codebase?', a: 'Often, after a review of the code, data model and deployment. We tell you what can be kept and what should be replaced before quoting.' },
-  { q: 'Do we own the code?', a: 'Yes. You receive the full codebase with documentation, and can take it in-house or continue with us.' },
+  { q: 'Do we own the code?', a: 'Code ownership, handover and documentation are set out in the written agreement for each project. Afterwards you can take it in-house or continue with us.' },
 ]
 
 export const PROVES = 'Sample product, sample data. Plans and prices inside the Studio belong to the fictional product, not to our services. Nothing is stored or sent.'

@@ -28,7 +28,7 @@ export const BENEFITS = {
     { area: 'Rules and approvals', before: 'Depend on who happens to be working.', after: 'Limits, approvals and blocks are applied by the system.' },
     { area: 'Knowing where you stand', before: 'A report assembled at month end.', after: 'Live figures, traceable to the records behind them.' },
     { area: 'Growing', before: 'More staff to copy data between tools.', after: 'New branches, products and markets added as configuration where possible.' },
-    { area: 'Ownership', before: 'Per-user licences and a roadmap you do not control.', after: 'Your code and your data, changed when your business changes.' },
+    { area: 'Ownership', before: 'Per-user licences and a roadmap you do not control.', after: 'Code and data terms set in your agreement, changed when your business changes.' },
   ],
 }
 
@@ -59,7 +59,7 @@ export const DECIDE = {
   options: [
     { name: 'Buy', when: 'Your process is standard and a mature product already fits it.', cost: 'Fast to start. Licences grow with headcount.' },
     { name: 'Extend', when: 'A product covers most of the work, and a few steps or integrations are your own.', cost: 'Lower build cost. Bounded by the vendor’s limits.' },
-    { name: 'Build', when: 'The way you work is the advantage, or no product handles your rules and volumes.', cost: 'Higher first cost. You own it and set the roadmap.' },
+    { name: 'Build', when: 'The way you work is the advantage, or no product handles your rules and volumes.', cost: 'Higher first cost. You set the roadmap.' },
   ],
 }
 
@@ -93,7 +93,7 @@ export const FAQ_ITEMS = [
   { q: 'Can you replace our current system without losing data?', a: 'We map and migrate the data, check record counts and totals, and can run both systems side by side until the figures agree. What can be moved depends on what your current system lets you export.' },
   { q: 'Can it connect to the tools we already use?', a: 'Usually, where they offer an API, webhooks or file exports. We check each integration during discovery and tell you where a vendor limits what is possible.' },
   { q: 'Do you work with companies outside your country?', a: 'Yes, we work remotely. Time-zone overlap, currencies, languages and where data must be stored are agreed at the start.' },
-  { q: 'Who owns the software and the data?', a: 'You do. You receive the source code and documentation, and your data stays exportable.' },
+  { q: 'Who owns the software and the data?', a: 'Ownership of the software and data is set out in the written agreement, along with the handover of source code and documentation. We design your data to stay exportable.' },
   { q: 'How do you protect sensitive records?', a: 'Role-based access checked on the server, audit history, encrypted connections, backups and least-privilege access for our own team. Specific regulatory duties are agreed for your sector.' },
   { q: 'What happens after launch?', a: 'We can monitor, maintain and extend it, or hand it to your own team with documentation.' },
 ]

@@ -148,7 +148,7 @@ export const WHY_CUSTOM = {
     ['Auditability', 'Limited history', 'Inputs, tool calls and outcomes recorded'],
     ['Reliability', 'Behaviour you cannot inspect or test', 'Evaluation sets, monitoring, cost limits and a rollback path'],
     ['Scale', 'Priced and limited per seat', 'Designed for your volumes'],
-    ['Ownership', 'A subscription you rent', 'You receive the source code and documentation'],
+    ['Ownership', 'A subscription you rent', 'Source code and documentation handed over as agreed in writing'],
   ],
 }
 
@@ -156,11 +156,11 @@ export const PROCESS_STEPS = [
   { n: '01', title: 'Discovery', line: 'We define the outcome, the systems involved and what ships first.' },
   { n: '02', title: 'Workflow mapping', line: 'Every step, exception and handover written down before any code.' },
   { n: '03', title: 'Prototype', line: 'A working slice of the workflow you can react to early.' },
-  { n: '04', title: 'Build', line: 'Weekly demos of working software, not status reports.' },
+  { n: '04', title: 'Build', line: 'Demos of working software at agreed intervals.' },
   { n: '05', title: 'Integrations', line: 'Connected to your tools with scoped credentials and clear limits.' },
   { n: '06', title: 'Testing', line: 'Edge cases, failures and approval paths exercised on purpose.' },
   { n: '07', title: 'Production deployment', line: 'Launched with monitoring and a rollback path.' },
-  { n: '08', title: 'Support', line: 'A support window after launch, then a handover or a retainer.' },
+  { n: '08', title: 'Support', line: 'Any support window agreed in writing, then a handover or a retainer.' },
 ]
 
 export const FIT = {
@@ -182,7 +182,7 @@ export const FIT = {
   shapes: [
     { title: 'One workflow first', text: 'The usual starting point. One process, built properly, then extended.' },
     { title: 'A connected system', text: 'Several workflows and integrations behind one operations layer.' },
-    { title: 'Ongoing support', text: 'A support window after launch, with an optional retainer.' },
+    { title: 'Ongoing support', text: 'A support window or retainer after launch, as agreed in writing.' },
   ],
 }
 
@@ -193,14 +193,14 @@ export const NEXT = {
     { title: 'You send the enquiry', text: 'Tell us what you want to automate. A few sentences is enough.' },
     { title: 'We reply', text: 'We will reply by email, usually with questions.' },
     { title: 'A short discovery call', text: 'We learn how the process runs today and what it touches.' },
-    { title: 'A written scope and quote', text: 'A fixed scope and figure before any work begins.' },
+    { title: 'A written scope and quote', text: 'A written scope and figure before any work begins.' },
   ],
 }
 
 export const FAQ_ITEMS = [
   {
     q: 'How much does a custom AI automation project cost?',
-    a: 'Cost follows scope. Typical custom projects start around $3,000. We give a fixed scope and figure after a discovery call, before any work begins.',
+    a: 'Cost follows scope. Typical custom projects start around $3,000. We give a written scope and figure after a discovery call, before any work begins.',
   },
   {
     q: 'How long does it take?',
@@ -220,7 +220,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Who owns the source code?',
-    a: 'You do. Clients receive the full codebase with documentation, and ownership terms are written into the agreement.',
+    a: 'Code ownership, handover and documentation are set out in the written agreement for each project.',
   },
   {
     q: 'Can we start with one workflow?',
@@ -228,7 +228,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Do you provide ongoing support?',
-    a: 'Yes. Projects include a support window after launch, and you can then take the system in-house or continue on a retainer.',
+    a: 'Support after launch is agreed in writing for each project. You can take the system in-house or continue on a retainer.',
   },
   {
     q: 'Can an agent work over WhatsApp?',
@@ -252,6 +252,6 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'What happens to our data?',
-    a: 'That depends on the design. Before building, we document which data the system touches, who can access it and which model providers are involved. We sign an NDA before technical discussions if you prefer.',
+    a: 'That depends on the design. Before building, we document which data the system touches, who can access it and which model providers are involved. If you need an NDA, tell us before sharing confidential details so its terms can be agreed first.',
   },
 ]

@@ -114,7 +114,7 @@ export const CONTENT: ServiceContent = {
     title: 'Your platform, your permissions.',
     items: [
       { k: 'The code', v: 'You receive the repository with history, tests and documentation. Rights are set out in the written agreement.' },
-      { k: 'Issuer and admin permissions', v: 'Issuer, admin and upgrade permissions belong to you or your authorised entities. We do not hold keys, assets or investor funds.' },
+      { k: 'Issuer and admin permissions', v: 'Issuer, admin and upgrade permissions belong to you or your authorised entities. Holding keys, assets or investor funds is not part of our service.' },
       { k: 'Investor data', v: 'Personal data is processed under your policies and the providers you select; we design for minimal exposure.' },
       { k: 'Licences', v: 'Open-source libraries keep their own licences and are listed. This page is a description, not a contract.' },
     ],

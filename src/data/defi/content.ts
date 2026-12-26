@@ -66,7 +66,7 @@ export const CONTENT: ServiceContent = {
   },
   scope: {
     eyebrow: 'Commitments and limits',
-    title: 'What we promise, and what nobody can.',
+    title: 'What the work includes, and what nobody can promise.',
     intro: 'Financial code attracts attackers and exaggeration in equal measure. We avoid the second.',
     keepTitle: 'What we commit to',
     keep: ['Scenario and attack tests for each market and control', 'Written parameters with the reasoning behind each', 'Coordination of independent review before value is at stake', 'Operator runbooks for pausing, upgrading and responding'],
@@ -113,7 +113,7 @@ export const CONTENT: ServiceContent = {
     title: 'Your protocol, your keys.',
     items: [
       { k: 'The code', v: 'You receive the repository with history, tests, scenario models and documentation. Rights are set out in the written agreement.' },
-      { k: 'Admin rights and funds', v: 'Admin, upgrade and treasury permissions belong to you or your multi-signature wallet or governance. We never take custody of funds.' },
+      { k: 'Admin rights and funds', v: 'Admin, upgrade and treasury permissions belong to you or your multi-signature wallet or governance. Custody of funds is not part of our service.' },
       { k: 'Parameters and models', v: 'The scenarios and reasoning behind each parameter are part of what you receive.' },
       { k: 'Licences', v: 'Open-source libraries keep their own licences and are listed. This page is a description, not a contract.' },
     ],

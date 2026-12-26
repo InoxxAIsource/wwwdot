@@ -201,7 +201,7 @@ export default async function ServicePage({
             advertises the gap. Honest omission beats a hollow section. */}
         {work.length > 0 && (
         <section className="mt-24 border-t border-line pt-14">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Shipped work</h2>
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Selected work</h2>
           <p className="mt-4 max-w-2xl text-muted">
             Products already built and running, not concept pieces.
           </p>

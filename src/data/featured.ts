@@ -95,7 +95,7 @@ export const featured: Featured[] = [
     name: 'QuantOS',
     tagline: 'Trade smarter. Powered by AI.',
     story:
-      'Institutional-grade quant research in the browser. Strategies are composed visually, validated against a decade of tick history, and read by an AI engine that works the tape like a desk analyst before a dollar is at risk.',
+      'Quant research in the browser. Strategies are composed visually, validated against historical market data, and read by an AI engine that works the tape like a desk analyst before a dollar is at risk.',
     role: 'Product Design & Full-Stack',
     industry: 'Quantitative Finance',
     year: '2026',

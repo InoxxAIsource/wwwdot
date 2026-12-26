@@ -129,7 +129,7 @@ export const services = [
        so the card aliases to it rather than renaming and 404ing that URL */
     pageSlug: 'blockchain-development',
     title: 'Blockchain & Smart Contracts',
-    blurb: 'Audited patterns, gas-optimized code.',
+    blurb: 'Established patterns, gas-aware code.',
     icon: 'Blocks',
     items: [
       'Token development (ERC20, BEP20)',
@@ -273,7 +273,7 @@ export const faqs = [
 export const projects = [
   { name: 'FactoryOS', desc: 'Industrial OS coordinating robotic assembly, vision and maintenance in real time.', stack: ['Next.js', 'IoT', 'Python'] },
   { name: 'AUREN', desc: 'Luxury fashion house editorial with campaign films and seasonal lookbooks.', stack: ['Next.js', 'GSAP', 'Sanity'] },
-  { name: 'QuantOS', desc: 'Institutional-grade AI quant research, backtesting and execution platform.', stack: ['React', 'WebSocket', 'Python'] },
+  { name: 'QuantOS', desc: 'AI quant research, backtesting and execution platform.', stack: ['React', 'WebSocket', 'Python'] },
   { name: 'ORCHESTRA Console', desc: 'Live multi-agent network for routing, inspecting and tracing agent runs.', stack: ['React', 'WebSocket', 'D3.js'] },
   { name: 'HYPE Terminal', desc: 'Pro crypto DEX trading terminal with real-time charts and on-chain execution.', stack: ['React', 'WebSocket', 'Web3'] },
   { name: 'GeoIQ', desc: 'SaaS that measures brand visibility inside AI search.', stack: ['React', 'PostgreSQL', 'OpenAI'] },

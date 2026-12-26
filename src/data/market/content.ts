@@ -97,7 +97,7 @@ export const CONTENT: ServiceContent = {
     ],
   },
   engagement: { eyebrow: 'Engagement models', title: 'Three ways to work together, none with a price list.', intro: ENGAGEMENT_INTRO, models: modelsFor('The marketplace model and rules are clear.', 'You want to prove one side before building the rest.', 'The marketplace is live and growing.') },
-  ownership: { eyebrow: 'Ownership', title: 'You own what we build.', items: ownershipFor({ k: 'Your data and payouts', v: 'Seller, buyer and order data stay in your database. Payouts run through provider accounts in your name.' }) },
+  ownership: { eyebrow: 'Ownership', title: 'Ownership, set out in writing.', items: ownershipFor({ k: 'Your data and payouts', v: 'Seller, buyer and order data stay in your database. Payouts run through provider accounts in your name.' }) },
   work: {
     eyebrow: 'Related work',
     title: 'Public projects from our work page.',

@@ -16,7 +16,7 @@ const steps: Step[] = [
   {
     n: '03',
     title: 'Engineer & iterate',
-    line: 'Weekly demos with working software. You see progress, not promises.',
+    line: 'Demos of working software at agreed intervals. You see progress as it happens.',
   },
   {
     n: '04',

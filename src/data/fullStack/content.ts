@@ -131,5 +131,5 @@ export const FAQ_ITEMS = [
   { q: 'Can you modernise a legacy system without downtime?', a: 'Usually by replacing it in stages, moving one capability at a time behind a router with a way back. Some database changes still need a planned maintenance window.' },
   { q: 'How do you secure applications?', a: 'Server-side permission checks, validated input, encrypted connections, managed secrets, rate limits, dependency updates and audit logs. Regulatory duties for your sector are agreed separately.' },
   { q: 'Do you provide maintenance after launch?', a: 'Yes. Monitoring, fixes, updates and performance work can continue with us, or we hand over with documentation.' },
-  { q: 'Who owns the code?', a: 'You do. You receive the repository, documentation and access to the infrastructure accounts.' },
+  { q: 'Who owns the code?', a: 'Ownership is set out in the written agreement, together with the handover of the repository, documentation and infrastructure access.' },
 ]

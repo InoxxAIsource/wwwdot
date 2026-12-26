@@ -69,7 +69,7 @@ export const CONTENT: ServiceContent = {
   },
   scope: {
     eyebrow: 'Commitments and limits',
-    title: 'What we promise, and what nobody can.',
+    title: 'What the work includes, and what nobody can promise.',
     intro: 'Blockchain work is easy to oversell. These are the boundaries we work inside.',
     keepTitle: 'What we commit to',
     keep: ['A written specification of behaviour before contracts are built', 'Tests that include failure and attack cases, handed over with the code', 'Coordination of independent review for value-holding contracts', 'Documentation another engineer can take over'],
@@ -116,7 +116,7 @@ export const CONTENT: ServiceContent = {
     title: 'Your code, your keys.',
     items: [
       { k: 'The code', v: 'You receive the repository with history, tests and documentation. The assignment of rights is set out in the written agreement.' },
-      { k: 'Keys and admin rights', v: 'Deployer, admin and upgrade permissions are held by you or your multi-signature wallet. We do not keep custody of keys or funds.' },
+      { k: 'Keys and admin rights', v: 'Deployer, admin and upgrade permissions are held by you or your multi-signature wallet. Custody of keys or funds is not part of our service.' },
       { k: 'Accounts', v: 'Node providers, indexing and hosting accounts are opened in your name.' },
       { k: 'Licences', v: 'Open-source libraries keep their own licences and are listed. This page is a description, not a contract.' },
     ],
@@ -134,7 +134,7 @@ export const CONTENT: ServiceContent = {
   faq: [
     { q: 'Do you build on EVM and non-EVM chains?', a: 'Primarily EVM networks and Layer 2 rollups. For other ecosystems we assess fit first, and say plainly if a specialist is needed for part of the work.' },
     { q: 'Will you guarantee the contracts are secure?', a: 'No one can. We follow reviewed patterns, test attack cases, use static analysis and arrange independent audits for value-holding code, which reduces risk but does not remove it.' },
-    { q: 'Do you hold our keys or funds?', a: 'No. Deployer and admin permissions sit with you or your multi-signature wallet. We never take custody.' },
+    { q: 'Do you hold our keys or funds?', a: 'No. Deployer and admin permissions sit with you or your multi-signature wallet. Custody is not part of our service.' },
     { q: 'What does it cost and how long does it take?', a: 'There is no price list and we do not quote dates before the scope is known. After discovery you receive a written scope and figure before work begins.' },
     { q: 'Can you integrate with the wallet our users already have?', a: 'Yes. We build connection and signing flows for common wallets and test them on the networks you target.' },
     { q: 'How do you handle price feeds and other oracle data?', a: 'Feeds are checked for staleness and sensible bounds, and the contract has a defined, tested behaviour for when data is missing or wrong.' },

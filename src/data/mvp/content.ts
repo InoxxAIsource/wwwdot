@@ -37,7 +37,7 @@ export const OUTCOMES = {
     { say: 'Test the idea, not the feature list.', why: 'We start from the riskiest assumption and build only what is needed to find out whether it holds.' },
     { say: 'Spending follows evidence.', why: 'Each stage ends with something you can put in front of users or investors, so the next decision is better informed.' },
     { say: 'Nothing is built twice.', why: 'Prototype work and production code are kept apart, and the production code starts on foundations you can keep.' },
-    { say: 'You stay in control.', why: 'You see working software as it grows, own the code and accounts, and can change direction between stages.' },
+    { say: 'You stay in control.', why: 'You see working software as it grows, have the code and account terms in writing, and can change direction between stages.' },
   ],
 }
 
@@ -124,10 +124,10 @@ export const ENGAGEMENT = {
 
 export const OWNERSHIP = {
   eyebrow: 'Source-code ownership',
-  title: 'You own what we build.',
+  title: 'Ownership, set out in writing.',
   items: [
     { k: 'The code', v: 'You receive the repository with its history, and documentation that lets another engineer take over.' },
-    { k: 'The accounts', v: 'Domain, hosting, database, payment and app-store accounts are opened in your name, so nobody can hold your product hostage, including us.' },
+    { k: 'The accounts', v: 'Domain, hosting, database, payment and app-store accounts are intended to be opened in your name, with access set out in the written agreement.' },
     { k: 'The licences', v: 'Open-source libraries keep their own licences and are listed. Third-party services are billed to you under their own terms.' },
     { k: 'The paperwork', v: 'The assignment of rights is set out in the written agreement before work begins. This page is a description, not a contract.' },
   ],
@@ -152,7 +152,7 @@ export const FAQ_ITEMS = [
   { q: 'I am not technical. Can I still work with you?', a: 'Yes. We explain choices in plain language, write decisions down and show working software rather than documents, so you can judge progress without reading code.' },
   { q: 'Can you help validate the idea before building?', a: 'Yes. Discovery and prototype testing are designed to find out whether the problem is real before engineering starts. We cannot guarantee that demand exists; the aim is to find out cheaply.' },
   { q: 'Will we have to rewrite it if it works?', a: 'It should not need to be thrown away. Prototype work is kept separate from production code, and the data model, sign-in and release process are chosen to keep working as use grows. Any product still needs refactoring over time.' },
-  { q: 'Who owns the code?', a: 'You do. You receive the repository, documentation and access to the accounts the product runs on. The assignment of rights is set out in the written agreement.' },
+  { q: 'Who owns the code?', a: 'Ownership and the assignment of rights are set out in the written agreement, together with the handover of the repository, documentation and account access.' },
   { q: 'Can you build AI features, a mobile app or a marketplace as an MVP?', a: 'Yes. The Launch Studio above shows how each choice changes the first release. Marketplaces and apps for several platforms carry more scope, which is why we usually start with one side or one platform.' },
   { q: 'Can you prepare a product for investors?', a: 'We can build a demonstration product with a polished, reliable path and a clear note on what is real and what is simulated. We do not raise funds, introduce investors or promise a funding result.' },
   { q: 'What happens after launch?', a: 'We review usage and feedback with you and decide the next step together. You can continue with us, hand over to your own team or stop.' },

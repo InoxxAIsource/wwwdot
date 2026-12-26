@@ -8,6 +8,6 @@ export const ENGAGEMENT_INTRO = 'Cost follows scope. Every figure is given in wr
 export const ownershipFor = (extra: { k: string; v: string }) => [
   { k: 'The code', v: 'You receive the repository with its history, tests and documentation. The assignment of rights is set out in the written agreement.' },
   extra,
-  { k: 'The accounts', v: 'Hosting, database, provider and developer accounts are opened in your name, so nobody can hold your product hostage, including us.' },
+  { k: 'The accounts', v: 'Hosting, database, provider and developer accounts are intended to be opened in your name, with access set out in the written agreement.' },
   { k: 'The licences', v: 'Open-source libraries keep their own licences and are listed. Third-party services are billed to you under their own terms. This page is a description, not a contract.' },
 ]

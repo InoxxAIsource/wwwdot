@@ -15,8 +15,7 @@ function CompactFooter() {
           <div>
             <Wordmark className="text-[22px] text-ink" />
             <p className="mt-4 max-w-xs text-sm text-muted">
-              AI engineering studio. Custom AI agents and automation systems, built to production
-              standard.
+              AI engineering studio. Custom AI agents and automation systems.
             </p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-12 gap-y-3 text-sm">

@@ -15,10 +15,17 @@ Status 2026-12-26: **technically ready; waiting on the owner's decisions below.*
 
 ## Open before launch
 
-- [ ] Privacy policy: finalise, or accept publishing it as a visible, unindexed draft.
+- [ ] Privacy policy (rewritten from the implemented funnel; draft, unindexed, not legally approved): supply the details below, approve 24-month retention from last meaningful contact, and complete factual and legal review.
+  - Legal entity or controller name; postal address; registration details; governing law.
+  - Whether EU and UK representatives are required, and who they are.
+  - Legal basis per purpose; international transfer safeguards; effective date.
+  - Google Analytics data retention setting (Admin, Data collection and modification, Data retention), and whether Google signals is on.
+  - Data handling of the separate `/aiagent` application.
+- [ ] Until deletion is automated: monthly manual retention review.
 - [ ] Confirm the Production Data API is enabled with `public` exposed.
 - [ ] Final visual approval of the pages and go-ahead to merge.
-- [ ] Owner acceptance of the open wording and brand items in `pre-launch-checklist.md`.
+- [ ] Confirm the revised wording (no fixed scope, weekly demos, automatic support window, NDA or ownership commitments; these are now "as agreed in writing").
+- [ ] Logos: the Vercel symbol needs written permission or should become text only (recommended). Re-check TypeScript branding terms.
 
 ## Merge and deploy (after approval)
 

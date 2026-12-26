@@ -95,7 +95,7 @@ export const CONTENT: ServiceContent = {
     ],
   },
   engagement: { eyebrow: 'Engagement models', title: 'Three ways to work together, none with a price list.', intro: ENGAGEMENT_INTRO, models: modelsFor('The rules and trade flows are already defined.', 'You are still learning which markets and methods matter.', 'The platform is live and needs steady improvement.') },
-  ownership: { eyebrow: 'Ownership', title: 'You own what we build.', items: ownershipFor({ k: 'Funds and custody', v: 'Where custody is needed, it sits with regulated providers you select and contract with. We do not hold your users’ funds.' }) },
+  ownership: { eyebrow: 'Ownership', title: 'Ownership, set out in writing.', items: ownershipFor({ k: 'Funds and custody', v: 'Where custody is needed, it sits with regulated providers you select and contract with. Holding your users’ funds is not part of our service.' }) },
   work: {
     eyebrow: 'Related work',
     title: 'Public projects from our work page.',
