@@ -128,3 +128,26 @@ Keep the test project and Preview variables for later runs. A free project pause
 
 - The daily cron schedule itself runs only on Production; test 7 exercises the same job by hand.
 - Production database, variables, merge and deploy: each needs separate approval (`lead-funnel-setup.md`, section 8).
+
+## Results: 2026-12-26, Preview at commit `daed968`: PASS
+
+| Check | Result |
+| --- | --- |
+| Preview deployment ready, writing to the test project | Pass |
+| Variables: Preview only, this branch only | Pass |
+| Homepage and service page submissions, stored with attribution and reference | Pass |
+| Notification and acknowledgement emails | Pass: owner confirmed all arrived |
+| Duplicates: double click, resend, two database connections, two web requests | Pass |
+| Retry of a failed lead and of two stalled leads | Pass |
+| Data API without a valid key, cron addresses without the secret | Pass: 401 |
+| Health: 200 when healthy, 503 with an exhausted lead | Pass |
+| TRUNCATE revoked from the server role (`0002`) | Pass |
+| Test records deleted, objects and permissions unchanged, 0 leads | Pass |
+| Health after cleanup, over HTTP | Pass: 200, nothing retrying, stuck or exhausted |
+
+### Testing limitations
+
+- A live send was not forced to fail; the retry test used a failed lead created in the database. The failure path in the contact route is covered by local tests against mock services.
+- Storage failure (test 9) was not run on Preview; it is covered by the local mock tests.
+- The Data API was not tried with the real publishable key; public-role denial was verified in the database.
+- The daily cron schedule runs only on Production; the job was triggered by hand.
