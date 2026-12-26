@@ -1,5 +1,7 @@
 # Lead funnel: configuration checklist and end-to-end test
 
+For the step-by-step Preview setup and tests, follow [lead-funnel-e2e-test.md](lead-funnel-e2e-test.md).
+
 Do the TEST/DEV column first. Do not start Production until the Preview test passes and you approve it. Enter keys only in the Supabase, Resend and Vercel dashboards, never in chat.
 
 ## 1. Accounts and expected cost
@@ -53,7 +55,7 @@ Functions: `insert_lead` (save and de-duplicate), `claim_undelivered` (retry job
 | `SUPABASE_URL` | test project URL | production project URL | No |
 | `SUPABASE_SERVICE_ROLE_KEY` | test `sb_secret_...` key | production `sb_secret_...` key | **Yes** |
 | `CRON_SECRET` | random, 32+ characters | a different one | **Yes** |
-| `RESEND_API_KEY` | preview key | already set; replace with the restricted key | **Yes** |
+| `RESEND_API_KEY` | preview key | already set and working; leave unchanged | **Yes** |
 | `CONTACT_TO` | a test inbox | unset (`contact@wwwdot.dev`) | No |
 | `CONTACT_FROM` | unset | unset | No |
 
