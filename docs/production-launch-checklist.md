@@ -1,6 +1,6 @@
 # Production launch checklist
 
-Status 2026-12-26: **ready to merge; waiting on the owner’s final approval.** Keys go only into provider dashboards or files outside this repository (it is public).
+Status 2026-12-26: **launched.** Open: owner confirms the two test emails, runs the health command and approves deleting the test lead. Keys go only into provider dashboards or files outside this repository (it is public).
 
 ## Completed
 
@@ -35,6 +35,13 @@ Status 2026-12-26: **ready to merge; waiting on the owner’s final approval.** 
 - Review the legal bases written in the policy.
 - India's DPDP Rules notice duties are reported to start in May 2027; review the policy and forms before then.
 - Check the Google Analytics retention setting and whether Google signals is on.
+
+## Launch record (2026-12-26)
+
+- `main` fast-forwarded from `bb719cf` to `f5b293c`; Production `dpl_DPfhdim47EuoXBQ6N4kBHk2eroXX` READY. Rollback target: `dpl_8Moz8AaQu7EHRQEkjX4jQVpJDnXd`.
+- 19 pages at 390 and 1280 px, 36 internal links and the mobile menu: passed.
+- One synthetic lead `68c72b40-7289-4e8d-bc62-d6fa4b6e653a` (reference 68C72B40): stored with attribution and referrer; notification and acknowledgement accepted by Resend.
+- Cron: 401 without or with a wrong secret; retry job run from Vercel returned 200. Health 200 not yet run. No runtime errors.
 
 ## Merge and deploy (after approval)
 
