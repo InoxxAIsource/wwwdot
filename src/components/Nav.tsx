@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Wordmark } from './Wordmark'
 import { serviceGroups } from '@/data/serviceGroups'
 
@@ -42,6 +43,12 @@ export function Nav({
   const trigger = useRef<HTMLButtonElement>(null)
   const [onLight, setOnLight] = useState(false)
   const hasMenu = navLinks === links
+  /* Every page but the homepage leads with a way back to it. The extra link and
+     the longer button labels do not fit a tablet-width bar, so those pages keep
+     the drawer until lg, and nothing in their bar may wrap. */
+  const inner = usePathname() !== '/'
+  const items = inner ? [{ label: 'Home', href: '/' }, ...navLinks] : navLinks
+  const nowrap = inner ? 'whitespace-nowrap ' : ''
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const menuBtn = useRef<HTMLButtonElement>(null)
@@ -154,7 +161,7 @@ export function Nav({
       >
         <div className="mx-auto flex max-w-[1600px] items-center gap-6 px-6 py-5 md:px-12">
         {/* Brand */}
-        <a href={base || '#'} aria-label="wwwdot.dev, home" className={`shrink-0 ${ink}`}>
+        <a href="/" aria-label="wwwdot.dev, home" className={`shrink-0 ${ink}`}>
           <Wordmark className="text-[22px]" />
         </a>
 
@@ -167,8 +174,8 @@ export function Nav({
         </p>
 
         {/* Links */}
-        <nav className="ml-auto hidden items-center gap-8 md:flex">
-          {navLinks.map((l) =>
+        <nav className={`ml-auto hidden items-center gap-8 ${inner ? 'lg:flex' : 'md:flex'}`}>
+          {items.map((l) =>
             hasMenu && l.label === SERVICES_LABEL ? (
               <div key={l.href} ref={menuRef}>
                 <button
@@ -177,7 +184,7 @@ export function Nav({
                   aria-expanded={menuOpen}
                   aria-controls="services-menu"
                   onClick={() => setMenuOpen((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 text-sm transition-colors duration-300 hover:text-accent ${
+                  className={`${nowrap}inline-flex items-center gap-1.5 text-sm transition-colors duration-300 hover:text-accent ${
                     onLight ? 'text-black/70' : 'text-muted'
                   }`}
                 >
@@ -228,7 +235,7 @@ export function Nav({
             <a
               key={l.href}
               href={to(l.href)}
-              className={`text-sm transition-colors duration-300 hover:text-accent ${
+              className={`${nowrap}text-sm transition-colors duration-300 hover:text-accent ${
                 onLight ? 'text-black/70' : 'text-muted'
               }`}
             >
@@ -238,11 +245,11 @@ export function Nav({
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 md:ml-0">
+        <div className={`ml-auto flex items-center gap-3 ${inner ? 'lg:ml-0' : 'md:ml-0'}`}>
           <a
             href={to(cta.href)}
             data-cursor="hover"
-            className="group hidden items-center gap-2 rounded-full border border-accent px-5 py-2.5 text-sm font-semibold text-accent transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-accent hover:text-bg active:translate-y-0 sm:inline-flex"
+            className={`${nowrap}group hidden items-center gap-2 rounded-full border border-accent px-5 py-2.5 text-sm font-semibold text-accent transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-accent hover:text-bg active:translate-y-0 sm:inline-flex`}
           >
             {cta.label}
             <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -263,7 +270,7 @@ export function Nav({
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className={`grid size-10 shrink-0 place-items-center rounded-full border backdrop-blur transition-colors duration-500 hover:border-accent/60 md:hidden ${
+            className={`grid size-10 shrink-0 place-items-center rounded-full border backdrop-blur transition-colors duration-500 hover:border-accent/60 ${inner ? 'lg:hidden' : 'md:hidden'} ${
               onLight ? 'border-black/15 bg-white/70 text-black' : 'border-line bg-bg/80 text-ink'
             }`}
           >
@@ -293,7 +300,7 @@ export function Nav({
           is inert: hidden from assistive tech and its links take no keyboard
           focus, even though it stays in the DOM for the transition. */}
       <div
-        className={`absolute inset-x-0 top-full pt-2 md:hidden ${
+        className={`absolute inset-x-0 top-full pt-2 ${inner ? 'lg:hidden' : 'md:hidden'} ${
           open ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
         inert={!open}
@@ -309,7 +316,7 @@ export function Nav({
             open ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
           }`}
         >
-          {navLinks.map((l) =>
+          {items.map((l) =>
             hasMenu && l.label === SERVICES_LABEL ? (
               <details key={l.href} className="group rounded-xl">
                 <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 text-base text-muted transition-colors hover:bg-accent-soft hover:text-ink [&::-webkit-details-marker]:hidden">
