@@ -28,6 +28,14 @@ const SERVICE_SUBJECTS: Record<string, string> = {
   'dao-governance': 'a DAO',
 }
 
+/* Which service a page is about, from its address: 'home', a service's form key,
+   or undefined for every other page. */
+export function serviceFromPath(path: string): string | undefined {
+  if (path === '/') return 'home'
+  const slug = path === '/ai-automation' ? 'ai-automation' : /^\/services\/([^/]+)$/.exec(path)?.[1]
+  return slug && slug in SERVICE_SUBJECTS ? slug : undefined
+}
+
 export function whatsAppMessage(service: string | undefined, fallback: string) {
   const subject = service ? SERVICE_SUBJECTS[service] : undefined
   return subject ? `Hi, I found wwwdot.dev and I’d like to discuss ${subject}.` : fallback

@@ -44,6 +44,12 @@ export function trackQualifiedLead({
   once('qualified_lead', leadId, { form_name: form, budget_band: budgetBand })
 }
 
-export function trackWhatsAppClick(placement: WhatsAppPlacement) {
-  gtag('event', 'whatsapp_click', { placement })
+/*
+  A click that opens WhatsApp, not an enquiry: it never sends generate_lead.
+  The path carries no query string (and is not named page_path, which gtag folds
+  into its own page fields instead of sending as a parameter). Neither the number nor the message text
+  is sent. Consent Mode applies to it like every other event.
+*/
+export function trackWhatsAppClick(placement: WhatsAppPlacement, service: string | undefined, pagePath: string) {
+  gtag('event', 'whatsapp_click', { placement, service: service ?? 'other', click_page_path: pagePath })
 }

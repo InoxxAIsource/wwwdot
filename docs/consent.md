@@ -64,7 +64,7 @@ not load the tag until Accept).
 |---|---|---|---|
 | `generate_lead` | API returns a lead ID | `lead_id`, `transaction_id`, `form_name` | Homepage and `/ai-automation` forms |
 | `qualified_lead` | Enquiry with a budget range of $3,000 or more (preliminary, budget-based signal, not proof of a qualified sale). The homepage form sends it too, since its budget field is optional and defaults to "Not sure yet", which does not qualify | `lead_id`, `transaction_id`, `form_name`, `budget_band` | Homepage, `/ai-automation` and service-page forms |
-| `whatsapp_click` | WhatsApp button click | `placement` (`hero`, `cta`, `form`, `floating`) | Buttons hidden until a number is set |
+| `whatsapp_click` | WhatsApp button click (not an enquiry) | `placement` (`hero`, `cta`, `form`, `floating`), `service` (`home` or a service key), `click_page_path` | Homepage and the 15 service pages |
 
 Each lead event fires once per lead ID. Marking key events in GA4 and importing
 them into Google Ads are account changes and have not been made.

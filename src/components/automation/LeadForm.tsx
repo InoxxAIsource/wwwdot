@@ -314,7 +314,7 @@ export function LeadForm({ config = AUTOMATION_FORM }: { config?: LeadFormConfig
                   >
                     {status === 'sending' ? 'Sending…' : 'Send enquiry'}
                   </button>
-                  <WhatsAppButton placement="form" label="Prefer WhatsApp?" service={config.form} />
+                  <WhatsAppButton placement="form" label="Prefer WhatsApp?" />
                 </div>
 
                 <p className="mt-4 text-xs leading-relaxed text-muted">

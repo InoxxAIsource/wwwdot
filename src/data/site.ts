@@ -71,9 +71,9 @@ export const org = {
 */
 export const businessContact = {
   email: 'contact@wwwdot.dev',
-  /* With country code, e.g. "+<code><number>". Left empty until the final
-     number is confirmed; every WhatsApp button stays hidden. */
-  whatsappNumber: '' as string,
+  /* WhatsApp Business number, with country code. It is public: it appears in
+     every wa.me link. Setting it to '' hides every WhatsApp button. */
+  whatsappNumber: '+919711811123' as string,
   whatsappMessage:
     'Hi, I found wwwdot.dev and I’d like to discuss an AI automation/software project.',
 }

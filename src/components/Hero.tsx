@@ -56,6 +56,7 @@ export function Hero() {
 
   return (
     <section
+      id="hero"
       ref={root}
       className="relative flex min-h-[100svh] flex-col justify-start overflow-hidden md:justify-end"
     >

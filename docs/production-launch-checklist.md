@@ -73,4 +73,4 @@ Stop and report before rolling back.
 - Rate limiting is in memory and best effort.
 - Free Resend plan: 100 emails a day, shared with Preview.
 - Nothing deletes old enquiries automatically.
-- WhatsApp buttons stay hidden until a number is set.
+- WhatsApp buttons open a chat with the business number. Chats do not reach Supabase or Resend.

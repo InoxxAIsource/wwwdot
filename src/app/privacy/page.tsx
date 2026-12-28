@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           Privacy policy
         </h1>
 
-        <p className="mt-8 mb-12">Last updated: 26 December 2026</p>
+        <p className="mt-8 mb-12">Last updated: 28 December 2026</p>
 
         <Section title="Who is responsible">
           <p>
@@ -182,14 +182,15 @@ export default function PrivacyPage() {
               <strong>Cookieless signals:</strong> while consent is denied, including before you
               choose where it starts as denied, the Google tag still sends limited signals without
               cookies. These can include the page address, browser details, the time, your consent
-              state and enquiry events with their random reference number.
+              state, enquiry events with their random reference number and WhatsApp button clicks.
             </li>
           </ul>
           <p>
             {APOLLO_ENABLED && 'Accept also allows the Apollo tracker described below. '}Your choice is saved in your
             browser’s local storage for 12 months. When an enquiry is sent, analytics receives an event
             with its random reference number, the form used and the budget range. We do not send your
-            name, email address, company or message to analytics.
+            name, email address, company or message to analytics. When you select a WhatsApp button,
+            analytics receives an event with the service, the page path and the button’s position.
           </p>
           <p className="[&_button]:text-accent [&_button]:underline [&_button]:underline-offset-2">
             Change or withdraw your choice: <CookieSettingsButton />
