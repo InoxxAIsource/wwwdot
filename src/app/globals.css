@@ -308,9 +308,85 @@ body {
   to { opacity: 0; transform: translateY(24px); }
 }
 
-/* Floating WhatsApp steps aside while the consent banner is open. */
+/* Floating WhatsApp: a 56px circle on phones, a pill from md up, 24px from the
+   bottom-right corner. White on WhatsApp green is only used for the glyph (a
+   logo); the label is dark so it stays readable. The drift uses `translate`
+   and the hover uses `transform`, so the two never fight. */
+.wa-float {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px -8px rgb(37 211 102 / 0.6), 0 0 24px rgb(37 211 102 / 0.35);
+  animation: wa-drift 4s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, bottom 0.35s ease;
+}
+.wa-float svg {
+  width: 30px;
+  height: 30px;
+}
+@media (min-width: 768px) {
+  .wa-float {
+    width: auto;
+    padding: 0 24px 0 20px;
+    color: #052e16;
+  }
+  .wa-float svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+.wa-float:hover,
+.wa-float:focus-visible {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 30px -8px rgb(37 211 102 / 0.75), 0 0 36px rgb(37 211 102 / 0.5);
+  animation-play-state: paused;
+}
+.wa-float:active {
+  transform: scale(0.98);
+}
+.wa-float:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+/* While the consent banner is open the button sits above it. On a short screen
+   the banner is a narrow card on the right, so the button moves to the left. */
 html[data-consent-open] .wa-float {
-  display: none;
+  bottom: calc(24px + env(safe-area-inset-bottom) + var(--consent-space, 0px));
+}
+@media (max-height: 500px) {
+  html[data-consent-open] .wa-float {
+    right: auto;
+    left: calc(24px + env(safe-area-inset-left));
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+@keyframes wa-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float {
+    animation: none;
+    transition: none;
+  }
+  .wa-float:hover,
+  .wa-float:focus-visible,
+  .wa-float:active {
+    transform: none;
+  }
 }
 
 @keyframes hero-rise {
